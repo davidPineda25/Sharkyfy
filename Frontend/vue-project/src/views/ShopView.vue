@@ -1,35 +1,41 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
-import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
+import { computed, ref, watch } from 'vue'
+import { RouterLink, useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import { getPage } from '@/api/client'
 import type { ProductSummary } from '@/api/types'
 import { useResource } from '@/composables/useResource'
+import { shopBy } from '@/config/menu'
 import { useCatalogStore } from '@/stores/catalog'
 import { money, plural } from '@/utils/format'
 import CardSkeletons from '@/components/product/CardSkeletons.vue'
+import FilterPanel from '@/components/shop/FilterPanel.vue'
 import IconGlyph from '@/components/ui/IconGlyph.vue'
 import PageNav from '@/components/ui/PageNav.vue'
 import ProductCard from '@/components/product/ProductCard.vue'
 import ResourceState from '@/components/ui/ResourceState.vue'
-import WaveLayers from '@/components/layout/WaveLayers.vue'
+import SideSheet from '@/components/ui/SideSheet.vue'
 
 const route = useRoute()
 const router = useRouter()
 const catalog = useCatalogStore()
+const filtersOpen = ref(false)
 
-const text = (key: string) => (typeof route.query[key] === 'string' ? (route.query[key] as string) : '')
-const pesosToCents = (value: string) => (/^\d+$/.test(value) ? Number(value) * 100 : undefined)
+const KEYS = ['search', 'category', 'department', 'min', 'max', 'stock', 'sale', 'rating', 'sort', 'page']
+const pesosToCents = (value?: string) => (value && /^\d+$/.test(value) ? Number(value) * 100 : undefined)
 
-// The URL holds the filters, so a filtered page can be shared and the back button works.
-const params = computed(() => ({
-  search: text('search') || undefined,
-  category: text('category') || undefined,
-  min_cents: pesosToCents(text('min')),
-  max_cents: pesosToCents(text('max')),
-  in_stock: text('stock') ? 1 : undefined,
-  sort: text('sort') || undefined,
-  page: /^[1-9]\d*$/.test(text('page')) ? text('page') : undefined,
-}))
+/** The filters in the URL, so a filtered page can be shared and the back button works. */
+const query = computed(() => {
+  const found: Record<string, string> = {}
+  for (const key of KEYS) if (typeof route.query[key] === 'string' && route.query[key]) found[key] = route.query[key]
+  return found
+})
+const params = computed(() => {
+  const { search, category, department, min, max, stock, sale, rating, sort, page } = query.value
+  return {
+    search, category, department, sort, min_cents: pesosToCents(min), max_cents: pesosToCents(max), in_stock: stock ? 1 : undefined,
+    on_sale: sale ? 1 : undefined, min_rating: rating && /^[1-5]$/.test(rating) ? rating : undefined, page: page && /^[1-9]\d*$/.test(page) ? page : undefined, per_page: 24,
+  }
+})
 const key = computed(() => (route.name === 'shop' ? JSON.stringify(params.value) : null))
 const { data, problem, loading, reload } = useResource(
   () => getPage<ProductSummary>('/products', params.value),
@@ -38,85 +44,93 @@ const { data, problem, loading, reload } = useResource(
 let lastKey = key.value
 watch(key, (value) => (lastKey = value ?? lastKey), { flush: 'sync' })
 
-const category = computed(() => catalog.categories.find((c) => c.slug === text('category')))
-const title = computed(() => (text('search') ? `“${text('search')}”` : (category.value?.name ?? 'Everything')))
-const filtersOpen = ref(false)
-
-const RANGES = [
-  ['Under $100.000', undefined, '100000'], ['$100.000 to $300.000', '100000', '300000'], ['Over $300.000', '300000', undefined],
-] as const
+const category = computed(() => catalog.categories.find((c) => c.slug === query.value.category))
+const siblings = computed(() => {
+  const name = category.value?.department ?? query.value.department
+  return name ? (catalog.departments.find((d) => d.name === name)?.categories ?? []) : []
+})
+const TITLES: Record<string, string> = { newest: 'New in', best_selling: 'Best sellers' }
+const title = computed(() => {
+  const { search, department, sale, sort } = query.value
+  if (search) return `Results for “${search}”`
+  return category.value?.name ?? department ?? (sale ? 'Deals' : (TITLES[sort ?? ''] ?? 'All products'))
+})
+watch(title, (text) => route.name === 'shop' && (document.title = `${text} | Sharkyfy`), { immediate: true })
 
 /** Every filter in use, each with what it takes to remove it. */
 const applied = computed(() => {
+  const { search, department, min, max, stock, sale, rating } = query.value
   const list: [string, LocationQueryRaw][] = []
-  const pesos = (key: string) => money(Number(text(key)) * 100)
-  if (text('search')) list.push([`“${text('search')}”`, { search: undefined }])
+  const pesos = (value?: string) => money(Number(value) * 100)
+  if (search) list.push([`“${search}”`, { search: undefined }])
+  if (department) list.push([department, { department: undefined }])
   if (category.value) list.push([category.value.name, { category: undefined }])
-  if (params.value.min_cents !== undefined || params.value.max_cents !== undefined) {
-    const label = !text('max') ? `Over ${pesos('min')}` : text('min') ? `${pesos('min')} to ${pesos('max')}` : `Under ${pesos('max')}`
-    list.push([label, { min: undefined, max: undefined }])
-  }
-  if (text('stock')) list.push(['In stock', { stock: undefined }])
+  if (min || max) list.push([!max ? `Over ${pesos(min)}` : min ? `${pesos(min)} to ${pesos(max)}` : `Under ${pesos(max)}`, { min: undefined, max: undefined }])
+  if (rating) list.push([`${rating} stars and up`, { rating: undefined }])
+  if (sale) list.push(['On sale', { sale: undefined }])
+  if (stock) list.push(['In stock', { stock: undefined }])
   return list
 })
 
-const price = reactive({ min: text('min'), max: text('max') })
-watch(() => [text('min'), text('max')], ([min, max]) => Object.assign(price, { min, max }))
-
 const set = (changes: LocationQueryRaw) => router.push({ query: { ...route.query, page: undefined, ...changes } })
+function goTo(page: number) {
+  void set({ page: String(page) })
+  scrollTo({ top: 0 })
+}
 
 const SORTS = [
-  ['', 'Featured'], ['newest', 'Newest'], ['price_asc', 'Price, low to high'], ['price_desc', 'Price, high to low'], ['rating', 'Best rated'],
+  ['', 'Featured'], ['best_selling', 'Best sellers'], ['newest', 'Newest'], ['price_asc', 'Price, low to high'], ['price_desc', 'Price, high to low'], ['rating', 'Best rated'],
 ]
 </script>
 
 <template>
-  <section class="water relative isolate -mt-px overflow-hidden text-white">
-    <WaveLayers set="intoWhite" class="absolute inset-x-0 -bottom-px -z-10 h-24" />
-    <div class="wrap pt-9 pb-26">
-      <h1 class="text-4xl break-words sm:text-6xl">{{ title }}</h1>
-      <p class="mt-3 text-lg text-white/90">{{ (!text('search') && category?.description) || 'Turn it, recolor it, and add it to your bag without leaving this page.' }}</p>
+  <div class="wrap pt-6 pb-4 lg:pt-10">
+    <nav class="mb-3 flex items-center gap-1.5 text-sm text-ink-soft" aria-label="Breadcrumb">
+      <RouterLink to="/shop" class="hover:text-ink">Shop</RouterLink><IconGlyph name="right" class="size-3.5!" />
+      <RouterLink v-if="category?.department" :to="shopBy({ department: category.department })" class="hover:text-ink">{{ category.department }}</RouterLink><IconGlyph v-if="category?.department" name="right" class="size-3.5!" />
+      <span class="truncate text-ink" aria-current="page">{{ title }}</span>
+    </nav>
+    <h1 class="text-3xl break-words sm:text-4xl lg:text-5xl">{{ title }}</h1>
+    <p v-if="category?.description" class="mt-3 max-w-xl text-ink-soft">{{ category.description }}</p>
+    <div v-if="siblings.length > 1" class="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
+      <RouterLink v-for="c in siblings" :key="c.id" :to="shopBy({ category: c.slug })" class="chip whitespace-nowrap" :class="{ 'border-ink! bg-ink text-white': c.slug === category?.slug }" :aria-current="c.slug === category?.slug ? 'page' : undefined">{{ c.name }}</RouterLink>
     </div>
-  </section>
+  </div>
 
-  <div class="wrap grid items-start gap-x-10 gap-y-6 pt-4 pb-16 lg:grid-cols-[15rem_minmax(0,1fr)]">
-    <button class="btn btn-line lg:hidden" :aria-expanded="filtersOpen" @click="filtersOpen = !filtersOpen"><IconGlyph name="sliders" />{{ filtersOpen ? 'Hide filters' : 'Filters' }}<span v-if="applied.length" class="grid size-6 place-items-center rounded-full bg-foam text-sm">{{ applied.length }}</span></button>
-    <aside class="gap-8 rounded-3xl bg-mist p-6 lg:sticky lg:top-24 lg:grid" :class="filtersOpen ? 'grid' : 'hidden'" aria-label="Filters">
-      <fieldset>
-        <legend class="mb-3 font-display text-base font-semibold">Category</legend>
-        <button v-for="c in [undefined, ...catalog.categories]" :key="c?.id ?? 0" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left font-semibold hover:bg-white aria-pressed:bg-ink aria-pressed:text-white" :aria-pressed="c === category" @click="set({ category: c?.slug })">{{ c?.name ?? 'Everything' }}<span v-if="c" class="text-sm font-normal opacity-80" aria-hidden="true">{{ c.products_count }}</span></button>
-      </fieldset>
-      <fieldset>
-        <legend class="mb-3 font-display text-base font-semibold">Price</legend>
-        <button v-for="[label, min, max] in RANGES" :key="label" class="flex w-full rounded-xl px-3 py-2.5 text-left font-semibold hover:bg-white aria-pressed:bg-ink aria-pressed:text-white" :aria-pressed="text('min') === (min ?? '') && text('max') === (max ?? '')" @click="set({ min, max })">{{ label }}</button>
-        <form class="mt-3 grid grid-cols-2 gap-2" aria-label="Price range in pesos" @submit.prevent="set({ min: price.min || undefined, max: price.max || undefined })">
-          <input v-model.trim="price.min" class="input min-h-11!" inputmode="numeric" pattern="[0-9]*" placeholder="Min $" aria-label="Minimum price" />
-          <input v-model.trim="price.max" class="input min-h-11!" inputmode="numeric" pattern="[0-9]*" placeholder="Max $" aria-label="Maximum price" />
-          <button class="btn btn-line btn-sm col-span-2">Apply</button>
-        </form>
-      </fieldset>
-      <label class="flex cursor-pointer items-center gap-2.5 font-semibold"><input type="checkbox" class="size-5 accent-lagoon" :checked="!!text('stock')" @change="set({ stock: text('stock') ? undefined : '1' })" />In stock only</label>
-    </aside>
+  <div class="wrap grid items-start gap-x-12 pt-4 pb-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <aside class="sticky top-36 hidden max-h-[calc(100dvh-10rem)] overflow-y-auto pr-2 pb-6 [scrollbar-width:thin] lg:block" aria-label="Filters"><FilterPanel :query="query" @change="set" /></aside>
 
     <div class="min-w-0">
-      <div class="mb-8 flex flex-wrap items-center gap-3">
-        <p class="font-semibold" role="status">{{ data ? plural(data.meta.total, 'product') : '' }}</p>
-        <button v-for="[label, without] in applied" :key="label" class="chip" :aria-label="`Remove filter ${label}`" @click="set(without)">{{ label }}<IconGlyph name="close" class="size-4!" /></button>
-        <button v-if="applied.length > 1" class="link text-[15px]" @click="router.push({ name: 'shop' })">Clear all</button>
-        <select class="input ml-auto min-h-11! w-auto!" aria-label="Sort by" :value="text('sort')" @change="set({ sort: ($event.target as HTMLSelectElement).value || undefined })">
+      <div class="mb-6 flex flex-wrap items-center gap-2.5">
+        <button class="btn btn-line min-h-11! px-4! lg:hidden" @click="filtersOpen = true"><IconGlyph name="sliders" class="size-5!" />Filters<span v-if="applied.length" class="grid size-5.5 place-items-center rounded-full bg-foam text-sm">{{ applied.length }}</span></button>
+        <p class="mr-auto hidden text-[15px] text-ink-soft lg:block" role="status">{{ data ? plural(data.meta.total, 'product') : '' }}</p>
+        <select class="input ml-auto min-h-11! w-auto! lg:ml-0" aria-label="Sort by" :value="query.sort ?? ''" @change="set({ sort: ($event.target as HTMLSelectElement).value || undefined })">
           <option v-for="[value, label] in SORTS" :key="value" :value="value">{{ label }}</option>
         </select>
+        <div v-if="applied.length" class="flex w-full flex-wrap items-center gap-2">
+          <button v-for="[label, without] in applied" :key="label" class="chip min-h-9! bg-mist!" :aria-label="`Remove filter ${label}`" @click="set(without)">{{ label }}<IconGlyph name="close" class="size-3.5!" /></button>
+          <button v-if="applied.length > 1" class="link ml-1 text-[15px]" @click="router.push({ name: 'shop' })">Clear all</button>
+        </div>
       </div>
 
       <ResourceState :loading="loading" :problem="problem" :has-data="!!data" :empty="!data?.data.length" @retry="reload">
-        <template #loading><div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3"><CardSkeletons :count="6" /></div></template>
+        <template #loading><div class="product-grid lg:grid-cols-3! xl:grid-cols-4!"><CardSkeletons :count="8" /></div></template>
         <template #empty>
           <p class="text-lg">No products match these filters.</p>
-          <button class="btn btn-main" @click="router.push({ name: 'shop' })">See everything</button>
+          <button class="btn btn-main" @click="router.push({ name: 'shop' })">See all products</button>
         </template>
-        <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3"><ProductCard v-for="p in data?.data" :key="p.id" :product="p" /></div>
-        <PageNav :page="data?.meta.page ?? 1" :last-page="data?.meta.last_page ?? 1" @go="set({ page: String($event) })" />
+        <div class="product-grid lg:grid-cols-3! xl:grid-cols-4!"><ProductCard v-for="(p, i) in data?.data" :key="p.id" v-reveal="(i % 4) * 50" :product="p" /></div>
+        <PageNav class="mt-8" :page="data?.meta.page ?? 1" :last-page="data?.meta.last_page ?? 1" @go="goTo" />
       </ResourceState>
     </div>
   </div>
+
+  <SideSheet v-model="filtersOpen" side="bottom" label="Filters">
+    <header class="flex items-center justify-between border-b border-line px-5 py-4"><h2 class="text-xl">Filters</h2><button class="-m-2 p-2" aria-label="Close filters" @click="filtersOpen = false"><IconGlyph name="close" /></button></header>
+    <div class="flex-1 overflow-y-auto px-4 py-5"><FilterPanel :query="query" @change="set" /></div>
+    <footer class="flex gap-3 border-t border-line p-4">
+      <button v-if="applied.length" class="btn btn-line" @click="router.push({ name: 'shop' })">Clear</button>
+      <button class="btn btn-main flex-1" @click="filtersOpen = false">Show {{ data ? plural(data.meta.total, 'product') : 'products' }}</button>
+    </footer>
+  </SideSheet>
 </template>

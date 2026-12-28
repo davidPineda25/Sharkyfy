@@ -14,4 +14,10 @@ export default [
     props: true,
     meta: { keyByPath: true },
   },
+  {
+    path: '/wishlist',
+    name: 'wishlist',
+    component: () => import('@/views/WishlistView.vue'),
+    meta: { title: 'Saved products' },
+  },
 ] satisfies RouteRecordRaw[]
