@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Named after sharks: goblin sharks are pink, lemon sharks are yellow. */
+  --color-wine: #3b1526;
+  --color-wine-soft: #74505f;
+  --color-goblin: #f59aa8;
+  --color-lemon: #dde84a;
+  --color-cobalt: #2350e8;
+  --color-tiger: #ff9668;
+  --color-mist: #f6f1f3;
+  --color-line: #e4d8dd;
+  --color-danger: #b3112f;
+  --color-ok: #14713f;
+
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anybody Variable', 'Arial Black', sans-serif;
+
+  /* The house shape: three tight corners and one that sweeps back like a dorsal fin. */
+  --radius-fin: 6px 64px 6px 6px;
+  --radius-fin-sm: 5px 28px 5px 5px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-base text-wine antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  [role='button'],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-lemon);
+    color: var(--color-wine);
+  }
+
+  dialog {
+    margin: auto;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .btn-main {
+    @apply bg-wine text-white hover:bg-cobalt;
+  }
+
+  .btn-lemon {
+    @apply bg-lemon text-wine hover:bg-wine hover:text-lemon;
+  }
+
+  .btn-line {
+    @apply border-2 border-wine/20 text-wine hover:border-wine;
+  }
+
+  .btn-sm {
+    @apply min-h-10 px-4 text-sm;
+  }
+
+  .link {
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:text-cobalt;
+  }
+
+  .input {
+    @apply min-h-12 w-full rounded-lg border-2 border-line bg-white px-3.5 text-base text-wine transition-colors placeholder:text-wine-soft/80 hover:border-wine/40 focus:border-cobalt focus:outline-none;
+  }
+
+  textarea.input {
+    @apply py-3;
+  }
+
+  .input[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+
+  .table {
+    @apply w-full text-left text-[15px];
+  }
+
+  .table th {
+    @apply px-4 py-3 text-sm font-semibold whitespace-nowrap text-wine-soft;
+  }
+
+  .table td {
+    @apply border-t border-line px-4 py-3 align-middle;
+  }
+
+  .table tbody tr {
+    @apply hover:bg-mist/60;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
