@@ -24,16 +24,30 @@ Roles and permissions use the Spatie tables (`roles`, `permissions`, `model_has_
 | Problem | Effect | Now |
 |---|---|---|
 | `$table = ['product']` (an array) in 8 models | Every query crashed | `$table = 'products'` |
-| No migrations for the store tables, only an empty `user_models` | The tables did not exist | Six migrations with foreign keys and indexes |
+| The store tables were created inside `create_jobs_table`, in place of Laravel's queue tables | Hard to find, and queues had no tables | One migration per area, and `create_jobs_table` creates the queue tables again |
+| `user_models` was an empty extra table | Never used | Removed |
 | `ProductModels::categorys()` had its two pivot keys swapped | A product returned the wrong categories | Keys in the right order, covered by a test |
 | `OrderDetailsModels::order()` pointed to products | An item could not find its order | Points to `orders` |
 | Payment belonged to an order detail | An order with 3 products needed 3 payments | Payment belongs to the order, with one row per attempt |
-| Orders had no customer or address | No purchase history or shipping | `user_id`, `address_id` and a copy of the address |
+| `OrderModels` had no relation to its customer or address, although the table had both columns | No purchase history or shipping from the code | Both relations, plus a copy of the address |
 | `AddressModels::orders()` used `idOrder` | Wrong results | Uses `address_id` |
 | `RoleModel` lived in `RoleModels.php` | The class could not be loaded | Removed: Spatie manages roles |
 | `App\Models\User` and `UserModels` both existed | Two different user tables | One `UserModel` on `users` |
 
-Table names changed to English plurals in snake_case, the Laravel convention (`adress` is now `addresses`, `coments` is `reviews`, `orderDetail` is `order_items`).
+The new tables replace the first ones and follow the Laravel convention, English plurals in snake_case:
+
+| Before | Now |
+|---|---|
+| `user` | `users` |
+| `role` | `roles` (Spatie) |
+| `category` | `categories` |
+| `product` | `products` and `product_variants` |
+| `productCategory` | `category_product` |
+| `adress` | `addresses` |
+| `order` | `orders` |
+| `orderDetail` | `order_items` |
+| `payment` | `payments` |
+| `comments` | `reviews` |
 
 ## Decisions
 

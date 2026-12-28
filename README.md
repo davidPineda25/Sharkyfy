@@ -2,17 +2,22 @@
 
 An online store where every product is a 3D object the customer can turn and recolor before buying it.
 
-- `Backend/laravel`: REST API. Laravel 12, Sanctum tokens, Spatie permissions, SQLite in development.
+- `Backend/laravel`: REST API. Laravel 12, Sanctum tokens, Spatie permissions, MySQL.
 - `Frontend/vue-project`: storefront and admin panel. Vue 3, TypeScript, Tailwind 4, Three.js.
 
 ## Run it locally
 
-You need PHP 8.2+ (with `pdo_sqlite`, `mbstring`, `openssl`, `curl` and `fileinfo`), Composer, and Node 22.12+.
+You need MySQL 8 running, PHP 8.2+ (with `pdo_mysql`, `mbstring`, `openssl`, `curl` and `fileinfo`), Composer, and Node 22.12+.
+The setup creates the `dbecommerce` database with the account `root` and no password, which is Laragon's default.
+For another account, copy `Backend/laravel/.env.example` to `.env`, change the `DB_` values and run
+`php artisan key:generate` before the setup.
 
 | | Windows (PowerShell) | macOS / Linux |
 |---|---|---|
 | Once | `powershell -ExecutionPolicy Bypass -File .\setup.ps1` | `./setup.sh` |
 | Every time | `powershell -ExecutionPolicy Bypass -File .\start.ps1` | `./start.sh` |
+
+In VS Code, `Ctrl+Shift+B` starts both services (`.vscode/tasks.json`).
 
 Then open http://localhost:5173. Demo accounts, all with the password `sharky123`:
 
@@ -46,6 +51,8 @@ Writes go through entities and repositories. Reads go through `*Queries`, which 
 cd Backend/laravel      && php artisan test && vendor/bin/pint --test
 cd Frontend/vue-project && npm run type-check && npm run lint && npm run build-only
 ```
+
+Tests use an in-memory SQLite database (`pdo_sqlite`), so they never touch your MySQL data.
 
 ## Payments
 
