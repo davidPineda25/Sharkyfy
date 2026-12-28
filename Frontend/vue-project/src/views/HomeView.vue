@@ -1,111 +1,96 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { getData, getPage } from '@/api/client'
-import type { Product, ProductSummary } from '@/api/types'
+import { getPage } from '@/api/client'
+import type { ProductSummary } from '@/api/types'
+import type { IconName } from '@/components/ui/IconGlyph.vue'
+import { shopBy } from '@/config/menu'
 import { useResource } from '@/composables/useResource'
 import { useCatalogStore } from '@/stores/catalog'
 import { money, plural } from '@/utils/format'
+import { recentProducts } from '@/utils/recent'
+import dining from '@/assets/photos/hero-dining.webp'
+import night from '@/assets/photos/hero-night.webp'
+import patio from '@/assets/photos/hero-patio.webp'
+import sound from '@/assets/photos/hero-sound.webp'
 import CardSkeletons from '@/components/product/CardSkeletons.vue'
-import HeroScene from '@/components/home/HeroScene.vue'
+import HeroSlides from '@/components/home/HeroSlides.vue'
 import IconGlyph from '@/components/ui/IconGlyph.vue'
+import PhotoLink from '@/components/home/PhotoLink.vue'
 import ProductCard from '@/components/product/ProductCard.vue'
-import ProductThumb from '@/components/product/ProductThumb.vue'
-import ProductViewer from '@/components/product/ProductViewer.vue'
+import ProductRail from '@/components/product/ProductRail.vue'
 import ResourceState from '@/components/ui/ResourceState.vue'
-import WaveLayers from '@/components/layout/WaveLayers.vue'
+import ScrollRail from '@/components/ui/ScrollRail.vue'
 
 const catalog = useCatalogStore()
-const { data, problem, loading, reload } = useResource(() => getPage<ProductSummary>('/products', { per_page: 24 }))
-const products = computed(() => data.value?.data ?? [])
-const featured = computed(() => products.value.filter((p) => p.is_featured).slice(0, 8))
+const best = useResource(() => getPage<ProductSummary>('/products', { sort: 'best_selling', in_stock: 1, per_page: 8 }))
+const table = useResource(() => getPage<ProductSummary>('/products', { category: 'kitchen-dining', sort: 'rating', in_stock: 1, per_page: 4 }))
+const recent = recentProducts()
 
-/** One product with a 3D model gets a full-width stage. */
-const spotlight = useResource(async () => {
-  const [first] = (await getPage<ProductSummary>('/products', { featured: 1, per_page: 1 })).data
-  return first?.model_key ? getData<Product>(`/products/${first.slug}`) : null
-})
-const spotlightColor = ref<string | null>(null)
-const color = computed(() => spotlightColor.value ?? spotlight.data.value?.colors[0]?.hex ?? '#2dc9b5')
-
-const emblem = (slug: string) => products.value.find((p) => p.model_key && p.categories[0]?.slug === slug && !p.is_featured)
-  ?? products.value.find((p) => p.model_key && p.categories[0]?.slug === slug)
-
-const PROMISES = [
-  ['truck', 'Delivery across Colombia', 'Free when your bag passes the amount shown at checkout.'],
-  ['card', 'Card, PSE or Nequi', 'Pick the one you already use.'],
-  ['route', 'Follow every order', 'Each step shows up in your account.'],
-] as const
+const services = computed<[IconName, string, string][]>(() => [
+  ['truck', catalog.info ? `Free shipping from ${money(catalog.info.free_shipping_from_cents)}` : 'Shipping across Colombia', 'To any city in the country.'],
+  ['card', 'Card, PSE or Nequi', 'Pay the way you already do.'],
+  ['route', 'Follow every order', 'With or without an account.'],
+  ['chat', 'People who answer', 'Write to us from the help center.'],
+])
 </script>
 
 <template>
-  <section class="water relative isolate overflow-hidden text-white">
-    <WaveLayers set="far" class="absolute inset-x-0 bottom-0 -z-10 h-[85%]" />
-    <!-- The shark swims between the waves at the back and the ones in front. -->
-    <HeroScene v-if="data || problem" :products="products" class="absolute! inset-x-0 top-[40svh] bottom-10 sm:top-[34svh] lg:top-16 lg:right-0 lg:left-[41%] lg:bottom-16" />
-    <WaveLayers set="near" class="absolute inset-x-0 -bottom-px h-[17svh] lg:h-[27svh]" />
-    <div class="pointer-events-none relative wrap flex min-h-[max(42rem,100svh)] flex-col pt-28 lg:justify-center lg:pt-18 lg:pb-[24svh]">
-      <div class="pointer-events-auto max-w-xl">
-        <h1 class="text-[clamp(2.1rem,4vw,3.9rem)] leading-[1.08]">Spin it before you buy it</h1>
-        <p class="mt-5 max-w-md text-lg text-white/90">Turn every product in 3D, change its color, look underneath. Then decide.</p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <RouterLink class="btn btn-foam" :to="{ name: 'shop' }">Shop everything</RouterLink>
-          <a class="btn btn-clear" href="#picked">See the favorites</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <HeroSlides />
 
-  <ul class="wrap grid gap-6 pt-6 pb-16 sm:grid-cols-3">
-    <li v-for="[icon, title, text] in PROMISES" :key="title" class="flex gap-4">
-      <IconGlyph :name="icon" class="size-8! text-reef" />
-      <div><p class="font-semibold">{{ title }}</p><p class="text-[15px] text-ink-soft">{{ text }}</p></div>
-    </li>
-  </ul>
+  <div class="border-b border-line">
+    <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-7 lg:grid-cols-4">
+      <li v-for="[icon, title, text] in services" :key="title" class="flex flex-col gap-2 sm:flex-row sm:gap-3.5">
+        <IconGlyph :name="icon" class="size-6.5! text-reef" />
+        <p class="text-[15px] leading-snug"><span class="block font-semibold">{{ title }}</span><span class="text-ink-soft">{{ text }}</span></p>
+      </li>
+    </ul>
+  </div>
 
-  <section id="picked" class="wrap pb-20 lg:pb-28">
-    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <h2 class="text-3xl sm:text-4xl">Picked this week</h2>
-      <RouterLink class="link" :to="{ name: 'shop' }">See all products</RouterLink>
+  <ScrollRail v-if="catalog.categories.length" v-reveal class="py-16 lg:py-24" title="Shop by category">
+    <template #link><RouterLink class="link whitespace-nowrap" :to="{ name: 'shop' }">See everything</RouterLink></template>
+    <RouterLink v-for="c in catalog.categories" :key="c.id" :to="shopBy({ category: c.slug })" class="group">
+      <span class="block overflow-hidden rounded-xl bg-mist"><img v-if="c.image" :src="c.image" alt="" width="900" height="900" loading="lazy" class="aspect-[4/5] h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" /><span v-else class="block aspect-[4/5]" :style="{ backgroundColor: c.color_hex }" /></span>
+      <span class="mt-3 flex items-baseline justify-between gap-2 font-semibold">{{ c.name }}<span class="text-sm font-normal whitespace-nowrap text-ink-soft">{{ plural(c.products_count ?? 0, 'product') }}</span></span>
+    </RouterLink>
+  </ScrollRail>
+
+  <div class="bg-mist py-16 lg:py-20">
+    <ProductRail v-reveal title="Lower prices right now" :query="{ on_sale: 1, in_stock: 1, per_page: 12, sort: 'best_selling' }">
+      <template #link><RouterLink class="link whitespace-nowrap" :to="shopBy({ sale: '1' })">All deals</RouterLink></template>
+    </ProductRail>
+  </div>
+
+  <section class="wrap py-16 lg:py-24" aria-labelledby="best-title">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <h2 id="best-title" class="text-2xl sm:text-3xl">Best sellers</h2>
+      <RouterLink class="link whitespace-nowrap" :to="shopBy({ sort: 'best_selling' })">See the list</RouterLink>
     </div>
-    <ResourceState :loading="loading" :problem="problem" :has-data="!!data" :empty="!products.length" @retry="reload">
-      <template #loading><div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4"><CardSkeletons :count="4" /></div></template>
-      <template #empty><p class="text-lg">The shelves are empty for now. Come back soon.</p></template>
-      <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"><ProductCard v-for="p in featured.slice(0, 6)" :key="p.id" :product="p" /></div>
+    <ResourceState :loading="best.loading.value" :problem="best.problem.value" :has-data="!!best.data.value" :empty="!best.data.value?.data.length" @retry="best.reload">
+      <template #loading><div class="product-grid"><CardSkeletons :count="8" /></div></template>
+      <template #empty><p class="text-lg">The first products are on their way.</p></template>
+      <div class="product-grid"><ProductCard v-for="(p, i) in best.data.value?.data" :key="p.id" v-reveal="(i % 4) * 70" :product="p" /></div>
     </ResourceState>
   </section>
 
-  <section v-if="catalog.categories.length" class="wrap pb-40" aria-labelledby="categories-title">
-    <h2 id="categories-title" class="mb-8 text-3xl sm:text-4xl">Find your current</h2>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      <RouterLink v-for="c in catalog.categories" :key="c.id" :to="{ name: 'shop', query: { category: c.slug } }" class="group relative isolate flex min-h-80 flex-col overflow-hidden rounded-3xl p-6 transition-shadow hover:shadow-lift lg:min-h-96" :style="{ backgroundColor: c.color_hex }">
-        <WaveLayers set="tile" still class="absolute inset-x-0 bottom-0 -z-10 h-3/5" />
-        <h3 class="text-2xl">{{ c.name }}</h3>
-        <p class="mt-1 text-[15px]">{{ plural(c.products_count ?? 0, 'product') }}</p>
-        <div class="mx-auto mt-auto w-full max-w-64 transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:-rotate-3">
-          <ProductThumb v-if="emblem(c.slug)" :model-key="emblem(c.slug)!.model_key" :color="emblem(c.slug)!.colors[1]?.hex ?? emblem(c.slug)!.colors[0]?.hex" name="" aria-hidden="true" />
-        </div>
-      </RouterLink>
+  <section v-if="table.data.value?.data.length" class="wrap grid items-stretch gap-8 lg:grid-cols-2 lg:gap-14" aria-labelledby="table-title">
+    <div class="min-h-80 overflow-hidden rounded-2xl sm:min-h-[28rem]"><img :src="dining" alt="A walnut dining table with two teal chairs in front of tall windows" class="drift h-full w-full object-cover" loading="lazy" /></div>
+    <div v-reveal class="flex flex-col justify-center">
+      <h2 id="table-title" class="text-3xl sm:text-4xl">Set the table, stay longer</h2>
+      <p class="mt-4 max-w-md text-lg text-ink-soft">The kitchen and dining pieces that shoppers rate highest.</p>
+      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6"><ProductCard v-for="p in table.data.value.data" :key="p.id" :product="p" /></div>
     </div>
   </section>
 
-  <section v-if="spotlight.data.value?.model_key" class="relative -mb-24 text-white">
-    <WaveLayers set="intoDeep" class="absolute inset-x-0 -top-32 h-36" />
-    <div class="bg-abyss">
-      <div class="wrap grid grid-cols-1 items-center pb-36 lg:grid-cols-2">
-        <div class="shallows relative isolate mt-10 mb-10 overflow-hidden rounded-3xl text-ink lg:mb-0">
-          <WaveLayers set="shore" class="absolute inset-x-0 bottom-0 -z-10 h-2/5" />
-          <ProductViewer class="h-[24rem] lg:h-[32rem]" :model-key="spotlight.data.value.model_key" :color="color" :name="spotlight.data.value.name" />
-        </div>
-        <div class="lg:pl-12">
-          <h2 class="text-3xl sm:text-5xl">{{ spotlight.data.value.name }}</h2>
-          <p class="mt-4 max-w-md text-lg text-white/90">{{ spotlight.data.value.tagline }}. Try a color.</p>
-          <div class="mt-6 flex gap-3">
-            <button v-for="c in spotlight.data.value.colors" :key="c.hex" class="grid size-14 place-items-center rounded-full border-3" :class="c.hex === color ? 'border-foam' : 'border-white/0 hover:border-white/40'" :aria-label="c.name" :aria-pressed="c.hex === color" @click="spotlightColor = c.hex"><span class="size-10 rounded-full ring-1 ring-white/50" :style="{ backgroundColor: c.hex }" /></button>
-          </div>
-          <RouterLink class="btn btn-foam mt-8" :to="{ name: 'product', params: { slug: spotlight.data.value.slug } }">Get it for {{ money(spotlight.data.value.min_price_cents) }}</RouterLink>
-        </div>
-      </div>
-    </div>
+  <section class="wrap grid gap-4 py-16 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr] lg:grid-rows-2 lg:gap-6 lg:py-24" aria-label="Collections">
+    <PhotoLink v-reveal class="sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:min-h-[40rem]" :photo="night" title="Light up the evening" text="Lamps, string lights and lanterns, inside and out." :to="shopBy({ category: 'lighting' })" />
+    <PhotoLink v-reveal="80" :photo="patio" title="More days outdoors" text="Loungers, planters and gear for the garden." :to="shopBy({ category: 'outdoor-garden' })" />
+    <PhotoLink v-reveal="160" :photo="sound" title="Sound that belongs in the room" text="Speakers, headphones and accessories." :to="shopBy({ category: 'audio-tech' })" />
   </section>
+
+  <ProductRail v-reveal title="New in" :query="{ sort: 'newest', in_stock: 1, per_page: 12 }">
+    <template #link><RouterLink class="link whitespace-nowrap" :to="shopBy({ sort: 'newest' })">All new products</RouterLink></template>
+  </ProductRail>
+
+  <ProductRail v-if="recent.length" v-reveal class="pt-16 lg:pt-24" title="Pick up where you left off" :query="{ slugs: recent.join(',') }" />
 </template>
