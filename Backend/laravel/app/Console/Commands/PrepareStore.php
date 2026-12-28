@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Infrastructure\Persistence\Eloquent\Models\ProductModel;
 use Database\Seeders\DemoCatalogSeeder;
+use Database\Seeders\DemoExtrasSeeder;
 use Database\Seeders\DemoReviewSeeder;
 use Database\Seeders\RetireFirstDemoSeeder;
 use Database\Seeders\RolePermissionSeeder;
@@ -16,6 +17,10 @@ class PrepareStore extends Command
     protected $signature = 'store:prepare';
 
     protected $description = 'Create the database, its tables and, the first time, the demo data. Safe to repeat';
+
+    private const NEW_DEMO = [
+        RetireFirstDemoSeeder::class, DemoCatalogSeeder::class, DemoReviewSeeder::class, DemoExtrasSeeder::class,
+    ];
 
     public function handle(): int
     {
@@ -32,7 +37,7 @@ class PrepareStore extends Command
             if (app()->isLocal() && RetireFirstDemoSeeder::isNeeded()) {
                 $this->line('  Replacing the first demo products with the new catalog...');
                 DB::transaction(function () {
-                    foreach ([RetireFirstDemoSeeder::class, DemoCatalogSeeder::class, DemoReviewSeeder::class] as $seeder) {
+                    foreach (self::NEW_DEMO as $seeder) {
                         $this->callSilently('db:seed', ['--class' => $seeder, '--force' => true]);
                     }
                 });

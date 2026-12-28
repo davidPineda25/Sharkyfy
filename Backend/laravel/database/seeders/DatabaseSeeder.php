@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
         if (app()->isLocal()) {
             $this->call([
                 DemoUserSeeder::class, DemoCatalogSeeder::class, DemoActivitySeeder::class, DemoReviewSeeder::class,
+                DemoExtrasSeeder::class,
             ]);
         }
     }
