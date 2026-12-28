@@ -13,9 +13,9 @@ class ProductModel extends Model
 
     protected $table = 'products';
 
-    protected $fillable = ['name', 'slug', 'tagline', 'description', 'status', 'model_key', 'is_featured'];
+    protected $fillable = ['name', 'slug', 'tagline', 'description', 'status', 'details', 'is_featured'];
 
-    protected $casts = ['is_featured' => 'boolean'];
+    protected $casts = ['is_featured' => 'boolean', 'details' => 'array'];
 
     public function categories(): BelongsToMany
     {

@@ -13,9 +13,9 @@ class ProductVariantModel extends Model
 
     protected $table = 'product_variants';
 
-    protected $fillable = ['product_id', 'sku', 'color_name', 'color_hex', 'size', 'price_cents', 'stock', 'position'];
+    protected $fillable = ['product_id', 'sku', 'color_name', 'color_hex', 'size', 'price_cents', 'compare_at_cents', 'stock', 'position'];
 
-    protected $casts = ['price_cents' => 'integer', 'stock' => 'integer', 'position' => 'integer'];
+    protected $casts = ['price_cents' => 'integer', 'compare_at_cents' => 'integer', 'stock' => 'integer', 'position' => 'integer'];
 
     public function product(): BelongsTo
     {

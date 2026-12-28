@@ -17,6 +17,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
         Route::post('categories', [AdminCategoryController::class, 'store']);
         Route::put('categories/{id}', [AdminCategoryController::class, 'update'])->whereNumber('id');
         Route::delete('categories/{id}', [AdminCategoryController::class, 'destroy'])->whereNumber('id');
+        Route::post('categories/{id}/image', [AdminCategoryController::class, 'image'])->whereNumber('id');
 
         Route::get('products', [AdminProductController::class, 'index']);
         Route::post('products', [AdminProductController::class, 'store']);

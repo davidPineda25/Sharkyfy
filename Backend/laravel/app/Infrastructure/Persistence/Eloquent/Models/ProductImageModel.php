@@ -9,7 +9,7 @@ class ProductImageModel extends Model
 {
     protected $table = 'product_images';
 
-    protected $fillable = ['product_id', 'path', 'alt', 'position'];
+    protected $fillable = ['product_id', 'path', 'alt', 'color_name', 'position'];
 
     public function product(): BelongsTo
     {

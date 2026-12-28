@@ -20,6 +20,7 @@ class ProductImageController extends Controller
         $request->validate([
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'alt' => ['nullable', 'string', 'max:160'],
+            'color' => ['nullable', 'string', 'max:40'],
         ]);
         if (! $products->exists($id)) {
             throw new NotFound('Product not found.');
@@ -27,7 +28,7 @@ class ProductImageController extends Controller
 
         // The extension comes from the file's content, never from the name the browser sent.
         $file = $request->file('image');
-        $this->images->add($id, $file->getRealPath(), $file->extension(), $request->input('alt'));
+        $this->images->add($id, $file->getRealPath(), $file->extension(), $request->input('alt'), $request->input('color'));
 
         return $this->data($catalog->productById($id)['images'], 201);
     }

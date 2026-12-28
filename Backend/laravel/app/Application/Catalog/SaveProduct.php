@@ -35,6 +35,7 @@ final readonly class SaveProduct
             size: $v['size'] ?? null,
             price: new Money((int) $v['price_cents'], $this->currency),
             initialStock: (int) ($v['stock'] ?? 0),
+            compareAt: isset($v['compare_at_cents']) ? new Money((int) $v['compare_at_cents'], $this->currency) : null,
         ), array_values($data['variants']));
 
         $product = new Product(
@@ -44,7 +45,7 @@ final readonly class SaveProduct
             tagline: $data['tagline'] ?? null,
             description: $data['description'],
             status: ProductStatus::from($data['status']),
-            modelKey: $data['model_key'] ?? null,
+            details: array_values($data['details'] ?? []),
             isFeatured: (bool) ($data['is_featured'] ?? false),
             categoryIds: array_map('intval', array_values($data['category_ids'] ?? [])),
             variants: $variants,

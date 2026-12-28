@@ -11,6 +11,7 @@ class CategoryRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:80', Rule::unique('categories', 'name')->ignore($this->route('id'))],
+            'department' => ['nullable', 'string', 'max:40'],
             'description' => ['nullable', 'string', 'max:255'],
             'color_hex' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'position' => ['nullable', 'integer', 'min:0', 'max:999'],

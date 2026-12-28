@@ -7,6 +7,7 @@ use App\Domain\Shared\RuleViolation;
 final class Product
 {
     /**
+     * @param  list<array{label: string, value: string}>  $details  Material, size, care...
      * @param  list<int>  $categoryIds
      * @param  list<Variant>  $variants
      */
@@ -17,7 +18,7 @@ final class Product
         public readonly ?string $tagline,
         public readonly string $description,
         public readonly ProductStatus $status,
-        public readonly ?string $modelKey,
+        public readonly array $details,
         public readonly bool $isFeatured,
         public readonly array $categoryIds,
         public readonly array $variants,

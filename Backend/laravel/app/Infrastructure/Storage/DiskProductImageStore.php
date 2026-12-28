@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 final class DiskProductImageStore implements ProductImageStore
 {
-    public function add(int $productId, string $sourcePath, string $extension, ?string $alt): int
+    public function add(int $productId, string $sourcePath, string $extension, ?string $alt, ?string $colorName = null): int
     {
         $path = Storage::disk(config('store.media_disk'))
             ->putFileAs("products/{$productId}", new File($sourcePath), Str::uuid().'.'.$extension);
@@ -20,6 +20,7 @@ final class DiskProductImageStore implements ProductImageStore
             'product_id' => $productId,
             'path' => $path,
             'alt' => $alt,
+            'color_name' => $colorName,
             'position' => ProductImageModel::where('product_id', $productId)->max('position') + 1,
         ])->id;
     }

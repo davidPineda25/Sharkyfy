@@ -18,6 +18,7 @@ final class EloquentCategoryRepository implements CategoryRepository
         return CategoryModel::updateOrCreate(['id' => $category->id], [
             'name' => $category->name,
             'slug' => $category->slug,
+            'department' => $category->department,
             'description' => $category->description,
             'color_hex' => $category->colorHex,
             'position' => $category->position,

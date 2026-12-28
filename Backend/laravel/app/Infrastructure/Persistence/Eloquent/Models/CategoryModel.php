@@ -9,7 +9,7 @@ class CategoryModel extends Model
 {
     protected $table = 'categories';
 
-    protected $fillable = ['name', 'slug', 'description', 'color_hex', 'position', 'is_active'];
+    protected $fillable = ['name', 'slug', 'department', 'description', 'color_hex', 'image_path', 'position', 'is_active'];
 
     protected $casts = ['is_active' => 'boolean', 'position' => 'integer'];
 

@@ -3,6 +3,10 @@
 namespace App\Console\Commands;
 
 use App\Infrastructure\Persistence\Eloquent\Models\ProductModel;
+use Database\Seeders\DemoCatalogSeeder;
+use Database\Seeders\DemoReviewSeeder;
+use Database\Seeders\RetireFirstDemoSeeder;
+use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use PDOException;
@@ -21,6 +25,17 @@ class PrepareStore extends Command
 
             if (ProductModel::withTrashed()->doesntExist()) {
                 DB::transaction(fn () => $this->call('db:seed', ['--force' => true]));
+            } else {
+                // New versions may add permissions.
+                $this->callSilently('db:seed', ['--class' => RolePermissionSeeder::class, '--force' => true]);
+            }
+            if (app()->isLocal() && RetireFirstDemoSeeder::isNeeded()) {
+                $this->line('  Replacing the first demo products with the new catalog...');
+                DB::transaction(function () {
+                    foreach ([RetireFirstDemoSeeder::class, DemoCatalogSeeder::class, DemoReviewSeeder::class] as $seeder) {
+                        $this->callSilently('db:seed', ['--class' => $seeder, '--force' => true]);
+                    }
+                });
             }
             $this->info('  Database ready: '.ProductModel::count().' products in "'.DB::getDatabaseName().'".');
 

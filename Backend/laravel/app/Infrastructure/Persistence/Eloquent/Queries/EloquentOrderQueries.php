@@ -12,11 +12,11 @@ use App\Infrastructure\Persistence\Eloquent\Models\PaymentModel;
 
 final class EloquentOrderQueries implements OrderQueries
 {
-    use BuildsPages;
+    use BuildsPages, LinksMedia;
 
     public function ofCustomer(int $userId, int $page): Page
     {
-        $query = OrderModel::with(['items.product', 'items.variant'])->where('user_id', $userId)
+        $query = OrderModel::with(['items.product.images', 'items.variant'])->where('user_id', $userId)
             ->latest('placed_at')->latest('id');
 
         return $this->page($query, $page, 10, fn (OrderModel $o) => $this->summary($o) + [
@@ -26,7 +26,7 @@ final class EloquentOrderQueries implements OrderQueries
 
     public function detail(string $number, ?int $ownerId = null): ?array
     {
-        $order = OrderModel::with(['items.product', 'items.variant', 'payments', 'statusChanges.user', 'user'])
+        $order = OrderModel::with(['items.product.images', 'items.variant', 'payments', 'statusChanges.user', 'user'])
             ->where('number', $number)
             ->when($ownerId !== null, fn ($q) => $q->where('user_id', $ownerId))->first();
 
@@ -92,8 +92,7 @@ final class EloquentOrderQueries implements OrderQueries
         return [
             'product_name' => $i->product_name,
             'product_slug' => $i->product->slug,
-            'model_key' => $i->product->model_key,
-            'color_hex' => $i->variant->color_hex,
+            'image' => $this->photoOf($i->product, $i->variant->color_name),
             'variant_label' => $i->variant_label,
             'sku' => $i->sku,
             'unit_price_cents' => $i->unit_price_cents,

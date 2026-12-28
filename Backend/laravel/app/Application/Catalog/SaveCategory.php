@@ -22,6 +22,7 @@ final readonly class SaveCategory
             id: $id,
             name: $data['name'],
             slug: $this->slugs->unique($data['name'], fn (string $slug) => $this->categories->slugExists($slug, $id)),
+            department: $data['department'] ?? null,
             description: $data['description'] ?? null,
             colorHex: $data['color_hex'],
             position: (int) ($data['position'] ?? 0),

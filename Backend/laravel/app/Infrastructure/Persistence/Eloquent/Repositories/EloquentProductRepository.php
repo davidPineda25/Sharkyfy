@@ -33,7 +33,7 @@ final readonly class EloquentProductRepository implements ProductRepository
             'tagline' => $product->tagline,
             'description' => $product->description,
             'status' => $product->status->value,
-            'model_key' => $product->modelKey,
+            'details' => $product->details,
             'is_featured' => $product->isFeatured,
         ]);
         $model->categories()->sync($product->categoryIds);
@@ -73,6 +73,7 @@ final readonly class EloquentProductRepository implements ProductRepository
                 'color_hex' => $variant->colorHex,
                 'size' => $variant->size,
                 'price_cents' => $variant->price->cents,
+                'compare_at_cents' => $variant->compareAt?->cents,
                 'position' => $position,
             ];
 

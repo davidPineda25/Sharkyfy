@@ -6,17 +6,19 @@ use App\Application\Catalog\CatalogQueries;
 use App\Application\Catalog\ProductFilter;
 use App\Application\Shared\Page;
 use App\Domain\Catalog\ProductStatus;
+use App\Domain\Order\OrderStatus;
 use App\Infrastructure\Persistence\Eloquent\Models\CategoryModel;
+use App\Infrastructure\Persistence\Eloquent\Models\OrderItemModel;
 use App\Infrastructure\Persistence\Eloquent\Models\ProductImageModel;
 use App\Infrastructure\Persistence\Eloquent\Models\ProductModel;
 use App\Infrastructure\Persistence\Eloquent\Models\ProductVariantModel;
+use App\Infrastructure\Persistence\Eloquent\Models\ReviewModel;
 use App\Infrastructure\Persistence\Eloquent\Models\StockMovementModel;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\Storage;
 
 final class EloquentCatalogQueries implements CatalogQueries
 {
-    use BuildsPages;
+    use BuildsPages, LinksMedia;
 
     public function categories(bool $onlyActive = true): array
     {
@@ -35,20 +37,31 @@ final class EloquentCatalogQueries implements CatalogQueries
             ->when($filter->category, fn ($q) => $q->whereHas(
                 'categories', fn ($q) => $q->where('slug', $filter->category)->where('is_active', true)
             ))
-            ->when($filter->featured, fn ($q) => $q->where('is_featured', true));
+            ->when($filter->department, fn ($q) => $q->whereHas(
+                'categories', fn ($q) => $q->where('department', $filter->department)->where('is_active', true)
+            ))
+            ->when($filter->featured, fn ($q) => $q->where('is_featured', true))
+            ->when($filter->slugs !== [], fn ($q) => $q->whereIn('slug', $filter->slugs))
+            ->when($filter->minRating, fn ($q) => $q->whereIn('id', ReviewModel::query()->select('product_id')
+                ->where('is_visible', true)->groupBy('product_id')->havingRaw('AVG(rating) >= ?', [$filter->minRating])));
 
         // One variant has to satisfy every condition at once.
-        if ($filter->minCents !== null || $filter->maxCents !== null || $filter->inStock) {
+        if ($filter->minCents !== null || $filter->maxCents !== null || $filter->inStock || $filter->onSale) {
             $query->whereHas('variants', fn ($q) => $q
                 ->when($filter->minCents !== null, fn ($q) => $q->where('price_cents', '>=', $filter->minCents))
                 ->when($filter->maxCents !== null, fn ($q) => $q->where('price_cents', '<=', $filter->maxCents))
-                ->when($filter->inStock, fn ($q) => $q->where('stock', '>', 0)));
+                ->when($filter->inStock, fn ($q) => $q->where('stock', '>', 0))
+                ->when($filter->onSale, fn ($q) => $q->whereNotNull('compare_at_cents')));
         }
 
         match ($filter->sort) {
             'price_asc' => $query->orderBy('min_price_cents'),
             'price_desc' => $query->orderByDesc('min_price_cents'),
             'rating' => $query->orderByDesc('rating'),
+            'best_selling' => $query->orderByDesc(OrderItemModel::query()->selectRaw('COALESCE(SUM(quantity), 0)')
+                ->join('orders', 'orders.id', '=', 'order_items.order_id')
+                ->whereIn('orders.status', array_column(OrderStatus::sold(), 'value'))
+                ->whereColumn('order_items.product_id', 'products.id')),
             'newest' => $query->latest(),
             default => $query->orderByDesc('is_featured'),
         };
@@ -127,17 +140,20 @@ final class EloquentCatalogQueries implements CatalogQueries
             'slug' => $p->slug,
             'tagline' => $p->tagline,
             'status' => $p->status,
-            'model_key' => $p->model_key,
             'is_featured' => $p->is_featured,
-            'image' => $p->images->isEmpty() ? null : $this->url($p->images->first()),
+            'image' => $this->photoOf($p),
+            'hover_image' => $this->mediaUrl($p->images->get(1)?->path),
             'min_price_cents' => (int) $p->min_price_cents,
             'max_price_cents' => (int) $p->variants->max('price_cents'),
+            'compare_at_cents' => $p->variants->sortBy('price_cents')->first()?->compare_at_cents,
             'stock' => (int) $p->variants->sum('stock'),
             'rating' => $p->rating === null ? null : round((float) $p->rating, 1),
             'reviews_count' => $p->reviews_count,
             'categories' => $p->categories->map($this->category(...))->all(),
             'colors' => $p->variants->whereNotNull('color_hex')->unique('color_hex')
-                ->map(fn ($v) => ['name' => $v->color_name, 'hex' => $v->color_hex])->values()->all(),
+                ->map(fn ($v) => [
+                    'name' => $v->color_name, 'hex' => $v->color_hex, 'image' => $this->photoOf($p, $v->color_name),
+                ])->values()->all(),
         ];
     }
 
@@ -146,8 +162,9 @@ final class EloquentCatalogQueries implements CatalogQueries
     {
         return $this->summary($p) + [
             'description' => $p->description,
+            'details' => $p->details ?? [],
             'images' => $p->images->map(fn (ProductImageModel $i) => [
-                'id' => $i->id, 'url' => $this->url($i), 'alt' => $i->alt,
+                'id' => $i->id, 'url' => $this->mediaUrl($i->path), 'alt' => $i->alt, 'color_name' => $i->color_name,
             ])->all(),
             'variants' => $p->variants->map(fn (ProductVariantModel $v) => [
                 'id' => $v->id,
@@ -156,6 +173,7 @@ final class EloquentCatalogQueries implements CatalogQueries
                 'color_hex' => $v->color_hex,
                 'size' => $v->size,
                 'price_cents' => $v->price_cents,
+                'compare_at_cents' => $v->compare_at_cents,
                 'stock' => $v->stock,
             ])->all(),
         ];
@@ -164,11 +182,7 @@ final class EloquentCatalogQueries implements CatalogQueries
     /** @return array<string, mixed> */
     private function category(CategoryModel $c): array
     {
-        return $c->only(['id', 'name', 'slug', 'description', 'color_hex', 'position', 'is_active']);
-    }
-
-    private function url(ProductImageModel $image): string
-    {
-        return Storage::disk(config('store.media_disk'))->url($image->path);
+        return $c->only(['id', 'name', 'slug', 'department', 'description', 'color_hex', 'position', 'is_active'])
+            + ['image' => $this->mediaUrl($c->image_path)];
     }
 }
