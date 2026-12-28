@@ -24,7 +24,7 @@ async function prepare() {
     return
   }
   draw = (a) => {
-    if (canvas.value && isModelKey(props.modelKey)) studio.draw(canvas.value, props.modelKey, props.color ?? '#f0788c', a)
+    if (canvas.value && isModelKey(props.modelKey)) studio.draw(canvas.value, props.modelKey, props.color ?? '#2dc9b5', a)
   }
   draw(angle)
   drawn.value = true
@@ -54,5 +54,5 @@ onBeforeUnmount(() => {
 <template>
   <canvas v-if="showsModel" ref="canvas" width="560" height="560" class="aspect-square w-full transition-opacity duration-300" :class="drawn ? 'opacity-100' : 'opacity-0'" role="img" :aria-label="name" />
   <img v-else-if="image" :src="image" :alt="name" class="aspect-square w-full object-cover" loading="lazy" />
-  <div v-else class="grid aspect-square w-full place-items-center p-6 text-center font-display text-2xl font-extrabold">{{ name }}</div>
+  <div v-else class="grid aspect-square w-full place-items-center p-6 text-center font-display text-2xl font-semibold">{{ name }}</div>
 </template>

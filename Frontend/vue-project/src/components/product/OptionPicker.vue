@@ -24,15 +24,15 @@ function chooseSize(size: string) {
     <fieldset v-if="colors.length">
       <legend class="mb-3 text-[15px]"><span class="font-semibold">Color</span> {{ model.color_name }}</legend>
       <div class="flex flex-wrap gap-3">
-        <button v-for="v in colors" :key="v.id" type="button" class="grid size-12 place-items-center rounded-full border-2 transition-colors" :class="v.color_name === model.color_name ? 'border-wine' : 'border-transparent hover:border-wine/30'" :aria-label="v.color_name ?? ''" :aria-pressed="v.color_name === model.color_name" @click="chooseColor(v.color_name)">
-          <span class="size-9 rounded-full ring-1 ring-wine/15" :style="{ backgroundColor: v.color_hex ?? '#e4d8dd' }" />
+        <button v-for="v in colors" :key="v.id" type="button" class="grid size-12 place-items-center rounded-full border-2 transition-colors" :class="v.color_name === model.color_name ? 'border-ink' : 'border-transparent hover:border-ink/30'" :aria-label="v.color_name ?? ''" :aria-pressed="v.color_name === model.color_name" @click="chooseColor(v.color_name)">
+          <span class="size-9 rounded-full ring-1 ring-ink/15" :style="{ backgroundColor: v.color_hex ?? '#cde8e5' }" />
         </button>
       </div>
     </fieldset>
     <fieldset v-if="sizes.length">
       <legend class="mb-3 text-[15px] font-semibold">Size</legend>
       <div class="flex flex-wrap gap-2">
-        <button v-for="s in sizes" :key="s" type="button" class="min-h-12 rounded-lg border-2 px-5 font-semibold transition-colors disabled:opacity-40" :class="s === model.size ? 'border-wine bg-wine text-white' : 'border-line hover:border-wine'" :aria-pressed="s === model.size" :disabled="!match(model.color_name, s)" @click="chooseSize(s)">{{ s }}</button>
+        <button v-for="s in sizes" :key="s" type="button" class="min-h-12 rounded-lg border-2 px-5 font-semibold transition-colors disabled:opacity-40" :class="s === model.size ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'" :aria-pressed="s === model.size" :disabled="!match(model.color_name, s)" @click="chooseSize(s)">{{ s }}</button>
       </div>
     </fieldset>
   </div>
