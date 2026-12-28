@@ -8,7 +8,7 @@ const isDevelopment = import.meta.env.DEV
 </script>
 
 <template>
-  <div v-if="problem && !hasData" class="mx-auto my-10 grid max-w-xl justify-items-center gap-4 rounded-3xl bg-mist px-6 py-12 text-center" role="alert">
+  <div v-if="problem && !hasData" class="mx-auto my-10 grid max-w-xl justify-items-center gap-4 rounded-2xl bg-mist px-6 py-12 text-center" role="alert">
     <IconGlyph name="alert" class="size-9! text-lagoon" />
     <p class="font-display text-xl font-semibold">{{ problem.message }}</p>
     <template v-if="problem.isOffline">

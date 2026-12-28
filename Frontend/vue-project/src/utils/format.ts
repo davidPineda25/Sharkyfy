@@ -15,3 +15,6 @@ const PAYMENT_METHODS: Record<string, string> = { card: 'Card', pse: 'PSE', nequ
 export const paymentMethod = (key: string) => PAYMENT_METHODS[key] ?? key
 
 export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** "10% off" or "$50.000 off". */
+export const offer = (kind: string, value: number) => `${kind === 'percent' ? `${value}%` : money(value)} off`

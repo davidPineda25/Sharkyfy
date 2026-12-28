@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Only for a pointer that can really hover, so a tap never gets stuck in the hover state. */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
 @theme {
   /* One family of blue-greens, from deep water to foam. Every color in the store comes from here. */
   --color-ink: #04384a;
@@ -71,16 +74,25 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
   }
 
-  .water {
-    background: linear-gradient(115deg, var(--color-abyss), var(--color-lagoon) 55%, #178a8d);
+  .product-grid {
+    @apply grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-12;
   }
 
-  .shallows {
-    background: linear-gradient(180deg, #f6fdfc, #cdf2ec);
+  /** The even, pale ground behind every product photo. */
+  .tile {
+    @apply relative overflow-hidden rounded-xl bg-mist;
+  }
+
+  .tile img {
+    mix-blend-mode: multiply;
+  }
+
+  .bg-mist .tile {
+    @apply bg-white;
   }
 
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] disabled:opacity-50;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-base font-semibold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] disabled:opacity-50;
   }
 
   .btn-main {
@@ -92,11 +104,11 @@
   }
 
   .btn-line {
-    @apply border-2 border-ink/20 text-ink hover:border-ink;
+    @apply border border-ink/25 bg-white text-ink hover:border-ink;
   }
 
   .btn-clear {
-    @apply border-2 border-white/60 text-white hover:border-white hover:bg-white/10;
+    @apply border border-white/60 text-white hover:border-white hover:bg-white/10;
   }
 
   .btn-sm {
@@ -104,15 +116,15 @@
   }
 
   .link {
-    @apply font-semibold underline decoration-2 underline-offset-4 hover:text-lagoon;
+    @apply font-semibold underline decoration-1 underline-offset-4 hover:text-lagoon;
   }
 
   .chip {
-    @apply inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-line px-4 text-[15px] font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white;
+    @apply inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line bg-white px-3.5 text-[15px] font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white;
   }
 
   .input {
-    @apply min-h-12 w-full rounded-xl border-2 border-line bg-white px-3.5 text-base text-ink transition-colors placeholder:text-ink-soft/80 hover:border-ink/40 focus:border-lagoon focus:outline-none;
+    @apply min-h-12 w-full rounded-lg border border-ink/20 bg-white px-3.5 text-base text-ink transition-colors placeholder:text-ink-soft/80 hover:border-ink/40 focus:border-lagoon focus:outline-none;
   }
 
   textarea.input {
@@ -148,9 +160,130 @@
   }
 }
 
+/* Sections rise into place the first time they enter the screen (see directives/reveal.ts). */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+/* Large photos drift a little slower than the page, where the browser can tie it to the scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
 @keyframes drift {
+  from {
+    transform: translateY(-5%) scale(1.12);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translateY(5%) scale(1.12);
+  }
+}
+
+.page-leave-active {
+  transition: opacity 0.14s ease-in;
+}
+
+.page-enter-active {
+  transition:
+    opacity 0.32s ease-out,
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-leave-to {
+  opacity: 0;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.pop-in {
+  animation: pop-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+/* Panels that slide in from an edge. They are native dialogs, so the browser keeps the focus inside. */
+.sheet {
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    overlay 0.38s allow-discrete,
+    display 0.38s allow-discrete;
+}
+
+.sheet::backdrop {
+  background: rgb(4 56 74 / 0);
+  transition:
+    background-color 0.3s ease,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.sheet[open]::backdrop {
+  background: rgb(4 56 74 / 0.45);
+}
+
+.sheet-right {
+  transform: translateX(100%);
+}
+
+.sheet-left {
+  transform: translateX(-100%);
+}
+
+.sheet-bottom {
+  transform: translateY(100%);
+}
+
+.sheet[open] {
+  transform: none;
+}
+
+@starting-style {
+  .sheet[open]::backdrop {
+    background: rgb(4 56 74 / 0);
+  }
+
+  .sheet-right[open] {
+    transform: translateX(100%);
+  }
+
+  .sheet-left[open] {
+    transform: translateX(-100%);
+  }
+
+  .sheet-bottom[open] {
+    transform: translateY(100%);
   }
 }
 

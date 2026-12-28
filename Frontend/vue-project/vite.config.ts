@@ -7,7 +7,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const target = loadEnv(mode, process.cwd(), '').API_PROXY_TARGET || 'http://127.0.0.1:8000'
+  const env = loadEnv(mode, process.cwd(), '')
+  const target = env.API_PROXY_TARGET || 'http://127.0.0.1:8000'
   const forward: ProxyOptions = {
     target,
     configure: (proxy) => {
@@ -21,7 +22,8 @@ export default defineConfig(({ mode }) => {
   const proxy = { '/api': forward, '/storage': forward }
 
   return {
-    plugins: [vue(), tailwindcss(), vueDevTools()],
+    // Vue DevTools puts a button over the store, so it is off unless VUE_DEVTOOLS=1 is set in .env.
+    plugins: [vue(), tailwindcss(), env.VUE_DEVTOOLS === '1' && vueDevTools()],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -29,7 +31,5 @@ export default defineConfig(({ mode }) => {
     },
     server: { port: 5173, strictPort: true, proxy },
     preview: { port: 5173, proxy },
-    // Three.js is the only large chunk and it loads after the page is usable.
-    build: { chunkSizeWarningLimit: 800 },
   }
 })
