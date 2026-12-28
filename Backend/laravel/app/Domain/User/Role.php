@@ -19,6 +19,7 @@ enum Role: string
                 Permission::ManageStock,
                 Permission::ViewOrders,
                 Permission::ModerateReviews,
+                Permission::ManageSupport,
             ],
             self::Customer => [],
         };

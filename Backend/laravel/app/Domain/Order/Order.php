@@ -22,6 +22,8 @@ final class Order
         public readonly ?string $notes,
         public readonly \DateTimeImmutable $placedAt,
         private OrderStatus $status,
+        public readonly ?string $couponCode = null,
+        public readonly ?Money $discount = null,
     ) {
         if ($items === []) {
             throw new RuleViolation('Your cart is empty.');
@@ -40,14 +42,18 @@ final class Order
         array $items,
         ShippingPolicy $policy,
         ?string $notes,
+        ?string $couponCode = null,
+        ?Money $discount = null,
     ): self {
         if ($items === []) {
             throw new RuleViolation('Your cart is empty.');
         }
 
+        // Free shipping depends on what was bought, so a coupon never takes it away.
         return new self(
             null, $number, $userId, $addressId, $shippingAddress, $items,
             $policy->feeFor(self::sum($items)), $notes, new \DateTimeImmutable, OrderStatus::Pending,
+            $couponCode, $discount,
         );
     }
 
@@ -63,7 +69,9 @@ final class Order
 
     public function total(): Money
     {
-        return $this->subtotal()->plus($this->shipping);
+        $subtotal = $this->subtotal();
+
+        return ($this->discount ? $subtotal->minus($this->discount) : $subtotal)->plus($this->shipping);
     }
 
     public function isAwaitingPayment(): bool

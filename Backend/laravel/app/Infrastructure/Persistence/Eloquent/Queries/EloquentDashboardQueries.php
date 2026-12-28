@@ -4,10 +4,12 @@ namespace App\Infrastructure\Persistence\Eloquent\Queries;
 
 use App\Application\Dashboard\DashboardQueries;
 use App\Domain\Order\OrderStatus;
+use App\Domain\Support\TicketStatus;
 use App\Infrastructure\Persistence\Eloquent\Models\OrderItemModel;
 use App\Infrastructure\Persistence\Eloquent\Models\OrderModel;
 use App\Infrastructure\Persistence\Eloquent\Models\ProductVariantModel;
 use App\Infrastructure\Persistence\Eloquent\Models\ReviewModel;
+use App\Infrastructure\Persistence\Eloquent\Models\SupportTicketModel;
 
 final class EloquentDashboardQueries implements DashboardQueries
 {
@@ -48,6 +50,7 @@ final class EloquentDashboardQueries implements DashboardQueries
                 ->map(fn (ProductVariantModel $v) => [
                     'variant_id' => $v->id, 'name' => $v->product->name, 'label' => $v->label(), 'stock' => $v->stock,
                 ])->all(),
+            'open_tickets' => SupportTicketModel::where('status', TicketStatus::Open->value)->count(),
             'latest_reviews' => ReviewModel::with(['user', 'product'])->latest('id')->limit(3)->get()
                 ->map(fn (ReviewModel $r) => [
                     'id' => $r->id, 'author' => $r->user->name, 'product' => $r->product->name,

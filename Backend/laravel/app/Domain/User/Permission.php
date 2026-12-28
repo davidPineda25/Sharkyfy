@@ -12,5 +12,7 @@ enum Permission: string
     case ViewPayments = 'payments.view';
     case RefundPayments = 'payments.refund';
     case ManageUsers = 'users.manage';
+    case ManageSupport = 'support.manage';
+    case ManageCoupons = 'coupons.manage';
     case ModerateReviews = 'reviews.moderate';
 }

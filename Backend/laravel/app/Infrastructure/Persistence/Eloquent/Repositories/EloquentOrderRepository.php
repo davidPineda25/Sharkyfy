@@ -29,6 +29,12 @@ final class EloquentOrderRepository implements OrderRepository
         return $number;
     }
 
+    public function idFor(string $number, string $email): ?int
+    {
+        return OrderModel::where('number', mb_strtoupper(trim($number)))
+            ->whereHas('user', fn ($q) => $q->where('email', mb_strtolower(trim($email))))->value('id');
+    }
+
     public function add(Order $order): Order
     {
         $model = OrderModel::create([
@@ -38,6 +44,8 @@ final class EloquentOrderRepository implements OrderRepository
             'status' => $order->status()->value,
             'currency' => $order->total()->currency,
             'subtotal_cents' => $order->subtotal()->cents,
+            'coupon_code' => $order->couponCode,
+            'discount_cents' => $order->discount?->cents ?? 0,
             'shipping_cents' => $order->shipping->cents,
             'total_cents' => $order->total()->cents,
             'shipping_address' => $order->shippingAddress,
@@ -95,6 +103,7 @@ final class EloquentOrderRepository implements OrderRepository
             ))->all(),
             new Money($m->shipping_cents, $m->currency), $m->notes,
             $m->placed_at->toDateTimeImmutable(), OrderStatus::from($m->status),
+            $m->coupon_code, new Money($m->discount_cents ?? 0, $m->currency),
         );
     }
 }

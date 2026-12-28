@@ -9,6 +9,9 @@ Your payment for order **{{ $number }}** went through. We are getting it ready.
 @foreach ($lines as $line)
 | {{ $line['name'] }} | {{ $line['quantity'] }} | {{ $line['total'] }} |
 @endforeach
+@if ($discount)
+| Discount | | -{{ $discount }} |
+@endif
 | Shipping | | {{ $shipping }} |
 | **Total** | | **{{ $total }}** |
 </x-mail::table>

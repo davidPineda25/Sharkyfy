@@ -2,22 +2,28 @@
 
 namespace App\Application\Order;
 
+use App\Application\Promotion\ApplyCoupon;
 use App\Domain\Catalog\SellableVariant;
 use App\Domain\Catalog\StockLedger;
 use App\Domain\Order\Order;
 use App\Domain\Order\OrderItem;
 use App\Domain\Order\ShippingPolicy;
+use App\Domain\Shared\RuleViolation;
 
 /** Prices a cart with current catalog data. The browser never decides a price. */
 final readonly class QuoteCart
 {
-    public function __construct(private StockLedger $stock, private ShippingPolicy $shipping) {}
+    public function __construct(
+        private StockLedger $stock,
+        private ShippingPolicy $shipping,
+        private ApplyCoupon $applyCoupon,
+    ) {}
 
     /**
      * @param  array<int, int>  $quantities  variant id => quantity
      * @return array<string, mixed>
      */
-    public function handle(array $quantities): array
+    public function handle(array $quantities, ?string $couponCode = null, ?int $userId = null): array
     {
         $variants = $this->stock->find(array_keys($quantities));
         $lines = [];
@@ -45,11 +51,24 @@ final readonly class QuoteCart
         $subtotal = $items === [] ? null : Order::sum($items);
         $fee = $subtotal === null ? null : $this->shipping->feeFor($subtotal);
 
+        $discount = null;
+        $couponProblem = null;
+        if ($couponCode !== null && $subtotal !== null) {
+            try {
+                [, $discount] = $this->applyCoupon->handle($couponCode, $subtotal, $userId);
+            } catch (RuleViolation $e) {
+                // A coupon that does not apply is a note in the bag, not a failed request.
+                $couponProblem = $e->getMessage();
+            }
+        }
+
         return [
             'lines' => $lines,
             'subtotal_cents' => $subtotal?->cents ?? 0,
+            'discount_cents' => $discount?->cents ?? 0,
+            'coupon_problem' => $couponProblem,
             'shipping_cents' => $fee?->cents ?? 0,
-            'total_cents' => $subtotal?->plus($fee)->cents ?? 0,
+            'total_cents' => ($discount ? $subtotal->minus($discount) : $subtotal)?->plus($fee)->cents ?? 0,
             'free_shipping_from_cents' => $this->shipping->freeFrom->cents,
             'currency' => $this->shipping->fee->currency,
             'can_checkout' => $items !== [] && count($items) === count($quantities),

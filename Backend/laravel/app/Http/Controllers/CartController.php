@@ -10,6 +10,6 @@ class CartController extends Controller
 {
     public function quote(CartRequest $request, QuoteCart $quote): JsonResponse
     {
-        return $this->data($quote->handle($request->quantities()));
+        return $this->data($quote->handle($request->quantities(), $request->coupon(), auth('sanctum')->id()));
     }
 }

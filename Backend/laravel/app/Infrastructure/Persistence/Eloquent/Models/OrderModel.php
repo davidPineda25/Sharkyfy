@@ -12,11 +12,12 @@ class OrderModel extends Model
 
     protected $fillable = [
         'number', 'user_id', 'address_id', 'status', 'currency', 'subtotal_cents',
-        'shipping_cents', 'total_cents', 'shipping_address', 'notes', 'placed_at',
+        'coupon_code', 'discount_cents', 'shipping_cents', 'total_cents', 'shipping_address', 'notes', 'placed_at',
     ];
 
     protected $casts = [
         'subtotal_cents' => 'integer',
+        'discount_cents' => 'integer',
         'shipping_cents' => 'integer',
         'total_cents' => 'integer',
         'shipping_address' => 'array',

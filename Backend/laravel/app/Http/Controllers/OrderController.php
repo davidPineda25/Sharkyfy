@@ -31,10 +31,23 @@ class OrderController extends Controller
     public function store(PlaceOrderRequest $request, PlaceOrder $place): JsonResponse
     {
         $order = $place->handle(
-            $request->user()->id, $request->integer('address_id'), $request->quantities(), $request->input('notes'),
+            $request->user()->id, $request->integer('address_id'), $request->quantities(),
+            $request->input('notes'), $request->coupon(),
         );
 
         return $this->detail($request, $order->number, 201);
+    }
+
+    /** Status of an order without signing in. It never shows the address or the payment. */
+    public function track(Request $request): JsonResponse
+    {
+        $input = $request->validate([
+            'number' => ['required', 'string', 'max:24'],
+            'email' => ['required', 'email', 'max:190'],
+        ]);
+
+        return $this->data($this->orders->tracking($input['number'], $input['email'])
+            ?? throw new NotFound('We could not find that order. Check the number and the email you bought with.'));
     }
 
     public function pay(PayOrderRequest $request, string $number, PayOrder $pay): JsonResponse

@@ -9,10 +9,16 @@ class CartRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'coupon' => ['nullable', 'string', 'max:30'],
             'items' => ['required', 'array', 'min:1', 'max:50'],
             'items.*.variant_id' => ['required', 'integer', 'distinct'],
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:99'],
         ];
+    }
+
+    public function coupon(): ?string
+    {
+        return $this->filled('coupon') ? $this->input('coupon') : null;
     }
 
     /** @return array<int, int> variant id => quantity */

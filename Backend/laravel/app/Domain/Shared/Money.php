@@ -18,6 +18,13 @@ final readonly class Money
         return new self($this->cents + $other->cents, $this->currency);
     }
 
+    public function minus(self $other): self
+    {
+        $this->assertSameCurrency($other);
+
+        return new self($this->cents - $other->cents, $this->currency);
+    }
+
     public function times(int $quantity): self
     {
         return new self($this->cents * $quantity, $this->currency);

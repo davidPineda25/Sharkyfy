@@ -16,6 +16,7 @@ class OrderPaidMail extends Mailable
         public string $customer,
         public string $number,
         public array $lines,
+        public ?string $discount,
         public string $shipping,
         public string $total,
     ) {}

@@ -36,6 +36,8 @@ final class EloquentOrderQueries implements OrderQueries
 
         return $this->summary($order) + [
             'subtotal_cents' => $order->subtotal_cents,
+            'coupon_code' => $order->coupon_code,
+            'discount_cents' => $order->discount_cents,
             'shipping_cents' => $order->shipping_cents,
             'shipping_address' => $order->shipping_address,
             'notes' => $order->notes,
@@ -57,6 +59,29 @@ final class EloquentOrderQueries implements OrderQueries
                 'status' => $c->status,
                 'at' => $c->created_at->toIso8601String(),
             ] + ($ownerId === null ? ['by' => $c->user?->name] : []))->all(),
+        ];
+    }
+
+    public function tracking(string $number, string $email): ?array
+    {
+        $order = OrderModel::with(['items.product.images', 'items.variant', 'statusChanges'])
+            ->where('number', mb_strtoupper(trim($number)))
+            ->whereHas('user', fn ($q) => $q->where('email', mb_strtolower(trim($email))))->first();
+
+        return $order === null ? null : [
+            'number' => $order->number,
+            'status' => $order->status,
+            'placed_at' => $order->placed_at->toIso8601String(),
+            'city' => $order->shipping_address['city'] ?? null,
+            'items' => $order->items->map(fn (OrderItemModel $i) => [
+                'product_name' => $i->product_name,
+                'variant_label' => $i->variant_label,
+                'quantity' => $i->quantity,
+                'image' => $this->photoOf($i->product, $i->variant->color_name),
+            ])->all(),
+            'history' => $order->statusChanges->map(fn (OrderStatusChangeModel $c) => [
+                'status' => $c->status, 'at' => $c->created_at->toIso8601String(),
+            ])->all(),
         ];
     }
 

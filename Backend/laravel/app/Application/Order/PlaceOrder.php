@@ -2,6 +2,7 @@
 
 namespace App\Application\Order;
 
+use App\Application\Promotion\ApplyCoupon;
 use App\Application\Shared\Transaction;
 use App\Domain\Address\AddressRepository;
 use App\Domain\Catalog\StockLedger;
@@ -20,6 +21,7 @@ final readonly class PlaceOrder
         private StockLedger $stock,
         private OrderRepository $orders,
         private ShippingPolicy $shipping,
+        private ApplyCoupon $applyCoupon,
         private Transaction $transaction,
     ) {}
 
@@ -28,9 +30,9 @@ final readonly class PlaceOrder
      *
      * @param  array<int, int>  $quantities  variant id => quantity
      */
-    public function handle(int $userId, int $addressId, array $quantities, ?string $notes): Order
+    public function handle(int $userId, int $addressId, array $quantities, ?string $notes, ?string $couponCode = null): Order
     {
-        return $this->transaction->run(function () use ($userId, $addressId, $quantities, $notes) {
+        return $this->transaction->run(function () use ($userId, $addressId, $quantities, $notes, $couponCode) {
             $address = $this->addresses->findOwned($addressId, $userId) ?? throw new NotFound('Address not found.');
             $variants = $this->stock->lock(array_keys($quantities));
             $items = [];
@@ -49,9 +51,13 @@ final readonly class PlaceOrder
                 );
             }
 
+            [$coupon, $discount] = $couponCode !== null && $items !== []
+                ? $this->applyCoupon->handle($couponCode, Order::sum($items), $userId, reserve: true)
+                : [null, null];
+
             $order = $this->orders->add(Order::place(
                 $this->orders->nextNumber(), $userId, $address->id, $address->snapshot(),
-                $items, $this->shipping, $notes,
+                $items, $this->shipping, $notes, $coupon?->code, $discount,
             ));
 
             foreach ($order->items as $item) {

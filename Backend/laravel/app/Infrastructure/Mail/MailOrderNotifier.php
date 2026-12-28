@@ -24,6 +24,7 @@ final readonly class MailOrderNotifier implements OrderNotifier
                 'quantity' => $item->quantity,
                 'total' => self::format($item->total()->cents),
             ], $order->items),
+            discount: $order->discount?->cents ? self::format($order->discount->cents) : null,
             shipping: self::format($order->shipping->cents),
             total: self::format($order->total()->cents),
         )));
