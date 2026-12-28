@@ -17,7 +17,7 @@ class ThumbnailStudio {
     this.renderer.toneMappingExposure = 1
     this.scene.environment = studioLight(this.renderer)
     this.scene.environmentIntensity = 0.6
-    const key = new DirectionalLight('#fff4ea', 1.6)
+    const key = new DirectionalLight('#f3fffd', 1.6)
     key.position.set(2, 4, 3)
     this.scene.add(key)
     this.camera.position.set(0, 1, 4.35)

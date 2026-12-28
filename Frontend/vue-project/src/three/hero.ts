@@ -63,12 +63,12 @@ export class HeroStage {
     this.renderer.toneMappingExposure = 1
     this.scene.environment = studioLight(this.renderer)
     this.scene.environmentIntensity = 0.6
-    const sun = new DirectionalLight('#fff1e2', 2)
+    const sun = new DirectionalLight('#f3fffd', 2)
     sun.position.set(1.5, 5, 4)
     this.world.rotation.set(0.12, -0.42, 0)
     this.scene.add(sun, this.world)
 
-    this.shark = buildShark('#2350e8', '#fbeef0', '#dde84a')
+    this.shark = buildShark('#2dd9c0', '#f4fffd', '#04384a')
     this.world.add(this.shark.root)
 
     this.floaters = products.slice(0, SPOTS.length).flatMap((product, i) => {

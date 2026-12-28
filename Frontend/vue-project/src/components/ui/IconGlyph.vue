@@ -9,6 +9,11 @@ const PATHS = {
   menu: 'M4 7h16M4 12h16M4 17h16',
   left: 'M15 5l-7 7 7 7',
   right: 'M9 5l7 7-7 7',
+  alert: 'M12 3 2 20h20L12 3Zm0 7v4m0 3v.01',
+  sliders: 'M4 7h9m5 0h2M4 17h2m5 0h9M13 4.500v5M6 14.500v5M18 7h-5M11 17H6',
+  truck: 'M2 6h12v11H2V6Zm12 4h4l4 4v3h-8v-7ZM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  card: 'M2 6h20v13H2V6Zm0 4h20M6 15h4',
+  route: 'M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 18h7a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7',
   check: 'M4 12.500 9.500 18 20 6.500',
   trash: 'M4 7h16M9 7V4h6v3m-8 0 1 14h8l1-14',
 } as const

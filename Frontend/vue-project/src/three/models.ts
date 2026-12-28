@@ -2,8 +2,8 @@ import { Box3, Group, Mesh, Path, Shape, SphereGeometry, Vector3 } from 'three'
 import { disposeMaterial, glass, glow, matte, metal, paint, satin } from './materials'
 import { box, cylinder, extrude, group, lathe, mesh, torus, tube } from './shapes'
 
-const INK = '#241019'
-const CREAM = '#f4ece6'
+const INK = '#04303f'
+const CREAM = '#eefaf7'
 
 type Builder = (color: string) => Group
 
@@ -41,9 +41,9 @@ function speaker(color: string) {
     mesh(tube([[-0.5, 0.8, 0], [-0.42, 1.14, 0], [0, 1.24, 0], [0.42, 1.14, 0], [0.5, 0.8, 0]], 0.06), dark),
   )
   for (const r of [0.34, 0.44, 0.53]) {
-    g.add(mesh(torus(r, 0.014), matte('#54303f'), [0, -0.04, 0.445]))
+    g.add(mesh(torus(r, 0.014), matte('#1d5a68'), [0, -0.04, 0.445]))
   }
-  g.add(mesh(new SphereGeometry(0.03, 16, 12), glow('#dde84a'), [0.62, 0.62, 0.43]))
+  g.add(mesh(new SphereGeometry(0.03, 16, 12), glow('#3cf8d5'), [0.62, 0.62, 0.43]))
   return g
 }
 
@@ -54,8 +54,8 @@ function turntable(color: string) {
   const g = group(
     mesh(box(2.3, 0.26, 1.75, 0.1), main),
     mesh(cylinder(0.76, 0.76, 0.08), steel, [-0.24, 0.17, 0]),
-    mesh(cylinder(0.73, 0.73, 0.03), satin('#1a0c13', 0.35), [-0.24, 0.225, 0]),
-    mesh(cylinder(0.24, 0.24, 0.034), paint('#ff6a45'), [-0.24, 0.227, 0]),
+    mesh(cylinder(0.73, 0.73, 0.03), satin('#03222d', 0.35), [-0.24, 0.225, 0]),
+    mesh(cylinder(0.24, 0.24, 0.034), paint('#3cf8d5'), [-0.24, 0.227, 0]),
     mesh(cylinder(0.02, 0.02, 0.12), steel, [-0.24, 0.27, 0]),
     mesh(cylinder(0.15, 0.17, 0.14), dark, [0.86, 0.2, -0.5]),
     mesh(tube([[0.86, 0.33, -0.62], [0.86, 0.33, 0.1], [0.72, 0.32, 0.42], [0.42, 0.29, 0.5]], 0.028), steel),
@@ -64,7 +64,7 @@ function turntable(color: string) {
     mesh(cylinder(0.09, 0.09, 0.07), steel, [0.9, 0.16, 0.66]),
   )
   for (const r of [0.34, 0.44, 0.54, 0.64]) {
-    g.add(mesh(torus(r, 0.004), matte('#4a2b38'), [-0.24, 0.242, 0], [Math.PI / 2, 0, 0]))
+    g.add(mesh(torus(r, 0.004), matte('#12505f'), [-0.24, 0.242, 0], [Math.PI / 2, 0, 0]))
   }
   for (const x of [-0.95, 0.95]) {
     for (const z of [-0.68, 0.68]) g.add(mesh(cylinder(0.12, 0.1, 0.12), dark, [x, -0.18, z]))
@@ -76,7 +76,7 @@ function turntable(color: string) {
 function keyboard(color: string) {
   const main = paint(color)
   const cap = matte(CREAM)
-  const accent = matte('#dde84a')
+  const accent = matte('#3cf8d5')
   const g = group(mesh(box(2.7, 0.2, 1.02, 0.09), main), mesh(box(2.54, 0.06, 0.86, 0.02), matte(INK), [0, 0.085, 0]))
   const unit = 0.158
   const rows: number[][] = [
@@ -110,7 +110,7 @@ function lamp(color: string) {
   const steel = metal()
   const head = group(
     mesh(lathe([[0.1, 0.34], [0.16, 0.3], [0.5, -0.16], [0.47, -0.16], [0.13, 0.27], [0, 0.28]]), main),
-    mesh(new SphereGeometry(0.2, 32, 24), glow('#ffe3a6', 1.7), [0, -0.04, 0]),
+    mesh(new SphereGeometry(0.2, 32, 24), glow('#d8fff6', 1.7), [0, -0.04, 0]),
     mesh(cylinder(0.08, 0.1, 0.14), steel, [0, 0.38, 0]),
   )
   head.position.set(0.72, 0.86, 0)
@@ -137,13 +137,13 @@ function planter(color: string) {
     }
   }
   wall.computeVertexNormals()
-  g.add(mesh(wall, main), mesh(cylinder(0.57, 0.57, 0.04), matte('#3a2218'), [0, 0.31, 0]))
+  g.add(mesh(wall, main), mesh(cylinder(0.57, 0.57, 0.04), matte('#06303c'), [0, 0.31, 0]))
 
   const leaf = new Shape()
   leaf.moveTo(0, 0)
   leaf.bezierCurveTo(0.2, 0.25, 0.17, 0.8, 0, 1.15)
   leaf.bezierCurveTo(-0.17, 0.8, -0.2, 0.25, 0, 0)
-  const greens = [matte('#2f7d55'), matte('#49a06a'), matte('#1f6148')]
+  const greens = [matte('#1b9a8f'), matte('#2dc9b5'), matte('#0e6f80')]
   const blade = extrude(leaf, 0.012, 0.01)
   const bend = blade.getAttribute('position')
   for (let i = 0; i < bend.count; i++) bend.setZ(i, bend.getZ(i) + bend.getY(i) ** 2 * 0.42)
@@ -198,7 +198,7 @@ function watch(color: string) {
     mesh(cylinder(0.07, 0.07, 0.16), steel, [0.74, 0, 0], [0, 0, Math.PI / 2]),
     mesh(box(0.045, 0.3, 0.02, 0.01), cream, [-0.09, 0.1, 0.165], [0, 0, 0.75]),
     mesh(box(0.035, 0.42, 0.02, 0.01), cream, [0.14, 0.13, 0.175], [0, 0, -0.85]),
-    mesh(box(0.014, 0.5, 0.02, 0.005), glow('#dde84a', 0.7), [0, -0.12, 0.185], [0, 0, 0.12]),
+    mesh(box(0.014, 0.5, 0.02, 0.005), glow('#3cf8d5', 0.7), [0, -0.12, 0.185], [0, 0, 0.12]),
     mesh(cylinder(0.04, 0.04, 0.05), steel, [0, 0, 0.17], face),
   )
   for (let i = 0; i < 12; i++) {
@@ -244,7 +244,7 @@ function sunglasses(color: string) {
   outline(lens, 0.9)
   const rimGeometry = extrude(rim, 0.09, 0.035)
   const lensGeometry = extrude(lens, 0.01, 0.005)
-  const tint = glass('#2a0f1c', 0.82)
+  const tint = glass('#04384a', 0.82)
   for (const side of [-1, 1]) {
     const eye = group(mesh(rimGeometry, main), mesh(lensGeometry, tint, [0, 0, 0.02]))
     eye.position.x = side * 0.7
@@ -306,7 +306,7 @@ function skateboard(color: string) {
     )
     for (const z of [-0.36, 0.36]) {
       g.add(
-        mesh(lathe([[0, 0.09], [0.1, 0.09], [0.145, 0.05], [0.145, -0.05], [0.1, -0.09], [0, -0.09]], 48), matte('#dde84a'), [x, -0.21, z], [Math.PI / 2, 0, 0]),
+        mesh(lathe([[0, 0.09], [0.1, 0.09], [0.145, 0.05], [0.145, -0.05], [0.1, -0.09], [0, -0.09]], 48), matte('#3cf8d5'), [x, -0.21, z], [Math.PI / 2, 0, 0]),
         mesh(cylinder(0.045, 0.045, 0.2), steel, [x, -0.21, z], [Math.PI / 2, 0, 0]),
       )
     }
@@ -321,7 +321,7 @@ function mug(color: string) {
   return group(
     mesh(lathe([[0, -0.72], [0.56, -0.72], [0.66, -0.6], [0.68, 0.7], [0.58, 0.7], [0.57, -0.5], [0, -0.55]]), main),
     mesh(torus(0.4, 0.115), main, [0.74, -0.02, 0]),
-    mesh(cylinder(0.575, 0.575, 0.02), satin('#3b1c10', 0.12), [0, 0.46, 0]),
+    mesh(cylinder(0.575, 0.575, 0.02), satin('#052f3b', 0.12), [0, 0.46, 0]),
     mesh(finMark(0.5), matte(CREAM), [-0.02, -0.02, 0.67]),
   )
 }

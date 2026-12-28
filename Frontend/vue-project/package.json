@@ -16,8 +16,8 @@
     "format": "oxfmt src/"
   },
   "dependencies": {
-    "@fontsource-variable/anybody": "^6.0.1",
     "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/unbounded": "^6.0.1",
     "axios": "^1.23.0",
     "pinia": "^3.0.4",
     "three": "^0.188.0",

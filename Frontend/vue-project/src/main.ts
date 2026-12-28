@@ -1,4 +1,4 @@
-import '@fontsource-variable/anybody/standard.css'
+import '@fontsource-variable/unbounded/index.css'
 import '@fontsource-variable/instrument-sans/wght.css'
 import './styles/main.css'
 

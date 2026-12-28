@@ -6,9 +6,9 @@ const props = defineProps<{ status: string }>()
 
 const LABELS: Record<string, string> = { pending: 'Awaiting payment' }
 const TONES: Record<string, string> = {
-  pending: 'bg-tiger/35', paid: 'bg-lemon', preparing: 'bg-lemon/50', shipped: 'bg-[#8fb4ff]/50',
-  delivered: 'bg-cobalt text-white', approved: 'bg-cobalt text-white', active: 'bg-cobalt text-white',
-  declined: 'bg-danger text-white', cancelled: 'bg-line', refunded: 'bg-goblin/50', draft: 'bg-tiger/35', archived: 'bg-line',
+  pending: 'bg-white ring-2 ring-inset ring-reef', paid: 'bg-foam', preparing: 'bg-foam/40', shipped: 'bg-reef/40',
+  delivered: 'bg-lagoon text-white', approved: 'bg-lagoon text-white', active: 'bg-lagoon text-white',
+  declined: 'bg-ink text-white', cancelled: 'bg-line', refunded: 'bg-line', draft: 'bg-white ring-2 ring-inset ring-reef', archived: 'bg-line',
 }
 const label = computed(() => LABELS[props.status] ?? capitalize(props.status))
 </script>

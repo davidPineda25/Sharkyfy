@@ -163,7 +163,7 @@ export function buildShark(back: string, belly: string, headphoneColor: string):
   }
 
   const body = new MeshPhysicalMaterial({
-    map: skin(back, belly, '#3b1526'), roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3,
+    map: skin(back, belly, '#04384a'), roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3,
   })
   root.add(new Mesh(bodyGeometry(), bendable(body)))
 
@@ -208,7 +208,7 @@ export function buildShark(back: string, belly: string, headphoneColor: string):
       g.translate(-1.1, -0.2, side * 0.14)
     })
 
-    const eye = new Mesh(new SphereGeometry(0.058, 32, 24), new MeshPhysicalMaterial({ color: '#1c0a12', roughness: 0.08, clearcoat: 1 }))
+    const eye = new Mesh(new SphereGeometry(0.058, 32, 24), new MeshPhysicalMaterial({ color: '#032530', roughness: 0.08, clearcoat: 1 }))
     eye.position.set(1.93, 0.165, side * 0.37)
     const spark = new Mesh(new SphereGeometry(0.014, 12, 10), matte('#ffffff'))
     spark.position.set(1.955, 0.195, side * 0.424)
@@ -223,7 +223,7 @@ export function buildShark(back: string, belly: string, headphoneColor: string):
 function sharkHeadphones(color: string) {
   const set = new Group()
   const main = paint(color)
-  const dark = matte('#241019')
+  const dark = matte('#04303f')
   const band = new Mesh(torus(0.62, 0.05, Math.PI), main)
   band.rotation.y = Math.PI / 2
   set.add(band)

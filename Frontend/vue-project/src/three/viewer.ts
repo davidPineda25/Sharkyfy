@@ -20,9 +20,9 @@ function shadowTexture() {
   canvas.width = canvas.height = 256
   const c = canvas.getContext('2d')!
   const gradient = c.createRadialGradient(128, 128, 0, 128, 128, 128)
-  gradient.addColorStop(0, 'rgba(22,8,24,0.5)')
-  gradient.addColorStop(0.55, 'rgba(22,8,24,0.16)')
-  gradient.addColorStop(1, 'rgba(22,8,24,0)')
+  gradient.addColorStop(0, 'rgba(4,56,74,0.5)')
+  gradient.addColorStop(0.55, 'rgba(4,56,74,0.16)')
+  gradient.addColorStop(1, 'rgba(4,56,74,0)')
   c.fillStyle = gradient
   c.fillRect(0, 0, 256, 256)
   return new CanvasTexture(canvas)
@@ -47,7 +47,7 @@ export class ProductStage {
     this.renderer.toneMappingExposure = 1
     this.scene.environment = studioLight(this.renderer)
     this.scene.environmentIntensity = 0.6
-    const light = new DirectionalLight('#fff4ea', 1.6)
+    const light = new DirectionalLight('#f3fffd', 1.6)
     light.position.set(2, 4, 3)
     this.shadow = new Mesh(
       new PlaneGeometry(2.3, 2.3),

@@ -1,34 +1,32 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Named after sharks: goblin sharks are pink, lemon sharks are yellow. */
-  --color-wine: #3b1526;
-  --color-wine-soft: #74505f;
-  --color-goblin: #f59aa8;
-  --color-lemon: #dde84a;
-  --color-cobalt: #2350e8;
-  --color-tiger: #ff9668;
-  --color-mist: #f6f1f3;
-  --color-line: #e4d8dd;
-  --color-danger: #b3112f;
-  --color-ok: #14713f;
+  /* One family of blue-greens, from deep water to foam. Every color in the store comes from here. */
+  --color-ink: #04384a;
+  --color-ink-soft: #3d6874;
+  --color-abyss: #06526a;
+  --color-lagoon: #0e6f80;
+  --color-reef: #23aea7;
+  --color-tide: #2dc9b5;
+  --color-foam: #3cf8d5;
+  --color-mist: #effaf8;
+  --color-line: #cde8e5;
 
   --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --font-display: 'Unbounded Variable', ui-sans-serif, system-ui, sans-serif;
 
-  /* The house shape: three tight corners and one that sweeps back like a dorsal fin. */
-  --radius-fin: 6px 64px 6px 6px;
-  --radius-fin-sm: 5px 28px 5px 5px;
+  --shadow-lift: 0 18px 40px -18px rgb(4 56 74 / 0.35);
 }
 
 @layer base {
   html {
     color-scheme: light;
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    @apply bg-white font-sans text-base text-wine antialiased;
+    @apply bg-white font-sans text-base text-ink antialiased;
     overflow-x: clip;
   }
 
@@ -36,10 +34,9 @@
   h2,
   h3 {
     @apply font-display text-balance;
-    font-stretch: 125%;
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
   }
 
   button,
@@ -54,13 +51,13 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-cobalt);
+    outline: 3px solid var(--color-reef);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--color-lemon);
-    color: var(--color-wine);
+    background: var(--color-foam);
+    color: var(--color-ink);
   }
 
   dialog {
@@ -74,20 +71,32 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
   }
 
+  .water {
+    background: linear-gradient(115deg, var(--color-abyss), var(--color-lagoon) 55%, #178a8d);
+  }
+
+  .shallows {
+    background: linear-gradient(180deg, #f6fdfc, #cdf2ec);
+  }
+
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.98] disabled:opacity-50;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] disabled:opacity-50;
   }
 
   .btn-main {
-    @apply bg-wine text-white hover:bg-cobalt;
+    @apply bg-ink text-white hover:bg-lagoon;
   }
 
-  .btn-lemon {
-    @apply bg-lemon text-wine hover:bg-wine hover:text-lemon;
+  .btn-foam {
+    @apply bg-foam text-ink hover:bg-white;
   }
 
   .btn-line {
-    @apply border-2 border-wine/20 text-wine hover:border-wine;
+    @apply border-2 border-ink/20 text-ink hover:border-ink;
+  }
+
+  .btn-clear {
+    @apply border-2 border-white/60 text-white hover:border-white hover:bg-white/10;
   }
 
   .btn-sm {
@@ -95,11 +104,15 @@
   }
 
   .link {
-    @apply font-semibold underline decoration-2 underline-offset-4 hover:text-cobalt;
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:text-lagoon;
+  }
+
+  .chip {
+    @apply inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-line px-4 text-[15px] font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white;
   }
 
   .input {
-    @apply min-h-12 w-full rounded-lg border-2 border-line bg-white px-3.5 text-base text-wine transition-colors placeholder:text-wine-soft/80 hover:border-wine/40 focus:border-cobalt focus:outline-none;
+    @apply min-h-12 w-full rounded-xl border-2 border-line bg-white px-3.5 text-base text-ink transition-colors placeholder:text-ink-soft/80 hover:border-ink/40 focus:border-lagoon focus:outline-none;
   }
 
   textarea.input {
@@ -107,11 +120,15 @@
   }
 
   .input[aria-invalid='true'] {
-    @apply border-danger;
+    @apply border-ink bg-mist;
   }
 
   .card {
-    @apply rounded-xl border border-line bg-white;
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+  .bone {
+    @apply animate-pulse rounded-xl bg-line/60;
   }
 
   .table {
@@ -119,7 +136,7 @@
   }
 
   .table th {
-    @apply px-4 py-3 text-sm font-semibold whitespace-nowrap text-wine-soft;
+    @apply px-4 py-3 text-sm font-semibold whitespace-nowrap text-ink-soft;
   }
 
   .table td {
@@ -131,11 +148,18 @@
   }
 }
 
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

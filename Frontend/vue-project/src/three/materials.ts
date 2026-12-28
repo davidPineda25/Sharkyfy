@@ -23,7 +23,7 @@ export const satin = (hex: string, roughness: number) =>
 
 export const matte = (hex: string) => satin(hex, 0.85)
 
-export const metal = (hex = '#d9d5da') =>
+export const metal = (hex = '#d3dfe0') =>
   new MeshStandardMaterial({ color: new Color(hex), metalness: 1, roughness: 0.24 })
 
 export const glass = (hex: string, opacity = 0.6) =>
