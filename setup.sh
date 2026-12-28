@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepares Sharkyfy on macOS or Linux. Run it once.
+# Prepares Sharkyfy on macOS or Linux. Run it once, with MySQL running.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
   cd Backend/laravel
   composer install --no-interaction
   if [ ! -f .env ]; then cp .env.example .env && php artisan key:generate; fi
-  touch database/database.sqlite
+  # Creates the database too when it does not exist.
   php artisan migrate --seed --force
   [ -e public/storage ] || php artisan storage:link
 )

@@ -1,5 +1,6 @@
 # Starts the API and the storefront. Press Ctrl + C to stop both.
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'scripts/laragon.ps1')
 $php = (Get-Command php -CommandType Application | Select-Object -First 1).Source
 $api = Start-Process $php -ArgumentList 'artisan', 'serve', '--port=8000' -WorkingDirectory (Join-Path $PSScriptRoot 'Backend/laravel') -PassThru -NoNewWindow
 try {
