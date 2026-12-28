@@ -61,7 +61,8 @@ final class EloquentCatalogQueries implements CatalogQueries
             'best_selling' => $query->orderByDesc(OrderItemModel::query()->selectRaw('COALESCE(SUM(quantity), 0)')
                 ->join('orders', 'orders.id', '=', 'order_items.order_id')
                 ->whereIn('orders.status', array_column(OrderStatus::sold(), 'value'))
-                ->whereColumn('order_items.product_id', 'products.id')),
+                ->whereColumn('order_items.product_id', 'products.id'))
+                ->orderByDesc('is_featured')->orderByDesc('reviews_count'),
             'newest' => $query->latest(),
             default => $query->orderByDesc('is_featured'),
         };

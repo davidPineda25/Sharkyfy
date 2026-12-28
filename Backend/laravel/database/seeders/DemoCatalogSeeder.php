@@ -85,8 +85,8 @@ class DemoCatalogSeeder extends Seeder
             }
         }
         ProductImageModel::insert($photos);
-        // One minute apart, so "newest" has a stable order.
-        ProductModel::whereKey($id)->update(['created_at' => now()->subMinutes(500 - $id % 500)]);
+        // Spread over the last two months, so "newest" mixes the categories in a stable order.
+        ProductModel::whereKey($id)->update(['created_at' => now()->subHours(2 + crc32($p['slug']) % 1440)]);
     }
 
     /** @return list<array<string, mixed>> */

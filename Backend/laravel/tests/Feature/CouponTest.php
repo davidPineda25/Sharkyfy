@@ -99,4 +99,17 @@ class CouponTest extends StoreTestCase
         $this->getJson('/api/v1/admin/coupons')->assertJsonPath('data.0.code', 'SPRING')->assertJsonPath('data.0.uses', 0);
         $this->deleteJson("/api/v1/admin/coupons/{$id}")->assertNoContent();
     }
+
+    public function test_the_store_announces_the_welcome_coupon_only_while_it_works(): void
+    {
+        config(['store.welcome_coupon' => 'HELLO']);
+        $this->getJson('/api/v1/store')->assertOk()
+            ->assertJsonPath('data.free_shipping_from_cents', 10000000)->assertJsonPath('data.welcome_offer', null);
+
+        $coupon = $this->coupon(['code' => 'HELLO']);
+        $this->getJson('/api/v1/store')->assertJsonPath('data.welcome_offer.code', 'HELLO');
+
+        $coupon->update(['is_active' => false]);
+        $this->getJson('/api/v1/store')->assertJsonPath('data.welcome_offer', null);
+    }
 }

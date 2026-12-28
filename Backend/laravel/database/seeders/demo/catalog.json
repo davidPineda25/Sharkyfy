@@ -3,7 +3,7 @@
   {
    "name": "Furniture",
    "slug": "furniture",
-   "department": "Home",
+   "department": "Home & living",
    "description": "Sofas, tables and storage built to be used every day.",
    "color": "#CDE8E5",
    "photo": "furniture.webp"
@@ -11,7 +11,7 @@
   {
    "name": "Home office",
    "slug": "home-office",
-   "department": "Home",
+   "department": "Home & living",
    "description": "Desks, chairs and light for a full working day.",
    "color": "#B9F3E8",
    "photo": "home-office.webp"
@@ -19,7 +19,7 @@
   {
    "name": "Lighting",
    "slug": "lighting",
-   "department": "Home",
+   "department": "Home & living",
    "description": "Lamps that change a room without moving a wall.",
    "color": "#A5F2E3",
    "photo": "lighting.webp"
@@ -27,7 +27,7 @@
   {
    "name": "Decor",
    "slug": "decor",
-   "department": "Home",
+   "department": "Home & living",
    "description": "Rugs, mirrors, vases and plants that finish a room.",
    "color": "#D6F7F0",
    "photo": "decor.webp"
@@ -35,7 +35,7 @@
   {
    "name": "Kitchen & dining",
    "slug": "kitchen-dining",
-   "department": "Home",
+   "department": "Home & living",
    "description": "Cookware and tableware for the everyday and the special day.",
    "color": "#7FE9D8",
    "photo": "kitchen-dining.webp"
@@ -43,7 +43,7 @@
   {
    "name": "Bed & bath",
    "slug": "bed-bath",
-   "department": "Home",
+   "department": "Home & living",
    "description": "Cotton that feels better after every wash.",
    "color": "#CDE8E5",
    "photo": "bed-bath.webp"

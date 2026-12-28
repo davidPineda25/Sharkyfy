@@ -10,6 +10,9 @@ return [
     // Unpaid orders release their stock after this long.
     'unpaid_order_minutes' => (int) env('STORE_UNPAID_ORDER_MINUTES', 60),
 
+    // The coupon announced at the top of the store. It disappears by itself when it stops working.
+    'welcome_coupon' => (string) env('STORE_WELCOME_COUPON', 'WELCOME10'),
+
     // Filesystem disk for product images.
     'media_disk' => env('MEDIA_DISK', 'public'),
 
