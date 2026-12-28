@@ -19,6 +19,12 @@ export default [
     props: true,
   } as RouteRecordRaw,
   page('/panel/payments', 'panel-payments', 'Payments', 'payments.view', () => import('@/views/panel/PaymentsView.vue')),
+  page('/panel/coupons', 'panel-coupons', 'Coupons', 'coupons.manage', () => import('@/views/panel/CouponsView.vue')),
+  page('/panel/support', 'panel-support', 'Support', 'support.manage', () => import('@/views/panel/SupportView.vue')),
+  {
+    ...page('/panel/support/:number', 'panel-ticket', 'Conversation', 'support.manage', () => import('@/views/panel/TicketView.vue')),
+    props: true,
+  } as RouteRecordRaw,
   page('/panel/reviews', 'panel-reviews', 'Reviews', 'reviews.moderate', () => import('@/views/panel/ReviewsView.vue')),
   page('/panel/users', 'panel-users', 'Users', 'users.manage', () => import('@/views/panel/UsersView.vue')),
 ]

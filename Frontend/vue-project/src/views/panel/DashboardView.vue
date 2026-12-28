@@ -17,6 +17,7 @@ interface Summary {
   orders_by_status: Record<string, number>
   top_products: { id: number; name: string; units: number }[]
   low_stock: { variant_id: number; name: string; label: string | null; stock: number }[]
+  open_tickets: number
   latest_reviews: { id: number; author: string; product: string; rating: number; body: string }[]
 }
 
@@ -25,7 +26,9 @@ const { data, problem, loading, reload } = useResource(() => getData<Summary>('/
 </script>
 
 <template>
-  <PanelHeader title="Last 14 days" />
+  <PanelHeader title="Last 14 days">
+    <RouterLink v-if="data?.open_tickets && auth.can('support.manage')" class="btn btn-foam" :to="{ name: 'panel-support', query: { status: 'open' } }">{{ plural(data.open_tickets, 'message') }} waiting for an answer</RouterLink>
+  </PanelHeader>
   <ResourceState :loading="loading" :problem="problem" :has-data="!!data" @retry="reload">
     <div v-if="data" class="grid gap-6 xl:grid-cols-3">
       <section class="card p-6 xl:col-span-2">

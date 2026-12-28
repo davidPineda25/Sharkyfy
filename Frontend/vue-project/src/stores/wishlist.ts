@@ -1,6 +1,6 @@
 import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
-import { api, toProblem } from '@/api/client'
+import { api, getData, toProblem } from '@/api/client'
 import { readList, saveList } from '@/utils/storage'
 import { useAuthStore } from './auth'
 import { useToasts } from './toasts'
@@ -18,7 +18,7 @@ export const useWishlistStore = defineStore('wishlist', () => {
   const send = async (list: string[]) => (await api.post<{ data: string[] }>('/wishlist', { slugs: list })).data.data
 
   watch(() => auth.user?.id, async (id, previous) => {
-    if (id) slugs.value = await send(slugs.value).catch(() => slugs.value)
+    if (id) slugs.value = await (slugs.value.length ? send(slugs.value) : getData<string[]>('/wishlist')).catch(() => slugs.value)
     else if (previous) slugs.value = []
   }, { immediate: true })
   watch(slugs, (list) => saveList(STORAGE_KEY, auth.user ? [] : list))
