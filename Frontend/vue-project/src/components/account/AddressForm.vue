@@ -44,7 +44,7 @@ async function submit() {
     <FormField v-model="form.state" label="Department" autocomplete="address-level1" maxlength="80" required :error="problem?.fields.state" />
     <FormField v-model="form.postal_code" label="Postal code (optional)" autocomplete="postal-code" maxlength="20" :error="problem?.fields.postal_code" />
     <FormField v-model="form.label" label="Name for this address" maxlength="40" required :error="problem?.fields.label" />
-    <label v-if="!address?.is_default" class="flex min-h-12 cursor-pointer items-center gap-2.5 self-end font-semibold"><input v-model="form.is_default" type="checkbox" class="size-5 accent-cobalt" />Use by default</label>
+    <label v-if="!address?.is_default" class="flex min-h-12 cursor-pointer items-center gap-2.5 self-end font-semibold"><input v-model="form.is_default" type="checkbox" class="size-5 accent-lagoon" />Use by default</label>
     <ProblemNote class="sm:col-span-2" :problem="problem" />
     <button class="btn btn-main justify-self-start sm:col-span-2" :disabled="busy">Save address</button>
   </form>

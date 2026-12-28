@@ -6,6 +6,7 @@ import { useAuthStore } from '@/stores/auth'
 import FormField from '@/components/ui/FormField.vue'
 import ProblemNote from '@/components/ui/ProblemNote.vue'
 import ProductThumb from '@/components/product/ProductThumb.vue'
+import WaveLayers from '@/components/layout/WaveLayers.vue'
 
 const props = defineProps<{ mode: 'login' | 'register' }>()
 
@@ -38,14 +39,16 @@ async function submit() {
 
 <template>
   <section class="grid min-h-[calc(100svh-4.5rem)] lg:grid-cols-2">
-    <div class="hidden items-center justify-center lg:flex" :class="isLogin ? 'bg-goblin' : 'bg-lemon'">
-      <ProductThumb class="max-w-xl" :model-key="isLogin ? 'headphones' : 'skateboard'" :color="isLogin ? '#2f6bff' : '#ff6a45'" name="" aria-hidden="true" spin />
+    <div class="water relative isolate hidden items-center justify-center overflow-hidden lg:flex">
+      <WaveLayers set="far" class="absolute inset-0 -z-10" />
+      <ProductThumb class="max-w-xl" :model-key="isLogin ? 'headphones' : 'skateboard'" :color="'#3cf8d5'" name="" aria-hidden="true" spin />
+      <WaveLayers set="near" class="absolute inset-x-0 -bottom-px h-1/4" />
     </div>
     <div class="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-14">
-      <h1 class="text-4xl sm:text-5xl">{{ isLogin ? 'Welcome back' : 'Create your account' }}</h1>
-      <p class="mt-3 mb-8 text-wine-soft">
+      <h1 class="text-3xl sm:text-4xl">{{ isLogin ? 'Welcome back' : 'Create your account' }}</h1>
+      <p class="mt-3 mb-8 text-ink-soft">
         {{ isLogin ? 'New here?' : 'Already have one?' }}
-        <RouterLink class="link text-wine" :to="{ name: isLogin ? 'register' : 'login', query: route.query }">{{ isLogin ? 'Create an account' : 'Log in' }}</RouterLink>
+        <RouterLink class="link text-ink" :to="{ name: isLogin ? 'register' : 'login', query: route.query }">{{ isLogin ? 'Create an account' : 'Log in' }}</RouterLink>
       </p>
       <form class="grid gap-5" @submit.prevent="submit">
         <FormField v-if="!isLogin" v-model="form.name" label="Name" autocomplete="name" maxlength="120" required :error="problem?.fields.name" />
