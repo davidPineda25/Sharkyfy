@@ -64,10 +64,10 @@ const pay = (simulate: 'approve' | 'decline') => paying.run(async () => {
             <button class="btn btn-line min-h-14" :disabled="paying.busy.value" @click="pay('decline')">Simulate a decline</button>
           </div>
         </div>
-        <aside class="rounded-3xl bg-mist p-6 sm:p-8">
+        <aside class="rounded-2xl bg-mist p-6 sm:p-8">
           <h2 class="text-xl">Order {{ order.number }}</h2>
           <OrderLines :items="order.items" />
-          <OrderTotals class="mt-4" :subtotal="order.subtotal_cents" :shipping="order.shipping_cents" :total="order.total_cents" />
+          <OrderTotals class="mt-4" :subtotal="order.subtotal_cents" :discount="order.discount_cents" :coupon="order.coupon_code" :shipping="order.shipping_cents" :total="order.total_cents" />
           <RouterLink class="link mt-6 inline-block" :to="{ name: 'order', params: { number: order.number } }">Pay later</RouterLink>
         </aside>
       </div>

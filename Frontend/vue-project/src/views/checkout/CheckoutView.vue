@@ -13,7 +13,8 @@ import CheckoutSteps from '@/components/order/CheckoutSteps.vue'
 import FormField from '@/components/ui/FormField.vue'
 import OrderTotals from '@/components/order/OrderTotals.vue'
 import ProblemNote from '@/components/ui/ProblemNote.vue'
-import ProductThumb from '@/components/product/ProductThumb.vue'
+import CouponField from '@/components/cart/CouponField.vue'
+import ProductPhoto from '@/components/product/ProductPhoto.vue'
 import ResourceState from '@/components/ui/ResourceState.vue'
 
 const cart = useCartStore()
@@ -36,7 +37,7 @@ async function addressSaved(address: Address) {
 async function placeOrder() {
   const ok = await placing.run(async () => {
     const { data } = await api.post<{ data: Order }>('/orders', {
-      address_id: addressId.value, items: cart.payload, notes: notes.value.trim() || null,
+      address_id: addressId.value, items: cart.payload, coupon: cart.coupon || undefined, notes: notes.value.trim() || null,
     })
     await router.replace({ name: 'pay', params: { number: data.data.number } })
     cart.clear()
@@ -75,11 +76,11 @@ async function placeOrder() {
         <FormField v-model="notes" label="Note for the delivery (optional)" textarea rows="2" maxlength="500" :error="placing.problem.value?.fields.notes" />
       </div>
 
-      <aside class="rounded-3xl bg-mist p-6 sm:p-8 lg:sticky lg:top-26">
+      <aside class="rounded-2xl bg-mist p-6 sm:p-8 lg:sticky lg:top-36">
         <h2 class="mb-4 text-xl">Your order</h2>
         <ul class="mb-6 grid gap-3">
           <li v-for="i in cart.items" :key="i.variantId" class="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3">
-            <div class="overflow-hidden rounded-lg bg-white"><ProductThumb :model-key="i.modelKey" :color="i.color" :image="i.image" name="" /></div>
+            <div class="tile rounded-lg! bg-white! p-1"><ProductPhoto :src="i.image" /></div>
             <div>
               <p class="font-semibold">{{ i.name }} <span class="font-normal">× {{ i.quantity }}</span></p>
               <p class="text-sm text-ink-soft">{{ i.label }}</p>
@@ -88,7 +89,8 @@ async function placeOrder() {
             <span class="tabular-nums">{{ money(cart.lineOf(i.variantId)?.total_cents ?? 0) }}</span>
           </li>
         </ul>
-        <OrderTotals v-if="cart.quote" :subtotal="cart.quote.subtotal_cents" :shipping="cart.quote.shipping_cents" :total="cart.quote.total_cents" />
+        <CouponField class="mb-5" />
+        <OrderTotals v-if="cart.quote" :discount="cart.quote.discount_cents" :coupon="cart.coupon" :subtotal="cart.quote.subtotal_cents" :shipping="cart.quote.shipping_cents" :total="cart.quote.total_cents" />
         <ProblemNote class="mt-5" :problem="placing.problem.value" />
         <button class="btn btn-main mt-6 w-full" :disabled="placing.busy.value || !addressId || adding || !cart.quote?.can_checkout" @click="placeOrder">Continue to payment</button>
         <p v-if="cart.quote && !cart.quote.can_checkout" class="mt-3 text-[15px]">Something in your bag needs a change. <button class="link" @click="cart.isOpen = true">Open your bag</button></p>

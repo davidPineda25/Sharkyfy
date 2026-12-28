@@ -5,8 +5,8 @@ import { useAction } from '@/composables/useAction'
 import { useAuthStore } from '@/stores/auth'
 import FormField from '@/components/ui/FormField.vue'
 import ProblemNote from '@/components/ui/ProblemNote.vue'
-import ProductThumb from '@/components/product/ProductThumb.vue'
-import WaveLayers from '@/components/layout/WaveLayers.vue'
+import registerPhoto from '@/assets/photos/hero-dining.webp'
+import loginPhoto from '@/assets/photos/hero-reading.webp'
 
 const props = defineProps<{ mode: 'login' | 'register' }>()
 
@@ -38,12 +38,8 @@ async function submit() {
 </script>
 
 <template>
-  <section class="grid min-h-[calc(100svh-4.5rem)] lg:grid-cols-2">
-    <div class="water relative isolate hidden items-center justify-center overflow-hidden lg:flex">
-      <WaveLayers set="far" class="absolute inset-0 -z-10" />
-      <ProductThumb class="max-w-xl" :model-key="isLogin ? 'headphones' : 'skateboard'" :color="'#3cf8d5'" name="" aria-hidden="true" spin />
-      <WaveLayers set="near" class="absolute inset-x-0 -bottom-px h-1/4" />
-    </div>
+  <section class="grid lg:h-[42rem] lg:grid-cols-2">
+    <img :src="isLogin ? loginPhoto : registerPhoto" alt="" class="hidden h-full min-h-0 w-full object-cover lg:block" />
     <div class="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-14">
       <h1 class="text-3xl sm:text-4xl">{{ isLogin ? 'Welcome back' : 'Create your account' }}</h1>
       <p class="mt-3 mb-8 text-ink-soft">

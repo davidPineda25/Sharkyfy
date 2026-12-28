@@ -38,7 +38,7 @@ function saved() {
         <button class="btn btn-main" @click="editing = 'new'">Add an address</button>
       </template>
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <li v-for="a in data" :key="a.id" class="flex flex-col rounded-3xl border-2 p-6" :class="a.is_default ? 'border-ink' : 'border-line'">
+        <li v-for="a in data" :key="a.id" class="flex flex-col rounded-2xl border-2 p-6" :class="a.is_default ? 'border-ink' : 'border-line'">
           <h2 class="mb-3 flex items-center gap-3 text-xl">{{ a.label }}<span v-if="a.is_default" class="rounded-full bg-foam px-3 py-1 font-sans text-sm font-semibold tracking-normal">Default</span></h2>
           <AddressLines :address="a" />
           <div class="mt-auto flex gap-5 pt-5">

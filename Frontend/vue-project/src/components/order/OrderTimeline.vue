@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { Order, OrderStatus } from '@/api/types'
 import { dateTime } from '@/utils/format'
 
-const props = defineProps<{ order: Order }>()
+const props = defineProps<{ order: Pick<Order, 'status' | 'history'> }>()
 
 const STEPS: [OrderStatus, string][] = [
   ['pending', 'Order placed'], ['paid', 'Payment received'], ['preparing', 'Getting it ready'], ['shipped', 'On its way'], ['delivered', 'Delivered'],

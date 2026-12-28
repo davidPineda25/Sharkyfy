@@ -50,7 +50,7 @@ async function changePassword() {
         <ProblemNote :problem="saving.problem.value" />
         <button class="btn btn-main justify-self-start" :disabled="saving.busy.value">Save details</button>
       </form>
-      <form class="grid gap-5 rounded-3xl bg-mist p-6 sm:p-8" @submit.prevent="changePassword">
+      <form class="grid gap-5 rounded-2xl bg-mist p-6 sm:p-8" @submit.prevent="changePassword">
         <h2 class="text-2xl">Change password</h2>
         <FormField v-model="password.current_password" label="Current password" type="password" autocomplete="current-password" required />
         <FormField v-model="password.password" label="New password" type="password" autocomplete="new-password" minlength="8" required hint="At least 8 characters, with letters and numbers." :error="changing.problem.value?.fields.password" />

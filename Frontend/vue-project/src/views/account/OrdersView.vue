@@ -7,7 +7,7 @@ import { useResource } from '@/composables/useResource'
 import { date, money } from '@/utils/format'
 import AccountShell from '@/components/account/AccountShell.vue'
 import PageNav from '@/components/ui/PageNav.vue'
-import ProductThumb from '@/components/product/ProductThumb.vue'
+import ProductPhoto from '@/components/product/ProductPhoto.vue'
 import ResourceState from '@/components/ui/ResourceState.vue'
 import StatusTag from '@/components/ui/StatusTag.vue'
 
@@ -24,8 +24,8 @@ const { data, problem, loading, reload } = useResource(() => getPage<CustomerOrd
       </template>
       <ul class="grid gap-4">
         <li v-for="o in data?.data" :key="o.number">
-          <RouterLink :to="{ name: 'order', params: { number: o.number } }" class="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-3xl border-2 border-line p-5 hover:border-ink">
-            <div class="flex -space-x-4"><div v-for="i in o.items.slice(0, 3)" :key="i.sku" class="w-18 overflow-hidden rounded-full border-2 border-white bg-mist"><ProductThumb :model-key="i.model_key" :color="i.color_hex" name="" /></div></div>
+          <RouterLink :to="{ name: 'order', params: { number: o.number } }" class="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-line p-5 hover:border-ink">
+            <div class="flex gap-2"><div v-for="i in o.items.slice(0, 3)" :key="i.sku" class="tile w-16 rounded-lg! p-1"><ProductPhoto :src="i.image" /></div></div>
             <div class="min-w-48 flex-1">
               <p class="font-semibold">{{ o.items.map((i) => i.product_name).join(', ') }}</p>
               <p class="text-[15px] text-ink-soft">{{ o.number }}, {{ date(o.placed_at) }}</p>
