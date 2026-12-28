@@ -6,102 +6,46 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('role', function (Blueprint $table) {
+        Schema::create('jobs', function (Blueprint $table) {
             $table->id();
-            $table->string('nameRole')->unique();
-        });
-        Schema::create('user', function (Blueprint $table) {
-            $table->id();
-            $table->string('name')->unique();
-            $table->string('password')->unique();
-            $table->string('email')->unique();
-            $table->date('birthday');
-            $table->string('phone');
-            $table->string('imageProfile');
-            $table->timestamp('createAt');
-            $table->foreignId('idRole')->constrained('role')->onDelete('cascade');
-        });
-        Schema::create('category', function (Blueprint $table) {
-            $table->id();
-            $table->string('nameCategory');
-        });
-        Schema::create('product', function (Blueprint $table) {
-            $table->id();
-            $table->string('sku')->unique();
-            $table->string('title');
-            $table->string('body');
-            $table->decimal('price', 10, 2);
-            $table->string('status', 30)->default('pending');
-            $table->integer('stock');
-            $table->timestamp('created_at');
-        });
-        Schema::create('productCategory', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('idProduct')->constrained('product')->onDelete('cascade');
-            $table->foreignId('idCategory')->constrained('category')->onDelete('cascade');
-
-            $table->unique(['idProduct', 'idCategory']);
-        });
-        Schema::create('adress', function (Blueprint $table) {
-            $table->id();
-            $table->string('adress');
-            $table->string('city');
-            $table->string('country');
-            $table->string('zipCode');
-            $table->foreignId('idUser')->constrained('user')->onDelete('cascade');
-        });
-        Schema::create('order', function (Blueprint $table) {
-            $table->id();
-            $table->timestamp('dateOrder');
-            $table->string('status')->default('pending');
-            $table->timestamp('cretedAt');
-            $table->foreignId('idUser')->constrained('user')->onDelete('cascade');
-            $table->foreignId('idAdress')->constrained('adress')->onDelete('cascade');
-        });
-        Schema::create('orderDetail', function (Blueprint $table) {
-            $table->id();
-            $table->integer('quantity');
-            $table->decimal('price', 10, 2);
-            $table->foreignId('idOrder')->constrained('order')->onDelete('cascade');
-            $table->foreignId('idProduct')->constrained('product')->onDelete('cascade');
-        });
-        Schema::create('payment', function (Blueprint $table) {
-            $table->id();
-            $table->string('codepay')->unique()->nullable();
-            $table->string('method');
-            $table->string('status')->default('pending');
-            $table->decimal('amount', 10, 2);
-            $table->timestamp('paid_at')->nullable();
-            $table->foreignId('idOrderDetail')->constrained('orderDetail')->onDelete('cascade');
-        });
-        Schema::create('comments', function (Blueprint $table) {
-            $table->id();
-            $table->string('body');
-            $table->foreignId('idUser')->constrained('user')->onDelete('cascade');
-            $table->foreignId('idProduct')->constrained('product')->onDelete('cascade');
+            $table->string('queue')->index();
+            $table->longText('payload');
+            $table->unsignedTinyInteger('attempts');
+            $table->unsignedInteger('reserved_at')->nullable();
+            $table->unsignedInteger('available_at');
+            $table->unsignedInteger('created_at');
         });
 
+        Schema::create('job_batches', function (Blueprint $table) {
+            $table->string('id')->primary();
+            $table->string('name');
+            $table->integer('total_jobs');
+            $table->integer('pending_jobs');
+            $table->integer('failed_jobs');
+            $table->longText('failed_job_ids');
+            $table->mediumText('options')->nullable();
+            $table->integer('cancelled_at')->nullable();
+            $table->integer('created_at');
+            $table->integer('finished_at')->nullable();
+        });
+
+        Schema::create('failed_jobs', function (Blueprint $table) {
+            $table->id();
+            $table->string('uuid')->unique();
+            $table->text('connection');
+            $table->text('queue');
+            $table->longText('payload');
+            $table->longText('exception');
+            $table->timestamp('failed_at')->useCurrent();
+        });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('comments');
-        Schema::dropIfExists('payment');
-        Schema::dropIfExists('orderDetail');
-        Schema::dropIfExists('order');
-        Schema::dropIfExists('productCategory');
-        Schema::dropIfExists('product');
-        Schema::dropIfExists('category');
-        Schema::dropIfExists('adress');
-        Schema::dropIfExists('user');
-        Schema::dropIfExists('role');
+        Schema::dropIfExists('jobs');
+        Schema::dropIfExists('job_batches');
+        Schema::dropIfExists('failed_jobs');
     }
 };
