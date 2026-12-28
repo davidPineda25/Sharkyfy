@@ -10,9 +10,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RolePermissionSeeder::class);
 
-        // Demo data never reaches a real environment.
+        // Demo products, accounts and orders never reach a real environment.
         if (app()->isLocal()) {
-            $this->call([DemoUserSeeder::class, DemoCatalogSeeder::class]);
+            $this->call([DemoUserSeeder::class, DemoCatalogSeeder::class, DemoActivitySeeder::class]);
         }
     }
 }
