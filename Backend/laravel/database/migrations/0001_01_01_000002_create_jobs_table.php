@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('role', function(Blueprint $table){
+        Schema::create('role', function (Blueprint $table) {
             $table->id();
             $table->string('nameRole')->unique();
         });
@@ -25,29 +25,29 @@ return new class extends Migration
             $table->string('imageProfile');
             $table->timestamp('createAt');
             $table->foreignId('idRole')->constrained('role')->onDelete('cascade');
-        }); 
+        });
         Schema::create('category', function (Blueprint $table) {
             $table->id();
-            $table->string("nameCategory");
+            $table->string('nameCategory');
         });
-        Schema::create('product', function(Blueprint $table){
+        Schema::create('product', function (Blueprint $table) {
             $table->id();
             $table->string('sku')->unique();
             $table->string('title');
             $table->string('body');
-            $table->decimal('price',10,2);
-            $table->string('status',30)->default('pending');;
+            $table->decimal('price', 10, 2);
+            $table->string('status', 30)->default('pending');
             $table->integer('stock');
             $table->timestamp('created_at');
         });
-        Schema::create('productCategory', function (Blueprint $table){
+        Schema::create('productCategory', function (Blueprint $table) {
             $table->id();
             $table->foreignId('idProduct')->constrained('product')->onDelete('cascade');
             $table->foreignId('idCategory')->constrained('category')->onDelete('cascade');
 
-            $table->unique(['idProduct','idCategory']);
+            $table->unique(['idProduct', 'idCategory']);
         });
-        Schema::create('adress', function(Blueprint $table){
+        Schema::create('adress', function (Blueprint $table) {
             $table->id();
             $table->string('adress');
             $table->string('city');
@@ -55,37 +55,37 @@ return new class extends Migration
             $table->string('zipCode');
             $table->foreignId('idUser')->constrained('user')->onDelete('cascade');
         });
-        Schema::create('order', function(Blueprint $table){
+        Schema::create('order', function (Blueprint $table) {
             $table->id();
             $table->timestamp('dateOrder');
             $table->string('status')->default('pending');
             $table->timestamp('cretedAt');
-            $table->foreignId('idUser')->constrained('user')->onDelete('cascade');;
+            $table->foreignId('idUser')->constrained('user')->onDelete('cascade');
             $table->foreignId('idAdress')->constrained('adress')->onDelete('cascade');
         });
-        Schema::create('orderDetail', function(Blueprint $table){
+        Schema::create('orderDetail', function (Blueprint $table) {
             $table->id();
             $table->integer('quantity');
-            $table->decimal('price',10,2);
-            $table->foreignId('idOrder')->constrained('order')->onDelete('cascade');;
-            $table->foreignId('idProduct')->constrained('product')->onDelete('cascade');;
+            $table->decimal('price', 10, 2);
+            $table->foreignId('idOrder')->constrained('order')->onDelete('cascade');
+            $table->foreignId('idProduct')->constrained('product')->onDelete('cascade');
         });
-        Schema::create('payment', function(Blueprint $table){
+        Schema::create('payment', function (Blueprint $table) {
             $table->id();
             $table->string('codepay')->unique()->nullable();
             $table->string('method');
             $table->string('status')->default('pending');
-            $table->decimal('amount',10,2);
+            $table->decimal('amount', 10, 2);
             $table->timestamp('paid_at')->nullable();
             $table->foreignId('idOrderDetail')->constrained('orderDetail')->onDelete('cascade');
         });
-        Schema::create('comments', function(Blueprint $table){
+        Schema::create('comments', function (Blueprint $table) {
             $table->id();
             $table->string('body');
-            $table->foreignId('idUser')->constrained('user')->onDelete('cascade');;
-            $table->foreignId('idProduct')->constrained('product')->onDelete('cascade');;
+            $table->foreignId('idUser')->constrained('user')->onDelete('cascade');
+            $table->foreignId('idProduct')->constrained('product')->onDelete('cascade');
         });
-        
+
     }
 
     /**
