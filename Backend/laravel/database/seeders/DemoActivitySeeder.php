@@ -40,20 +40,20 @@ class DemoActivitySeeder extends Seeder
 
         // days ago, customer, [sku => quantity], method, fulfilment steps
         $orders = [
-            [13, 'laura', ['REEF-COR' => 2], 'nequi', [$P, $S, $D]],
-            [12, 'andres', ['MAKO-GOB' => 1], 'card', [$P, $S, $D]],
-            [11, 'sofia', ['TIDAL-LEM-500ML' => 2, 'POLAR-TRE' => 1], 'pse', [$P, $S, $D]],
-            [9, 'laura', ['ANGL-COR' => 1, 'KELP-BON' => 2], 'card', [$P, $S, $D]],
+            [13, 'laura', ['REEF-REE' => 2], 'nequi', [$P, $S, $D]],
+            [12, 'andres', ['MAKO-FOA' => 1], 'card', [$P, $S, $D]],
+            [11, 'sofia', ['TIDAL-MIS-500ML' => 2, 'POLAR-ABY' => 1], 'pse', [$P, $S, $D]],
+            [9, 'laura', ['ANGL-REE' => 1, 'KELP-PEA' => 2], 'card', [$P, $S, $D]],
             [8, 'customer', ['NAUT-LAG' => 1], 'card', [$P, $S, $D]],
-            [7, 'andres', ['SONAR-LAG' => 1, 'REEF-LEM' => 4], 'nequi', [$P, $S, $D]],
-            [6, 'sofia', ['GEYS-BON' => 1, 'REEF-GOB' => 2], 'pse', [$P, $S]],
-            [5, 'laura', ['DEPTH-COR' => 1], 'card', [$P, $S]],
+            [7, 'andres', ['SONAR-LAG' => 1, 'REEF-MIS' => 4], 'nequi', [$P, $S, $D]],
+            [6, 'sofia', ['GEYS-PEA' => 1, 'REEF-FOA' => 2], 'pse', [$P, $S]],
+            [5, 'laura', ['DEPTH-REE' => 1], 'card', [$P, $S]],
             [4, 'customer', ['TIDAL-LAG-750ML' => 1], 'nequi', [$P, $S]],
-            [3, 'andres', ['EDDY-LEM' => 1], 'card', [$P]],
-            [2, 'sofia', ['DORSAL-COR-80IN' => 1, 'POLAR-GOB' => 1], 'pse', [$P]],
-            [1, 'laura', ['MAKO-LEM' => 1, 'ANGL-LEM' => 1], 'card', []],
-            [0, 'andres', ['KELP-COR' => 1, 'TIDAL-GOB-500ML' => 1], 'nequi', []],
-            [5, 'sofia', ['SONAR-COR' => 1], null, []],
+            [3, 'andres', ['EDDY-MIS' => 1], 'card', [$P]],
+            [2, 'sofia', ['DORSAL-REE-80IN' => 1, 'POLAR-FOA' => 1], 'pse', [$P]],
+            [1, 'laura', ['MAKO-MIS' => 1, 'ANGL-MIS' => 1], 'card', []],
+            [0, 'andres', ['KELP-REE' => 1, 'TIDAL-FOA-500ML' => 1], 'nequi', []],
+            [5, 'sofia', ['SONAR-REE' => 1], null, []],
         ];
 
         foreach ($orders as [$daysAgo, $customer, $skus, $method, $steps]) {
@@ -82,7 +82,7 @@ class DemoActivitySeeder extends Seeder
         }
 
         foreach ([
-            ['andres', 'mako-headphones', 5, 'Wore them on a ten hour bus ride and forgot I had them on. The pink is brighter in person, in a good way.'],
+            ['andres', 'mako-headphones', 5, 'Wore them on a ten hour bus ride and forgot I had them on. The color is brighter in person, in a good way.'],
             ['laura', 'mako-headphones', 4, 'Great sound. I would have liked a hard case instead of the pouch.'],
             ['sofia', 'tidal-bottle', 5, 'Ice still there the next morning. The loop on the cap is what sold me.'],
             ['laura', 'reef-mug', 5, 'Finally a handle that fits my whole hand. Bought two, now I want four.'],

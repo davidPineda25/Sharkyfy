@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('name', 80)->unique();
             $table->string('slug', 100)->unique();
             $table->string('description', 255)->nullable();
-            $table->string('color_hex', 7)->default('#F59AA8');
+            $table->string('color_hex', 7)->default('#B9F3E8');
             $table->unsignedSmallInteger('position')->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
