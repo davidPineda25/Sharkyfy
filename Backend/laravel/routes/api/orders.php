@@ -7,13 +7,13 @@ use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('cart/quote', [CartController::class, 'quote']);
-Route::post('orders/track', [OrderController::class, 'track'])->middleware('throttle:10,1');
+Route::post('orders/track', [OrderController::class, 'track'])->middleware('throttle:10,1,track');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('orders', [OrderController::class, 'index']);
-    Route::post('orders', [OrderController::class, 'store'])->middleware('throttle:20,1');
+    Route::post('orders', [OrderController::class, 'store'])->middleware('throttle:20,1,order');
     Route::get('orders/{number}', [OrderController::class, 'show']);
-    Route::post('orders/{number}/pay', [OrderController::class, 'pay'])->middleware('throttle:20,1');
+    Route::post('orders/{number}/pay', [OrderController::class, 'pay'])->middleware('throttle:20,1,pay');
     Route::post('orders/{number}/cancel', [OrderController::class, 'cancel']);
 
     Route::prefix('admin')->group(function () {

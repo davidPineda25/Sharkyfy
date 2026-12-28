@@ -111,4 +111,13 @@ class SupportTest extends StoreTestCase
 
         $this->assertSame(1, DB::table('newsletter_subscribers')->count());
     }
+
+    public function test_each_form_has_its_own_limit(): void
+    {
+        for ($i = 0; $i < 7; $i++) {
+            $this->postJson('/api/v1/orders/track', ['number' => 'SHK-0', 'email' => 'a@b.co'])->assertNotFound();
+        }
+
+        $this->postJson('/api/v1/newsletter', ['email' => 'a@b.co'])->assertSuccessful();
+    }
 }

@@ -6,7 +6,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('throttle:10,1')->group(function () {
+Route::middleware('throttle:10,1,login')->group(function () {
     Route::post('auth/register', [AuthController::class, 'register']);
     Route::post('auth/login', [AuthController::class, 'login']);
 });
@@ -15,7 +15,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('auth/logout', [AuthController::class, 'logout']);
     Route::get('me', [AccountController::class, 'show']);
     Route::put('me', [AccountController::class, 'update']);
-    Route::put('me/password', [AccountController::class, 'password'])->middleware('throttle:10,1');
+    Route::put('me/password', [AccountController::class, 'password'])->middleware('throttle:10,1,password');
 
     Route::get('addresses', [AddressController::class, 'index']);
     Route::post('addresses', [AddressController::class, 'store']);
