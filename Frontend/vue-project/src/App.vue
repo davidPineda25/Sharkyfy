@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { watch } from 'vue'
+import { computed, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import StoreLayout from '@/layouts/StoreLayout.vue'
+import PanelLayout from '@/layouts/PanelLayout.vue'
 import ToastStack from '@/components/ui/ToastStack.vue'
 
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const layout = computed(() => (route.meta.panel ? PanelLayout : StoreLayout))
 
 // A session that ends on a private page leads back to the login, and then to the same page.
 watch(() => auth.user, (user) => {
@@ -16,10 +18,10 @@ watch(() => auth.user, (user) => {
 </script>
 
 <template>
-  <StoreLayout>
+  <component :is="layout">
     <RouterView v-slot="{ Component }">
       <component :is="Component" :key="route.meta.keyByPath ? route.path : undefined" />
     </RouterView>
-  </StoreLayout>
+  </component>
   <ToastStack />
 </template>
