@@ -9,7 +9,10 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
-    'timezone' => 'UTC',
+    // Where the Vue storefront lives. Used for links in emails.
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+
+    'timezone' => env('APP_TIMEZONE', 'America/Bogota'),
 
     'locale' => env('APP_LOCALE', 'en'),
 

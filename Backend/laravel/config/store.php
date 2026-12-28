@@ -1,0 +1,19 @@
+<?php
+
+return [
+    'currency' => env('STORE_CURRENCY', 'COP'),
+
+    // Amounts in cents.
+    'shipping_fee_cents' => (int) env('STORE_SHIPPING_FEE_CENTS', 1200000),
+    'free_shipping_from_cents' => (int) env('STORE_FREE_SHIPPING_FROM_CENTS', 25000000),
+
+    // Unpaid orders release their stock after this long.
+    'unpaid_order_minutes' => (int) env('STORE_UNPAID_ORDER_MINUTES', 60),
+
+    // Filesystem disk for product images.
+    'media_disk' => env('MEDIA_DISK', 'public'),
+
+    'payment_gateway' => env('PAYMENT_GATEWAY', 'sandbox'),
+
+    'low_stock_threshold' => 5,
+];
