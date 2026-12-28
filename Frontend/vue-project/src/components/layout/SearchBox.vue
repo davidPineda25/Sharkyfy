@@ -5,9 +5,7 @@ import { getPage } from '@/api/client'
 import type { ProductSummary } from '@/api/types'
 import { money } from '@/utils/format'
 import IconGlyph from '@/components/ui/IconGlyph.vue'
-import ProductThumb from '@/components/product/ProductThumb.vue'
-
-defineProps<{ light?: boolean }>()
+import ProductPhoto from '@/components/product/ProductPhoto.vue'
 
 const router = useRouter()
 const listId = useId()
@@ -53,15 +51,15 @@ function move(step: number) {
 <template>
   <form class="relative" role="search" @submit.prevent="submit" @focusin="isOpen = true" @focusout="!($event.currentTarget as HTMLElement).contains($event.relatedTarget as Node) && (isOpen = false)">
     <input
-      v-model="text" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off" role="combobox" aria-autocomplete="list" :aria-controls="listId" :aria-expanded="shows" :aria-activedescendant="active >= 0 ? `${listId}-${active}` : undefined"
-      class="h-11 w-full rounded-full border-2 pr-4 pl-11 transition-colors focus:border-foam focus:bg-white focus:text-ink focus:outline-none focus:placeholder:text-ink-soft" :class="light ? 'border-white/30 bg-white/10 text-white placeholder:text-white/85' : 'border-line bg-mist placeholder:text-ink-soft'"
+      v-model="text" type="search" placeholder="Search sofas, lamps, luggage…" aria-label="Search products" autocomplete="off" role="combobox" aria-autocomplete="list" :aria-controls="listId" :aria-expanded="shows" :aria-activedescendant="active >= 0 ? `${listId}-${active}` : undefined"
+      class="h-11 w-full rounded-lg border border-transparent bg-mist pr-4 pl-11 transition-colors placeholder:text-ink-soft hover:border-line focus:border-lagoon focus:bg-white focus:outline-none lg:h-12"
       @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.esc="isOpen = false"
     />
-    <IconGlyph name="search" class="pointer-events-none absolute top-3 left-3.5 size-5!" :class="light && !isOpen ? 'text-white' : 'text-ink'" />
-    <div v-show="shows" class="absolute top-13 right-0 z-40 w-[min(26rem,calc(100vw-2rem))] overflow-hidden rounded-2xl bg-white p-2 text-ink shadow-lift ring-1 ring-line">
+    <IconGlyph name="search" class="pointer-events-none absolute top-1/2 left-3.5 size-5! -translate-y-1/2 text-ink-soft" />
+    <div v-show="shows" class="absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-xl bg-white p-2 text-ink shadow-lift ring-1 ring-line">
       <ul :id="listId" role="listbox" aria-label="Products">
         <li v-for="(p, i) in results" :id="`${listId}-${i}`" :key="p.id" role="option" :aria-selected="i === active" class="flex cursor-pointer items-center gap-3 rounded-xl p-2" :class="{ 'bg-mist': i === active }" @pointerenter="active = i" @pointerdown.prevent @click="submit">
-          <span class="shallows size-14 shrink-0 overflow-hidden rounded-lg"><ProductThumb :model-key="p.model_key" :color="p.colors[0]?.hex" :image="p.image" name="" /></span>
+          <span class="tile size-14 shrink-0 rounded-lg! p-1"><ProductPhoto :src="p.image" /></span>
           <span class="min-w-0 flex-1"><span class="block font-semibold">{{ p.name }}</span><span class="block truncate text-sm text-ink-soft">{{ p.tagline }}</span></span>
           <span class="font-semibold">{{ money(p.min_price_cents) }}</span>
         </li>

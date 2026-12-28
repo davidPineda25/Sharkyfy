@@ -20,7 +20,11 @@ watch(() => auth.user, (user) => {
 <template>
   <component :is="layout">
     <RouterView v-slot="{ Component }">
-      <component :is="Component" :key="route.meta.keyByPath ? route.path : undefined" />
+      <Transition name="page" mode="out-in">
+        <div :key="route.meta.keyByPath ? route.path : route.name">
+          <component :is="Component" />
+        </div>
+      </Transition>
     </RouterView>
   </component>
   <ToastStack />

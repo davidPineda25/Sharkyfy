@@ -29,10 +29,13 @@ export const router = createRouter({
       meta: { title: 'Page not found' },
     },
   ],
-  scrollBehavior(to, from, saved) {
-    if (saved) return saved
-    if (to.hash) return { el: to.hash, top: 90 }
-    return to.path === from.path ? undefined : { top: 0 }
+  async scrollBehavior(to, from, saved) {
+    if (to.path === from.path && !to.hash) return saved ?? undefined
+    // The old page fades out first (see .page-leave-active), so the jump is never seen.
+    if (to.path !== from.path) await new Promise((done) => setTimeout(done, 200))
+    if (saved) return { ...saved, behavior: 'instant' }
+    if (to.hash) return { el: to.hash, top: 140 }
+    return { top: 0, behavior: 'instant' }
   },
 })
 
