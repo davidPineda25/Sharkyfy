@@ -17,6 +17,8 @@ class PanelTest extends StoreTestCase
             '/api/v1/admin/inventory' => [200, 200, 403],
             '/api/v1/admin/orders' => [200, 200, 403],
             '/api/v1/admin/reviews' => [200, 200, 403],
+            '/api/v1/admin/support/tickets' => [200, 200, 403],
+            '/api/v1/admin/coupons' => [200, 403, 403],
             '/api/v1/admin/payments' => [200, 403, 403],
             '/api/v1/admin/users' => [200, 403, 403],
         ];
