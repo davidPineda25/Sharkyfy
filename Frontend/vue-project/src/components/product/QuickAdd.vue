@@ -2,10 +2,11 @@
 import { ref } from 'vue'
 import type { Product, Variant } from '@/api/types'
 import { useCartStore } from '@/stores/cart'
-import { money } from '@/utils/format'
+import { photoOf } from '@/utils/product'
 import ModalDialog from '@/components/ui/ModalDialog.vue'
 import OptionPicker from './OptionPicker.vue'
-import ProductThumb from './ProductThumb.vue'
+import PriceTag from './PriceTag.vue'
+import ProductPhoto from './ProductPhoto.vue'
 
 const props = defineProps<{ product: Product; color?: string }>()
 defineEmits<{ close: [] }>()
@@ -24,9 +25,9 @@ function add(close: () => void) {
   <ModalDialog :title="product.name" @close="$emit('close')">
     <template #default="{ close }">
       <div class="grid items-center gap-6 sm:grid-cols-2">
-        <div class="shallows overflow-hidden rounded-2xl"><ProductThumb :model-key="product.model_key" :color="variant.color_hex" :image="product.image" :name="product.name" /></div>
+        <div class="tile p-4"><ProductPhoto :src="photoOf(product, variant.color_name)" :alt="product.name" /></div>
         <div>
-          <p class="mb-5 font-display text-2xl font-semibold">{{ money(variant.price_cents) }}</p>
+          <PriceTag class="mb-5 text-2xl" :price="variant.price_cents" :before="variant.compare_at_cents" />
           <OptionPicker v-model="variant" :variants="product.variants" />
           <button class="btn btn-main mt-6 w-full" :disabled="!variant.stock" @click="add(close)">{{ variant.stock ? 'Add to bag' : 'Sold out in this option' }}</button>
         </div>

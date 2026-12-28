@@ -4,6 +4,8 @@ export interface Category {
   slug: string
   description: string | null
   color_hex: string
+  department: string | null
+  image: string | null
   position: number
   is_active: boolean
   products_count?: number
@@ -17,16 +19,18 @@ export interface ProductSummary {
   slug: string
   tagline: string | null
   status: ProductStatus
-  model_key: string | null
   is_featured: boolean
   image: string | null
+  hover_image: string | null
   min_price_cents: number
   max_price_cents: number
+  /** What the cheapest option cost before, when it is on sale. */
+  compare_at_cents: number | null
   stock: number
   rating: number | null
   reviews_count: number
   categories: Category[]
-  colors: { name: string; hex: string }[]
+  colors: { name: string; hex: string; image: string | null }[]
 }
 
 export interface Variant {
@@ -36,6 +40,7 @@ export interface Variant {
   color_hex: string | null
   size: string | null
   price_cents: number
+  compare_at_cents: number | null
   stock: number
 }
 
@@ -43,10 +48,13 @@ export interface ProductImage {
   id: number
   url: string
   alt: string | null
+  /** The color it shows, or null when it fits every color. */
+  color_name: string | null
 }
 
 export interface Product extends ProductSummary {
   description: string
+  details: { label: string; value: string }[]
   images: ProductImage[]
   variants: Variant[]
 }
@@ -97,6 +105,8 @@ export interface QuoteLine {
 export interface Quote {
   lines: QuoteLine[]
   subtotal_cents: number
+  discount_cents: number
+  coupon_problem: string | null
   shipping_cents: number
   total_cents: number
   free_shipping_from_cents: number
@@ -108,8 +118,7 @@ export type OrderStatus = 'pending' | 'paid' | 'preparing' | 'shipped' | 'delive
 export interface OrderItem {
   product_name: string
   product_slug: string
-  model_key: string | null
-  color_hex: string | null
+  image: string | null
   variant_label: string | null
   sku: string
   unit_price_cents: number
@@ -138,6 +147,8 @@ export interface Payment {
 
 export interface Order extends CustomerOrder {
   subtotal_cents: number
+  coupon_code: string | null
+  discount_cents: number
   shipping_cents: number
   shipping_address: Omit<Address, 'id' | 'label' | 'is_default'>
   notes: string | null
@@ -145,4 +156,35 @@ export interface Order extends CustomerOrder {
   next_statuses: OrderStatus[]
   payments: Payment[]
   history: { status: OrderStatus; at: string; by?: string | null }[]
+}
+
+export interface StoreInfo {
+  shipping_fee_cents: number
+  free_shipping_from_cents: number
+  unpaid_order_minutes: number
+  welcome_offer: { code: string; kind: 'percent' | 'amount'; value: number; min_subtotal_cents: number } | null
+}
+
+export interface Tracking {
+  number: string
+  status: OrderStatus
+  placed_at: string
+  city: string
+  items: Pick<OrderItem, 'product_name' | 'variant_label' | 'quantity' | 'image'>[]
+  history: Order['history']
+}
+
+export type TicketStatus = 'open' | 'answered' | 'closed'
+
+export interface TicketSummary {
+  number: string
+  subject: string
+  topic: string
+  status: TicketStatus
+  updated_at: string
+}
+
+export interface Ticket extends TicketSummary {
+  order_number: string | null
+  messages: { id: number; is_staff: boolean; author: string; body: string; created_at: string }[]
 }
