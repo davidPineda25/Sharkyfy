@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Domain\User\Role;
+use App\Infrastructure\Persistence\Eloquent\Models\OrderModel;
 use App\Infrastructure\Persistence\Eloquent\Models\ProductModel;
 use App\Infrastructure\Persistence\Eloquent\Models\StockMovementModel;
 use Illuminate\Http\UploadedFile;
@@ -50,6 +51,47 @@ class CatalogTest extends StoreTestCase
         $this->assertSame(['100% cotton'], $this->getJson('/api/v1/products?search=%25')->json('data.*.name'));
     }
 
+    public function test_sale_rating_and_department_filters(): void
+    {
+        $sofas = $this->category('Sofas');
+        $sofas->update(['department' => 'Home']);
+        $sale = $this->product('Sale sofa', [['price_cents' => 100, 'compare_at_cents' => 200]], [$sofas]);
+        $this->product('Plain shoe');
+        $sale->reviews()->create(['user_id' => $this->actAs(Role::Customer)->id, 'rating' => 5, 'body' => 'Good']);
+
+        foreach (['on_sale=1', 'min_rating=4', 'department=Home', 'slugs=sale-sofa,unknown'] as $filter) {
+            $this->assertSame(['Sale sofa'], $this->getJson("/api/v1/products?{$filter}")->json('data.*.name'), $filter);
+        }
+        $this->getJson('/api/v1/products/sale-sofa')->assertJsonPath('data.compare_at_cents', 200);
+    }
+
+    public function test_best_selling_counts_only_paid_orders(): void
+    {
+        $user = $this->actAs(Role::Customer);
+        foreach (['Unpaid' => ['pending', 9], 'Sold' => ['paid', 2]] as $name => [$status, $quantity]) {
+            $product = $this->product($name);
+            OrderModel::create([
+                'number' => $name, 'user_id' => $user->id, 'status' => $status, 'subtotal_cents' => 1,
+                'shipping_cents' => 0, 'total_cents' => 1, 'shipping_address' => [], 'placed_at' => now(),
+            ])->items()->create([
+                'product_id' => $product->id, 'product_variant_id' => $this->variantOf($product)->id,
+                'product_name' => $name, 'sku' => $name, 'unit_price_cents' => 1, 'quantity' => $quantity,
+            ]);
+        }
+
+        $this->assertSame(['Sold', 'Unpaid'], $this->getJson('/api/v1/products?sort=best_selling')->json('data.*.name'));
+    }
+
+    public function test_a_sale_price_must_be_lower_than_the_previous_one(): void
+    {
+        $this->actAs(Role::Admin);
+
+        $this->postJson('/api/v1/admin/products', [
+            'name' => 'X', 'description' => 'Text', 'status' => 'draft',
+            'variants' => [['sku' => 'A', 'price_cents' => 500, 'compare_at_cents' => 500]],
+        ])->assertUnprocessable();
+    }
+
     public function test_listing_does_not_run_a_query_per_product(): void
     {
         $category = $this->category('Sound');
@@ -75,6 +117,7 @@ class CatalogTest extends StoreTestCase
         $category = $this->category('Sound');
         $payload = [
             'name' => 'Reef Radio', 'description' => 'Text', 'status' => 'active', 'category_ids' => [$category->id],
+            'details' => [['label' => 'Material', 'value' => 'Oak']],
             'variants' => [
                 ['sku' => 'R-1', 'color_name' => 'Red', 'color_hex' => '#ff0000', 'price_cents' => 500, 'stock' => 7],
                 ['sku' => 'R-2', 'color_name' => 'Blue', 'color_hex' => '#0000ff', 'price_cents' => 700, 'stock' => 2],
@@ -82,7 +125,8 @@ class CatalogTest extends StoreTestCase
         ];
 
         $created = $this->postJson('/api/v1/admin/products', $payload)->assertCreated()
-            ->assertJsonPath('data.slug', 'reef-radio')->assertJsonPath('data.stock', 9)->json('data');
+            ->assertJsonPath('data.slug', 'reef-radio')->assertJsonPath('data.stock', 9)
+            ->assertJsonPath('data.details.0.value', 'Oak')->json('data');
         $this->assertSame(2, StockMovementModel::where('reason', 'initial')->count());
 
         // Keep the first variant, drop the second. Stock sent for an existing variant is ignored.
@@ -140,8 +184,8 @@ class CatalogTest extends StoreTestCase
         $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
 
         $image = $this->post("/api/v1/admin/products/{$product->id}/images", [
-            'image' => UploadedFile::fake()->createWithContent('photo.png', $png),
-        ], ['Accept' => 'application/json'])->assertCreated()->json('data.0');
+            'image' => UploadedFile::fake()->createWithContent('photo.png', $png), 'color' => 'Red',
+        ], ['Accept' => 'application/json'])->assertCreated()->assertJsonPath('data.0.color_name', 'Red')->json('data.0');
         $this->assertCount(1, Storage::disk('public')->allFiles());
 
         // A real upload: the fake one reports its type from the name instead of the content.
@@ -153,6 +197,22 @@ class CatalogTest extends StoreTestCase
 
         $this->deleteJson("/api/v1/admin/products/{$product->id}/images/{$image['id']}")->assertNoContent();
         $this->assertCount(0, Storage::disk('public')->allFiles());
+    }
+
+    public function test_a_category_cover_replaces_the_previous_one(): void
+    {
+        Storage::fake('public');
+        $this->actAs(Role::Editor);
+        $category = $this->category('Sofas');
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        foreach ([1, 2] as $n) {
+            $this->post("/api/v1/admin/categories/{$category->id}/image", [
+                'image' => UploadedFile::fake()->createWithContent("{$n}.png", $png),
+            ], ['Accept' => 'application/json'])->assertNoContent();
+        }
+
+        $this->assertCount(1, Storage::disk('public')->allFiles('categories'));
+        $this->assertNotNull($this->getJson('/api/v1/categories')->json('data.0.image'));
     }
 
     public function test_a_category_with_products_cannot_be_deleted(): void
