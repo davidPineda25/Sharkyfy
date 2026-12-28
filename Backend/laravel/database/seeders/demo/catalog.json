@@ -1,0 +1,6766 @@
+{
+ "categories": [
+  {
+   "name": "Furniture",
+   "slug": "furniture",
+   "department": "Home",
+   "description": "Sofas, tables and storage built to be used every day.",
+   "color": "#CDE8E5",
+   "photo": "furniture.webp"
+  },
+  {
+   "name": "Home office",
+   "slug": "home-office",
+   "department": "Home",
+   "description": "Desks, chairs and light for a full working day.",
+   "color": "#B9F3E8",
+   "photo": "home-office.webp"
+  },
+  {
+   "name": "Lighting",
+   "slug": "lighting",
+   "department": "Home",
+   "description": "Lamps that change a room without moving a wall.",
+   "color": "#A5F2E3",
+   "photo": "lighting.webp"
+  },
+  {
+   "name": "Decor",
+   "slug": "decor",
+   "department": "Home",
+   "description": "Rugs, mirrors, vases and plants that finish a room.",
+   "color": "#D6F7F0",
+   "photo": "decor.webp"
+  },
+  {
+   "name": "Kitchen & dining",
+   "slug": "kitchen-dining",
+   "department": "Home",
+   "description": "Cookware and tableware for the everyday and the special day.",
+   "color": "#7FE9D8",
+   "photo": "kitchen-dining.webp"
+  },
+  {
+   "name": "Bed & bath",
+   "slug": "bed-bath",
+   "department": "Home",
+   "description": "Cotton that feels better after every wash.",
+   "color": "#CDE8E5",
+   "photo": "bed-bath.webp"
+  },
+  {
+   "name": "Shoes",
+   "slug": "shoes",
+   "department": "Fashion",
+   "description": "Boots, sneakers and heels made to be worn.",
+   "color": "#B9F3E8",
+   "photo": "shoes.webp"
+  },
+  {
+   "name": "Bags & travel",
+   "slug": "bags-travel",
+   "department": "Fashion",
+   "description": "Leather bags, backpacks and suitcases for any distance.",
+   "color": "#A5F2E3",
+   "photo": "bags-travel.webp"
+  },
+  {
+   "name": "Accessories",
+   "slug": "accessories",
+   "department": "Fashion",
+   "description": "Jewelry, sunglasses and the small things that finish a look.",
+   "color": "#D6F7F0",
+   "photo": "accessories.webp"
+  },
+  {
+   "name": "Audio & tech",
+   "slug": "audio-tech",
+   "department": "Tech",
+   "description": "Speakers, headphones and accessories that just work.",
+   "color": "#7FE9D8",
+   "photo": "audio-tech.webp"
+  },
+  {
+   "name": "Sports & fitness",
+   "slug": "sports-fitness",
+   "department": "Active",
+   "description": "Train at home with equipment that lasts.",
+   "color": "#CDE8E5",
+   "photo": "sports-fitness.webp"
+  },
+  {
+   "name": "Outdoor & garden",
+   "slug": "outdoor-garden",
+   "department": "Active",
+   "description": "Furniture, shade and light for the best seat outside.",
+   "color": "#B9F3E8",
+   "photo": "outdoor-garden.webp"
+  },
+  {
+   "name": "Pets",
+   "slug": "pets",
+   "department": "Active",
+   "description": "Beds, carriers and play for the other owner of the house.",
+   "color": "#A5F2E3",
+   "photo": "pets.webp"
+  }
+ ],
+ "products": [
+  {
+   "code": "SF1001",
+   "name": "Clayton Recliner Armchair",
+   "slug": "clayton-recliner-armchair",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Wood frame, push-back recline",
+   "description": "A mid-century armchair with exposed wood arms that leans back when you do. The seat is firm enough to read in and deep enough to nap in.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Hardwood frame, polyester fabric"
+    },
+    {
+     "label": "Width",
+     "value": "76 cm"
+    },
+    {
+     "label": "Assembly",
+     "value": "10 minutes, tools included"
+    }
+   ],
+   "price": 1890000,
+   "was": 2190000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Sand",
+     "hex": "#CDBFA6",
+     "photos": [
+      "clayton-recliner-armchair-1.webp",
+      "clayton-recliner-armchair-2.webp",
+      "clayton-recliner-armchair-3.webp",
+      "clayton-recliner-armchair-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1002",
+   "name": "Crow Dining Chair",
+   "slug": "crow-dining-chair",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "A curved seat with metal legs",
+   "description": "The seat wraps around you without taking up room at the table. The woven fabric is easy to wipe clean.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Polyester, powder-coated steel"
+    },
+    {
+     "label": "Seat height",
+     "value": "47 cm"
+    },
+    {
+     "label": "Maximum load",
+     "value": "110 kg"
+    }
+   ],
+   "price": 469000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Mustard",
+     "hex": "#D2AE2B",
+     "photos": [
+      "crow-dining-chair-1.webp",
+      "crow-dining-chair-2.webp",
+      "crow-dining-chair-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1003",
+   "name": "Willard Lounge Chair",
+   "slug": "willard-lounge-chair",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Textured fabric on a slim steel base",
+   "description": "A compact lounge chair for a reading corner. The steel base ends in brass caps and keeps the whole piece light to look at.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Textured polyester, steel"
+    },
+    {
+     "label": "Width",
+     "value": "66 cm"
+    },
+    {
+     "label": "Assembly",
+     "value": "Fit the legs only"
+    }
+   ],
+   "price": 1690000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Deep teal",
+     "hex": "#1F4A52",
+     "photos": [
+      "willard-lounge-chair-1.webp",
+      "willard-lounge-chair-2.webp",
+      "willard-lounge-chair-3.webp",
+      "willard-lounge-chair-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1004",
+   "name": "Clover Velvet Armchair",
+   "slug": "clover-velvet-armchair",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Velvet seat, brushed brass arms",
+   "description": "Dense foam under a short-pile velvet, held by an open metal frame that lets light through a small room.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Velvet, brass-finished steel"
+    },
+    {
+     "label": "Width",
+     "value": "69 cm"
+    },
+    {
+     "label": "Care",
+     "value": "Vacuum, spot clean"
+    }
+   ],
+   "price": 1490000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Dusty rose",
+     "hex": "#C98A86",
+     "photos": [
+      "clover-velvet-armchair-1.webp",
+      "clover-velvet-armchair-2.webp"
+     ]
+    },
+    {
+     "name": "Navy",
+     "hex": "#1C2C46",
+     "photos": [
+      "clover-velvet-armchair-3.webp",
+      "clover-velvet-armchair-4.webp"
+     ]
+    },
+    {
+     "name": "Mist blue",
+     "hex": "#8CA5AF",
+     "photos": [
+      "clover-velvet-armchair-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1005",
+   "name": "Alonzo Three-Seat Sofa",
+   "slug": "alonzo-three-seat-sofa",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Relaxed lines and deep cushions",
+   "description": "Three full seats with a sloping arm and loose back cushions. The covers come off for cleaning.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Woven polyester, solid wood legs"
+    },
+    {
+     "label": "Width",
+     "value": "211 cm"
+    },
+    {
+     "label": "Seats",
+     "value": "3"
+    }
+   ],
+   "price": 3890000,
+   "was": 4490000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Stone",
+     "hex": "#A9A39B",
+     "photos": [
+      "alonzo-three-seat-sofa-1.webp",
+      "alonzo-three-seat-sofa-2.webp",
+      "alonzo-three-seat-sofa-3.webp",
+      "alonzo-three-seat-sofa-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1006",
+   "name": "Brooke Tufted Velvet Sofa",
+   "slug": "brooke-tufted-velvet-sofa",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "The piece a living room starts from",
+   "description": "Hand-tufted velvet with two bolsters on a wire base. It seats three and works as well in the middle of a room as against a wall.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Velvet, brass-finished steel"
+    },
+    {
+     "label": "Width",
+     "value": "208 cm"
+    },
+    {
+     "label": "Seats",
+     "value": "3"
+    }
+   ],
+   "price": 4290000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Teal",
+     "hex": "#1D5F73",
+     "photos": [
+      "brooke-tufted-velvet-sofa-1.webp",
+      "brooke-tufted-velvet-sofa-2.webp",
+      "brooke-tufted-velvet-sofa-3.webp",
+      "brooke-tufted-velvet-sofa-4.webp"
+     ]
+    },
+    {
+     "name": "Dove",
+     "hex": "#BDB8AE",
+     "photos": [
+      "brooke-tufted-velvet-sofa-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1007",
+   "name": "Emerly Loveseat",
+   "slug": "emerly-loveseat",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Two seats in deep green velvet",
+   "description": "A small sofa with full-size comfort: feather-topped cushions and a low back that stays clear of the window.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Velvet, hardwood frame"
+    },
+    {
+     "label": "Width",
+     "value": "160 cm"
+    },
+    {
+     "label": "Seats",
+     "value": "2"
+    }
+   ],
+   "price": 2990000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Emerald",
+     "hex": "#123F2E",
+     "photos": [
+      "emerly-loveseat-1.webp",
+      "emerly-loveseat-2.webp",
+      "emerly-loveseat-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1008",
+   "name": "Revolve Sofa Bed",
+   "slug": "revolve-sofa-bed",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "A sofa by day, a double bed by night",
+   "description": "The mattress folds out in one move and stores inside. Nobody will guess it is a sofa bed until you tell them.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Woven polyester, steel mechanism"
+    },
+    {
+     "label": "Width",
+     "value": "178 cm"
+    },
+    {
+     "label": "Mattress",
+     "value": "137 x 182 cm"
+    }
+   ],
+   "price": 3590000,
+   "was": 3990000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Denim",
+     "hex": "#3B4B5E",
+     "photos": [
+      "revolve-sofa-bed-1.webp",
+      "revolve-sofa-bed-2.webp",
+      "revolve-sofa-bed-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1009",
+   "name": "Hayes Lift-Top Coffee Table",
+   "slug": "hayes-lift-top-coffee-table",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Raises to laptop height",
+   "description": "Half of the top lifts towards you and reveals a compartment for remotes, magazines and chargers.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Solid oak and oak veneer"
+    },
+    {
+     "label": "Size",
+     "value": "110 x 65 x 38 cm"
+    },
+    {
+     "label": "Assembly",
+     "value": "Two people, 30 minutes"
+    }
+   ],
+   "price": 1290000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Oak",
+     "hex": "#B08A57",
+     "photos": [
+      "hayes-lift-top-coffee-table-1.webp",
+      "hayes-lift-top-coffee-table-2.webp",
+      "hayes-lift-top-coffee-table-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1010",
+   "name": "Kensington Coffee Table",
+   "slug": "kensington-coffee-table",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Chevron acacia with an iron base",
+   "description": "Each top is laid by hand, so the grain is never the same twice. The lower shelf takes books and baskets.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Acacia, iron"
+    },
+    {
+     "label": "Size",
+     "value": "142 x 71 x 44 cm"
+    },
+    {
+     "label": "Finish",
+     "value": "Water-based lacquer"
+    }
+   ],
+   "price": 1590000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Acacia",
+     "hex": "#8A5A2B",
+     "photos": [
+      "kensington-coffee-table-1.webp",
+      "kensington-coffee-table-2.webp",
+      "kensington-coffee-table-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1011",
+   "name": "Mira Nightstand",
+   "slug": "mira-nightstand",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "One drawer and an open shelf",
+   "description": "A matte lacquer body around a walnut drawer, on angled legs that leave the floor clear.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Lacquered MDF, walnut veneer"
+    },
+    {
+     "label": "Size",
+     "value": "45 x 40 x 61 cm"
+    },
+    {
+     "label": "Assembly",
+     "value": "Fit the legs only"
+    }
+   ],
+   "price": 549000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey and walnut",
+     "hex": "#8C857B",
+     "photos": [
+      "mira-nightstand-1.webp",
+      "mira-nightstand-2.webp",
+      "mira-nightstand-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1012",
+   "name": "Gazelle Nesting Tables",
+   "slug": "gazelle-nesting-tables",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Three tables in the space of one",
+   "description": "Line them up in front of the sofa or tuck them away after the guests leave.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Reclaimed-look wood, iron"
+    },
+    {
+     "label": "Width",
+     "value": "132 cm the largest"
+    },
+    {
+     "label": "Pieces",
+     "value": "3"
+    }
+   ],
+   "price": 1390000,
+   "was": 1590000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Weathered oak",
+     "hex": "#8F7B66",
+     "photos": [
+      "gazelle-nesting-tables-1.webp",
+      "gazelle-nesting-tables-2.webp",
+      "gazelle-nesting-tables-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1013",
+   "name": "Marsh Counter Stool",
+   "slug": "marsh-counter-stool",
+   "categories": [
+    "Furniture",
+    "Kitchen & dining"
+   ],
+   "tagline": "Solid wood with a carved seat",
+   "description": "The seat is shaped so you can stay for a second coffee. The footrest is where your feet expect it.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Solid beech"
+    },
+    {
+     "label": "Seat height",
+     "value": "61 cm"
+    },
+    {
+     "label": "Maximum load",
+     "value": "120 kg"
+    }
+   ],
+   "price": 389000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural",
+     "hex": "#C99A63",
+     "photos": [
+      "marsh-counter-stool-1.webp",
+      "marsh-counter-stool-2.webp",
+      "marsh-counter-stool-3.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1D1D1D",
+     "photos": [
+      "marsh-counter-stool-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1014",
+   "name": "Whit Bar Stool",
+   "slug": "whit-bar-stool",
+   "categories": [
+    "Furniture",
+    "Kitchen & dining"
+   ],
+   "tagline": "Open back, gold-tipped legs",
+   "description": "An upholstered bar stool with a curved back that supports without boxing you in.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Flannel, solid wood"
+    },
+    {
+     "label": "Seat height",
+     "value": "76 cm"
+    },
+    {
+     "label": "Maximum load",
+     "value": "113 kg"
+    }
+   ],
+   "price": 749000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Flannel grey",
+     "hex": "#5A5D60",
+     "photos": [
+      "whit-bar-stool-1.webp",
+      "whit-bar-stool-2.webp",
+      "whit-bar-stool-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1015",
+   "name": "Martin Storage Bench",
+   "slug": "martin-storage-bench",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Seat outside, blankets inside",
+   "description": "The lid stays open on a soft hinge. At the foot of the bed or next to the front door, it hides what you do not want to see.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Velvet, solid wood legs"
+    },
+    {
+     "label": "Size",
+     "value": "99 x 41 x 46 cm"
+    },
+    {
+     "label": "Capacity",
+     "value": "90 litres"
+    }
+   ],
+   "price": 890000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#23395D",
+     "photos": [
+      "martin-storage-bench-1.webp",
+      "martin-storage-bench-2.webp",
+      "martin-storage-bench-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1016",
+   "name": "Rylee Acacia Sideboard",
+   "slug": "rylee-acacia-sideboard",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Three drawers over three doors",
+   "description": "Room for the good dishes, the table linen and the router. The back has a cable opening.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Solid acacia"
+    },
+    {
+     "label": "Size",
+     "value": "160 x 43 x 79 cm"
+    },
+    {
+     "label": "Drawers",
+     "value": "Soft close"
+    }
+   ],
+   "price": 2690000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural acacia",
+     "hex": "#C7A377",
+     "photos": [
+      "rylee-acacia-sideboard-1.webp",
+      "rylee-acacia-sideboard-2.webp",
+      "rylee-acacia-sideboard-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1017",
+   "name": "Facet Chest of Drawers",
+   "slug": "facet-chest-of-drawers",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Carved fronts that play with the light",
+   "description": "Three deep drawers with a faceted front cut from mango wood. It changes through the day as the light moves.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Mango wood, iron legs"
+    },
+    {
+     "label": "Size",
+     "value": "91 x 45 x 80 cm"
+    },
+    {
+     "label": "Drawers",
+     "value": "3"
+    }
+   ],
+   "price": 2190000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural",
+     "hex": "#B28F63",
+     "photos": [
+      "facet-chest-of-drawers-1.webp",
+      "facet-chest-of-drawers-2.webp",
+      "facet-chest-of-drawers-3.webp",
+      "facet-chest-of-drawers-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1018",
+   "name": "Contour Mesh Office Chair",
+   "slug": "contour-mesh-office-chair",
+   "categories": [
+    "Home office"
+   ],
+   "tagline": "Breathable back, adjustable lumbar",
+   "description": "Eight hours are easier when the back of the chair lets air through. Height, tilt and tension adjust from the seat.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Mesh, nylon base"
+    },
+    {
+     "label": "Seat height",
+     "value": "44 to 54 cm"
+    },
+    {
+     "label": "Maximum load",
+     "value": "125 kg"
+    }
+   ],
+   "price": 629000,
+   "was": 749000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1B1C1E",
+     "photos": [
+      "contour-mesh-office-chair-1.webp",
+      "contour-mesh-office-chair-2.webp",
+      "contour-mesh-office-chair-3.webp",
+      "contour-mesh-office-chair-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1019",
+   "name": "Vibe Leather Swivel Chair",
+   "slug": "vibe-leather-swivel-chair",
+   "categories": [
+    "Home office",
+    "Furniture"
+   ],
+   "tagline": "A desk chair that looks like furniture",
+   "description": "Top-grain leather that gets better with use, on a swivel base without wheels.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Leather, steel"
+    },
+    {
+     "label": "Width",
+     "value": "64 cm"
+    },
+    {
+     "label": "Seat height",
+     "value": "46 cm"
+    }
+   ],
+   "price": 1790000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Cognac",
+     "hex": "#A4602F",
+     "photos": [
+      "vibe-leather-swivel-chair-1.webp",
+      "vibe-leather-swivel-chair-2.webp",
+      "vibe-leather-swivel-chair-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1020",
+   "name": "Fenn Two-Drawer Desk",
+   "slug": "fenn-two-drawer-desk",
+   "categories": [
+    "Home office"
+   ],
+   "tagline": "Warm wood, just enough storage",
+   "description": "Two drawers for the things you use every day and a clear top for the rest.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Rubberwood, walnut veneer"
+    },
+    {
+     "label": "Size",
+     "value": "107 x 55 x 76 cm"
+    },
+    {
+     "label": "Assembly",
+     "value": "20 minutes"
+    }
+   ],
+   "price": 1190000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4423",
+     "photos": [
+      "fenn-two-drawer-desk-1.webp",
+      "fenn-two-drawer-desk-2.webp",
+      "fenn-two-drawer-desk-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1021",
+   "name": "Foundry Sit-Stand Desk",
+   "slug": "foundry-sit-stand-desk",
+   "categories": [
+    "Home office"
+   ],
+   "tagline": "Raise it with a button",
+   "description": "An electric trestle desk with two memory positions and power outlets under the top.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Reclaimed-look wood, steel"
+    },
+    {
+     "label": "Size",
+     "value": "152 x 76 cm"
+    },
+    {
+     "label": "Height",
+     "value": "74 to 109 cm"
+    }
+   ],
+   "price": 2890000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Brown and black",
+     "hex": "#5E4128",
+     "photos": [
+      "foundry-sit-stand-desk-1.webp",
+      "foundry-sit-stand-desk-2.webp",
+      "foundry-sit-stand-desk-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1022",
+   "name": "Ventura Writing Desk",
+   "slug": "ventura-writing-desk",
+   "categories": [
+    "Home office"
+   ],
+   "tagline": "Drawers on the side you choose",
+   "description": "The drawer block mounts on the left or the right. The back is finished, so it can stand in the middle of the room.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Solid wood, cherry veneer"
+    },
+    {
+     "label": "Size",
+     "value": "122 x 56 x 76 cm"
+    },
+    {
+     "label": "Drawers",
+     "value": "3"
+    }
+   ],
+   "price": 1390000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Dark cherry",
+     "hex": "#3A1D16",
+     "photos": [
+      "ventura-writing-desk-1.webp",
+      "ventura-writing-desk-2.webp",
+      "ventura-writing-desk-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1023",
+   "name": "Lift Single Monitor Arm",
+   "slug": "lift-single-monitor-arm",
+   "categories": [
+    "Home office",
+    "Audio & tech"
+   ],
+   "tagline": "Gives you your desk back",
+   "description": "A gas spring holds the screen exactly where you leave it. Clamps to the desk without drilling.",
+   "details": [
+    {
+     "label": "Fits",
+     "value": "13 to 32 inch screens, VESA 75 and 100"
+    },
+    {
+     "label": "Load",
+     "value": "2.3 to 11.3 kg"
+    },
+    {
+     "label": "Material",
+     "value": "Aluminium"
+    }
+   ],
+   "price": 459000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Silver",
+     "hex": "#C5C8CB",
+     "photos": [
+      "lift-single-monitor-arm-1.webp",
+      "lift-single-monitor-arm-2.webp",
+      "lift-single-monitor-arm-3.webp",
+      "lift-single-monitor-arm-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1024",
+   "name": "Ridge Ceramic Table Lamp",
+   "slug": "ridge-ceramic-table-lamp",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "Glazed stoneware, linen shade",
+   "description": "A small lamp for a bedside table, with a ribbed base and a warm glow.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "41 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Ceramic, linen"
+    }
+   ],
+   "price": 189000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey",
+     "hex": "#7F878C",
+     "photos": [
+      "ridge-ceramic-table-lamp-1.webp",
+      "ridge-ceramic-table-lamp-2.webp",
+      "ridge-ceramic-table-lamp-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1025",
+   "name": "Globe Desk Lamp",
+   "slug": "globe-desk-lamp",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "An opal sphere on a black arm",
+   "description": "The shade slides along the arm, so the light goes where the page is.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "56 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "Built-in LED, 3000 K"
+    },
+    {
+     "label": "Material",
+     "value": "Steel, opal glass"
+    }
+   ],
+   "price": 279000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Matte black",
+     "hex": "#1B1B1B",
+     "photos": [
+      "globe-desk-lamp-1.webp",
+      "globe-desk-lamp-2.webp",
+      "globe-desk-lamp-3.webp",
+      "globe-desk-lamp-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1026",
+   "name": "Avery Floor Lamp",
+   "slug": "avery-floor-lamp",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "Brass arm, marble base",
+   "description": "A slim reading lamp with a pivoting head and a base heavy enough to stay put.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "160 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Brass-finished steel, marble"
+    }
+   ],
+   "price": 549000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Antique brass",
+     "hex": "#A9803F",
+     "photos": [
+      "avery-floor-lamp-1.webp",
+      "avery-floor-lamp-2.webp",
+      "avery-floor-lamp-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1027",
+   "name": "Aster Dome Lamp",
+   "slug": "aster-dome-lamp",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "A full dome with two pull chains",
+   "description": "Two bulbs under one dome: pull one chain for company, both for reading.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "53 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "2 LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Powder-coated steel"
+    }
+   ],
+   "price": 349000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Cobalt",
+     "hex": "#1E4595",
+     "photos": [
+      "aster-dome-lamp-1.webp",
+      "aster-dome-lamp-2.webp",
+      "aster-dome-lamp-3.webp"
+     ]
+    },
+    {
+     "name": "White",
+     "hex": "#F2F3F4",
+     "photos": [
+      "aster-dome-lamp-4.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1C1C1C",
+     "photos": [
+      "aster-dome-lamp-5.webp"
+     ]
+    },
+    {
+     "name": "Blush",
+     "hex": "#EBCDB1",
+     "photos": [
+      "aster-dome-lamp-6.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1028",
+   "name": "Pike Factory Lamp",
+   "slug": "pike-factory-lamp",
+   "categories": [
+    "Lighting",
+    "Home office"
+   ],
+   "tagline": "An industrial shade that turns",
+   "description": "The brass joint swivels the shade up, down and sideways.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "48 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Brass-finished steel"
+    }
+   ],
+   "price": 329000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black and brass",
+     "hex": "#2B2623",
+     "photos": [
+      "pike-factory-lamp-1.webp",
+      "pike-factory-lamp-2.webp",
+      "pike-factory-lamp-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1029",
+   "name": "Nora Task Lamp",
+   "slug": "nora-task-lamp",
+   "categories": [
+    "Lighting",
+    "Home office"
+   ],
+   "tagline": "With a USB port in the base",
+   "description": "A light for work that also charges your phone. The wooden cap stays cool.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "48 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED, included"
+    },
+    {
+     "label": "Ports",
+     "value": "1 USB-A"
+    }
+   ],
+   "price": 259000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#F1F1EF",
+     "photos": [
+      "nora-task-lamp-1.webp",
+      "nora-task-lamp-2.webp",
+      "nora-task-lamp-3.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1C1C1C",
+     "photos": [
+      "nora-task-lamp-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1030",
+   "name": "Atlas Tripod Lamp",
+   "slug": "atlas-tripod-lamp",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "Three legs of solid walnut",
+   "description": "The legs cross under a drum shade that spreads the light evenly.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "69 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Walnut, linen"
+    }
+   ],
+   "price": 389000,
+   "was": 449000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Walnut",
+     "hex": "#5A2D1E",
+     "photos": [
+      "atlas-tripod-lamp-1.webp",
+      "atlas-tripod-lamp-2.webp",
+      "atlas-tripod-lamp-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1031",
+   "name": "Carrara Table Lamp",
+   "slug": "carrara-table-lamp",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "A column of real marble",
+   "description": "Every base is cut from its own block, so the veins are never repeated.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "56 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Marble, brass-finished steel"
+    }
+   ],
+   "price": 419000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White marble",
+     "hex": "#E8E6E3",
+     "photos": [
+      "carrara-table-lamp-1.webp",
+      "carrara-table-lamp-2.webp",
+      "carrara-table-lamp-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1032",
+   "name": "Tilt Concrete Task Lamp",
+   "slug": "tilt-concrete-task-lamp",
+   "categories": [
+    "Lighting",
+    "Home office"
+   ],
+   "tagline": "Sliding arm, concrete base",
+   "description": "The arm slides and tilts on one joint. The concrete base does the rest.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "53 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Steel, concrete"
+    }
+   ],
+   "price": 319000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Matte white",
+     "hex": "#ECECEA",
+     "photos": [
+      "tilt-concrete-task-lamp-1.webp",
+      "tilt-concrete-task-lamp-2.webp",
+      "tilt-concrete-task-lamp-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1033",
+   "name": "Mauve Glass Pendant",
+   "slug": "mauve-glass-pendant",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "Tinted glass around a filament bulb",
+   "description": "A single pendant over a small table, or three in a row over a kitchen island.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "33 cm"
+    },
+    {
+     "label": "Cord",
+     "value": "Adjustable to 150 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED filament, included"
+    }
+   ],
+   "price": 359000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Smoke",
+     "hex": "#9B8B95",
+     "photos": [
+      "mauve-glass-pendant-1.webp",
+      "mauve-glass-pendant-2.webp",
+      "mauve-glass-pendant-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1034",
+   "name": "Orbit Five-Globe Pendant",
+   "slug": "orbit-five-globe-pendant",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "Five opal globes from one canopy",
+   "description": "Hang the globes at the heights you like. The light is even enough for dinner and bright enough for homework.",
+   "details": [
+    {
+     "label": "Width",
+     "value": "91 cm"
+    },
+    {
+     "label": "Bulbs",
+     "value": "5 LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Steel, opal glass"
+    }
+   ],
+   "price": 890000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Matte black",
+     "hex": "#1B1B1B",
+     "photos": [
+      "orbit-five-globe-pendant-1.webp",
+      "orbit-five-globe-pendant-2.webp",
+      "orbit-five-globe-pendant-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1035",
+   "name": "Theory Chandelier",
+   "slug": "theory-chandelier",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "Five filament bulbs, brass arms",
+   "description": "A simple chandelier that leaves the bulbs in plain sight.",
+   "details": [
+    {
+     "label": "Width",
+     "value": "58 cm"
+    },
+    {
+     "label": "Bulbs",
+     "value": "5 LED filament, included"
+    },
+    {
+     "label": "Cord",
+     "value": "Adjustable to 180 cm"
+    }
+   ],
+   "price": 690000,
+   "was": 790000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black and brass",
+     "hex": "#A9803F",
+     "photos": [
+      "theory-chandelier-1.webp",
+      "theory-chandelier-2.webp",
+      "theory-chandelier-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1036",
+   "name": "Marlow Reading Lamp",
+   "slug": "marlow-reading-lamp",
+   "categories": [
+    "Lighting"
+   ],
+   "tagline": "Three joints, one steady light",
+   "description": "Bend it over the armchair or straighten it towards the ceiling.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "142 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "LED, included"
+    },
+    {
+     "label": "Material",
+     "value": "Brushed steel"
+    }
+   ],
+   "price": 459000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Brushed steel",
+     "hex": "#B9BBBC",
+     "photos": [
+      "marlow-reading-lamp-1.webp",
+      "marlow-reading-lamp-2.webp",
+      "marlow-reading-lamp-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1037",
+   "name": "Terrace String Lights",
+   "slug": "terrace-string-lights",
+   "categories": [
+    "Lighting",
+    "Outdoor & garden"
+   ],
+   "tagline": "Eight shatterproof bulbs on 7 metres",
+   "description": "Commercial-grade cord for balconies and patios. Connect up to four sets in a row.",
+   "details": [
+    {
+     "label": "Length",
+     "value": "7.3 m"
+    },
+    {
+     "label": "Bulbs",
+     "value": "8 LED, 2700 K"
+    },
+    {
+     "label": "Protection",
+     "value": "IP65"
+    }
+   ],
+   "price": 219000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black cord",
+     "hex": "#1E1E1E",
+     "photos": [
+      "terrace-string-lights-1.webp",
+      "terrace-string-lights-2.webp",
+      "terrace-string-lights-3.webp",
+      "terrace-string-lights-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1038",
+   "name": "Forge Wall Mirror",
+   "slug": "forge-wall-mirror",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "Reclaimed wood with iron corners",
+   "description": "A tall mirror that makes a hallway feel twice as wide.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "41 x 107 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Wood, iron, glass"
+    },
+    {
+     "label": "Hangs",
+     "value": "Vertical or horizontal"
+    }
+   ],
+   "price": 429000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural wood",
+     "hex": "#7A4A2B",
+     "photos": [
+      "forge-wall-mirror-1.webp",
+      "forge-wall-mirror-2.webp",
+      "forge-wall-mirror-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1039",
+   "name": "Pivot Gold Mirror",
+   "slug": "pivot-gold-mirror",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "Four frames, one movement",
+   "description": "Thin metal frames rotate around the glass. It reads as a mirror and as a sculpture.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "46 x 46 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Iron, glass"
+    },
+    {
+     "label": "Hangs",
+     "value": "Two hooks, included"
+    }
+   ],
+   "price": 319000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Gold",
+     "hex": "#C99B2F",
+     "photos": [
+      "pivot-gold-mirror-1.webp",
+      "pivot-gold-mirror-2.webp",
+      "pivot-gold-mirror-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1040",
+   "name": "Summit Mirror Shelf",
+   "slug": "summit-mirror-shelf",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "Three small shelves in a triangle",
+   "description": "Succulents, perfume, keys: small things look better with a mirror behind them.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "55 x 55 x 12 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Wood, glass"
+    },
+    {
+     "label": "Load",
+     "value": "5 kg"
+    }
+   ],
+   "price": 269000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural",
+     "hex": "#A8794B",
+     "photos": [
+      "summit-mirror-shelf-1.webp",
+      "summit-mirror-shelf-2.webp",
+      "summit-mirror-shelf-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1041",
+   "name": "Origami Stoneware Vase",
+   "slug": "origami-stoneware-vase",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "Folded like paper, fired like stone",
+   "description": "A faceted vase that holds its own without flowers.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "18 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Glazed stoneware"
+    },
+    {
+     "label": "Use",
+     "value": "Fresh or dried stems"
+    }
+   ],
+   "price": 119000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#E9EAE6",
+     "photos": [
+      "origami-stoneware-vase-1.webp",
+      "origami-stoneware-vase-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1042",
+   "name": "Lagoon Reactive Vase",
+   "slug": "lagoon-reactive-vase",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "No two glazes run the same way",
+   "description": "The glaze runs in the kiln and leaves a different landscape on every piece.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "13 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Ceramic, reactive glaze"
+    },
+    {
+     "label": "Use",
+     "value": "Decorative"
+    }
+   ],
+   "price": 109000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Blue and teal",
+     "hex": "#1E7F95",
+     "photos": [
+      "lagoon-reactive-vase-1.webp",
+      "lagoon-reactive-vase-2.webp",
+      "lagoon-reactive-vase-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1043",
+   "name": "Westline Banded Vase",
+   "slug": "westline-banded-vase",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "Hand-painted bands on speckled stoneware",
+   "description": "Each band is painted on the wheel, so the line has a pulse.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "24 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Stoneware"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor and outdoor"
+    }
+   ],
+   "price": 149000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Sea green",
+     "hex": "#4E8272",
+     "photos": [
+      "westline-banded-vase-1.webp",
+      "westline-banded-vase-2.webp"
+     ]
+    },
+    {
+     "name": "Yellow",
+     "hex": "#D9B62C",
+     "photos": [
+      "westline-banded-vase-3.webp"
+     ]
+    },
+    {
+     "name": "Rust",
+     "hex": "#B4513B",
+     "photos": [
+      "westline-banded-vase-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1044",
+   "name": "Amber Cylinder Vase",
+   "slug": "amber-cylinder-vase",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "Tinted glass, straight sides",
+   "description": "Blown glass that turns any window light into late afternoon.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "25 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Blown glass"
+    },
+    {
+     "label": "Care",
+     "value": "Hand wash"
+    }
+   ],
+   "price": 99000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Amber",
+     "hex": "#BC8A4C",
+     "photos": [
+      "amber-cylinder-vase-1.webp",
+      "amber-cylinder-vase-2.webp",
+      "amber-cylinder-vase-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1045",
+   "name": "Pattern Planter",
+   "slug": "pattern-planter",
+   "categories": [
+    "Decor",
+    "Outdoor & garden"
+   ],
+   "tagline": "Glazed rim, printed base",
+   "description": "A stoneware pot with a drainage hole and a plug for when you need it indoors.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "21 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Stoneware"
+    },
+    {
+     "label": "Drainage",
+     "value": "Hole with plug"
+    }
+   ],
+   "price": 129000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Aqua",
+     "hex": "#5C9A8B",
+     "photos": [
+      "pattern-planter-1.webp",
+      "pattern-planter-2.webp"
+     ]
+    },
+    {
+     "name": "Moss",
+     "hex": "#66752F",
+     "photos": [
+      "pattern-planter-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1046",
+   "name": "Terrazzo Planter with Stand",
+   "slug": "terrazzo-planter-with-stand",
+   "categories": [
+    "Decor",
+    "Outdoor & garden"
+   ],
+   "tagline": "Speckled pot on a wooden stand",
+   "description": "It lifts the plant towards the light and the watering can clears the floor.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "42 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Terrazzo, solid wood"
+    },
+    {
+     "label": "Drainage",
+     "value": "Hole with plug"
+    }
+   ],
+   "price": 239000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Pink",
+     "hex": "#C9A08E",
+     "photos": [
+      "terrazzo-planter-with-stand-1.webp",
+      "terrazzo-planter-with-stand-2.webp"
+     ]
+    },
+    {
+     "name": "Grey",
+     "hex": "#8E8B84",
+     "photos": [
+      "terrazzo-planter-with-stand-3.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#4A5450",
+     "photos": [
+      "terrazzo-planter-with-stand-4.webp"
+     ]
+    },
+    {
+     "name": "White",
+     "hex": "#D9DAD2",
+     "photos": [
+      "terrazzo-planter-with-stand-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1047",
+   "name": "Brass Frame Planter",
+   "slug": "brass-frame-planter",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "A white pot floating in a gold frame",
+   "description": "Sized for succulents and for the corner of a desk.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "15 x 15 x 12 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Ceramic, brass-finished steel"
+    },
+    {
+     "label": "Drainage",
+     "value": "Without hole"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White and brass",
+     "hex": "#EDEBE4",
+     "photos": [
+      "brass-frame-planter-1.webp",
+      "brass-frame-planter-2.webp",
+      "brass-frame-planter-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1048",
+   "name": "Duo Planter with Stand",
+   "slug": "duo-planter-with-stand",
+   "categories": [
+    "Decor",
+    "Outdoor & garden"
+   ],
+   "tagline": "Two glazes on a slim iron stand",
+   "description": "A large pot for a large leaf: monstera, fig or bird of paradise.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "48 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Ceramic, iron"
+    },
+    {
+     "label": "Drainage",
+     "value": "Hole with plug"
+    }
+   ],
+   "price": 269000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White and black",
+     "hex": "#2A2A2A",
+     "photos": [
+      "duo-planter-with-stand-1.webp",
+      "duo-planter-with-stand-2.webp"
+     ]
+    },
+    {
+     "name": "Grey and tan",
+     "hex": "#A47C4F",
+     "photos": [
+      "duo-planter-with-stand-3.webp"
+     ]
+    },
+    {
+     "name": "White and tan",
+     "hex": "#C49A66",
+     "photos": [
+      "duo-planter-with-stand-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1049",
+   "name": "Stackable Wire Baskets",
+   "slug": "stackable-wire-baskets",
+   "categories": [
+    "Decor",
+    "Kitchen & dining"
+   ],
+   "tagline": "Two baskets, one footprint",
+   "description": "Fruit below, onions above. They also behave in the bathroom.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "33 x 20 x 17 cm each"
+    },
+    {
+     "label": "Material",
+     "value": "Powder-coated steel"
+    },
+    {
+     "label": "Pieces",
+     "value": "2"
+    }
+   ],
+   "price": 119000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#222222",
+     "photos": [
+      "stackable-wire-baskets-1.webp",
+      "stackable-wire-baskets-2.webp",
+      "stackable-wire-baskets-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1050",
+   "name": "Cube Geometric Rug",
+   "slug": "cube-geometric-rug",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "Tumbling blocks in five blues",
+   "description": "A low pile that vacuums easily and hides what happens between vacuums.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Polypropylene"
+    },
+    {
+     "label": "Pile",
+     "value": "9 mm"
+    },
+    {
+     "label": "Care",
+     "value": "Spot clean"
+    }
+   ],
+   "price": 459000,
+   "was": null,
+   "featured": true,
+   "sizes": {
+    "120 x 180 cm": 459000,
+    "160 x 230 cm": 749000,
+    "200 x 290 cm": 1090000
+   },
+   "colors": [
+    {
+     "name": "Blue",
+     "hex": "#2E6F8E",
+     "photos": [
+      "cube-geometric-rug-1.webp",
+      "cube-geometric-rug-2.webp",
+      "cube-geometric-rug-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1051",
+   "name": "Motion Wool Rug",
+   "slug": "motion-wool-rug",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "Hand-tufted wool in marine blue",
+   "description": "Pure wool keeps its shape for years and stays warm underfoot.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "100% wool, cotton backing"
+    },
+    {
+     "label": "Pile",
+     "value": "12 mm"
+    },
+    {
+     "label": "Care",
+     "value": "Professional clean"
+    }
+   ],
+   "price": 1190000,
+   "was": 1390000,
+   "featured": false,
+   "sizes": {
+    "150 x 230 cm": 1190000,
+    "240 x 300 cm": 1990000
+   },
+   "colors": [
+    {
+     "name": "Marine",
+     "hex": "#2F7F8D",
+     "photos": [
+      "motion-wool-rug-1.webp",
+      "motion-wool-rug-2.webp",
+      "motion-wool-rug-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1052",
+   "name": "Slanted Lines Wool Rug",
+   "slug": "slanted-lines-wool-rug",
+   "categories": [
+    "Decor"
+   ],
+   "tagline": "A quiet pattern in warm grey",
+   "description": "Carved lines give the surface depth without adding another color to the room.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "100% wool, cotton backing"
+    },
+    {
+     "label": "Pile",
+     "value": "12 mm"
+    },
+    {
+     "label": "Care",
+     "value": "Professional clean"
+    }
+   ],
+   "price": 1090000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "150 x 240 cm": 1090000,
+    "240 x 300 cm": 1890000
+   },
+   "colors": [
+    {
+     "name": "Steel",
+     "hex": "#7C6D5C",
+     "photos": [
+      "slanted-lines-wool-rug-1.webp",
+      "slanted-lines-wool-rug-2.webp",
+      "slanted-lines-wool-rug-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1053",
+   "name": "Velvet Throw Pillow",
+   "slug": "velvet-throw-pillow",
+   "categories": [
+    "Decor",
+    "Bed & bath"
+   ],
+   "tagline": "Striated velvet with a feather fill",
+   "description": "A soft, heavy pillow that keeps its shape after a film.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "43 x 43 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Velvet, feather fill"
+    },
+    {
+     "label": "Care",
+     "value": "Removable cover, cold wash"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Midnight",
+     "hex": "#1E2148",
+     "photos": [
+      "velvet-throw-pillow-1.webp",
+      "velvet-throw-pillow-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1054",
+   "name": "Seaside Outdoor Pillow",
+   "slug": "seaside-outdoor-pillow",
+   "categories": [
+    "Decor",
+    "Outdoor & garden"
+   ],
+   "tagline": "Resists sun and light rain",
+   "description": "The solution-dyed fabric keeps its color outdoors. The back is a plain turquoise.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "50 x 50 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Outdoor polyester"
+    },
+    {
+     "label": "Care",
+     "value": "Removable cover, cold wash"
+    }
+   ],
+   "price": 99000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Blue stripe",
+     "hex": "#6E9CC9",
+     "photos": [
+      "seaside-outdoor-pillow-1.webp",
+      "seaside-outdoor-pillow-2.webp",
+      "seaside-outdoor-pillow-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1055",
+   "name": "Tassel Woven Pillow",
+   "slug": "tassel-woven-pillow",
+   "categories": [
+    "Decor",
+    "Bed & bath"
+   ],
+   "tagline": "A nubby weave with four tassels",
+   "description": "Woven on a hand loom, with a plain natural back.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "45 x 45 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Cotton"
+    },
+    {
+     "label": "Care",
+     "value": "Removable cover, cold wash"
+    }
+   ],
+   "price": 109000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Charcoal",
+     "hex": "#4B4742",
+     "photos": [
+      "tassel-woven-pillow-1.webp",
+      "tassel-woven-pillow-2.webp",
+      "tassel-woven-pillow-3.webp"
+     ]
+    },
+    {
+     "name": "Blue",
+     "hex": "#7C93A8",
+     "photos": [
+      "tassel-woven-pillow-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1056",
+   "name": "Round Pleated Pillow",
+   "slug": "round-pleated-pillow",
+   "categories": [
+    "Decor",
+    "Bed & bath"
+   ],
+   "tagline": "Gathered velvet with a center button",
+   "description": "A small round of color for a plain sofa.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "40 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Velvet"
+    },
+    {
+     "label": "Care",
+     "value": "Spot clean"
+    }
+   ],
+   "price": 95000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Citron",
+     "hex": "#AFA61F",
+     "photos": [
+      "round-pleated-pillow-1.webp",
+      "round-pleated-pillow-2.webp",
+      "round-pleated-pillow-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1057",
+   "name": "Everyday Non-Stick Skillet",
+   "slug": "everyday-non-stick-skillet",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Ceramic coating, soft grip",
+   "description": "Eggs slide, sauces do not catch. Free of PFOA and suitable for all stovetops except induction.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "32 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Aluminium, ceramic coating"
+    },
+    {
+     "label": "Oven safe",
+     "value": "Up to 180 °C"
+    }
+   ],
+   "price": 119000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey",
+     "hex": "#77757F",
+     "photos": [
+      "everyday-non-stick-skillet-1.webp",
+      "everyday-non-stick-skillet-2.webp",
+      "everyday-non-stick-skillet-3.webp"
+     ]
+    },
+    {
+     "name": "Blue",
+     "hex": "#1AA3CF",
+     "photos": [
+      "everyday-non-stick-skillet-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1058",
+   "name": "Tri-Ply Sauté Pan",
+   "slug": "tri-ply-saute-pan",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Three layers of steel, one lid",
+   "description": "An aluminium core between two layers of steel heats evenly up to the rim. Works on induction.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "2.8 litres"
+    },
+    {
+     "label": "Material",
+     "value": "Tri-ply stainless steel"
+    },
+    {
+     "label": "Oven safe",
+     "value": "Up to 260 °C"
+    }
+   ],
+   "price": 329000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Steel",
+     "hex": "#BFC1C2",
+     "photos": [
+      "tri-ply-saute-pan-1.webp",
+      "tri-ply-saute-pan-2.webp",
+      "tri-ply-saute-pan-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1059",
+   "name": "Enameled Cast Iron Skillet",
+   "slug": "enameled-cast-iron-skillet",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Sears on the stove, finishes in the oven",
+   "description": "The enamel needs no seasoning and does not react with tomato or wine.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "21 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Enameled cast iron"
+    },
+    {
+     "label": "Works on",
+     "value": "All stovetops"
+    }
+   ],
+   "price": 159000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Red",
+     "hex": "#B3202A",
+     "photos": [
+      "enameled-cast-iron-skillet-1.webp",
+      "enameled-cast-iron-skillet-2.webp",
+      "enameled-cast-iron-skillet-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1060",
+   "name": "Enameled Dutch Oven",
+   "slug": "enameled-dutch-oven",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Slow stews, bread with a crust",
+   "description": "The heavy lid returns moisture to the pot. It goes from the stove to the oven to the table.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "4 litres"
+    },
+    {
+     "label": "Material",
+     "value": "Enameled cast iron"
+    },
+    {
+     "label": "Oven safe",
+     "value": "Up to 260 °C"
+    }
+   ],
+   "price": 349000,
+   "was": 419000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Blue",
+     "hex": "#0F5E9C",
+     "photos": [
+      "enameled-dutch-oven-1.webp",
+      "enameled-dutch-oven-2.webp",
+      "enameled-dutch-oven-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1061",
+   "name": "Oval Dutch Oven",
+   "slug": "oval-dutch-oven",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Seven litres for the whole table",
+   "description": "The oval shape fits a whole chicken or a long roast.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "6.6 litres"
+    },
+    {
+     "label": "Material",
+     "value": "Enameled cast iron"
+    },
+    {
+     "label": "Works on",
+     "value": "All stovetops"
+    }
+   ],
+   "price": 449000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Matte white",
+     "hex": "#ECEAE6",
+     "photos": [
+      "oval-dutch-oven-1.webp",
+      "oval-dutch-oven-2.webp",
+      "oval-dutch-oven-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1062",
+   "name": "Glass Coffee Mugs, Set of 12",
+   "slug": "glass-coffee-mugs-set-of-12",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Clear glass with an easy handle",
+   "description": "Good for a latte with layers, tea or hot chocolate.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "345 ml each"
+    },
+    {
+     "label": "Material",
+     "value": "Tempered glass"
+    },
+    {
+     "label": "Care",
+     "value": "Dishwasher safe"
+    }
+   ],
+   "price": 149000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Clear",
+     "hex": "#E4EAEC",
+     "photos": [
+      "glass-coffee-mugs-set-of-12-1.webp",
+      "glass-coffee-mugs-set-of-12-2.webp",
+      "glass-coffee-mugs-set-of-12-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1063",
+   "name": "Highball Tumblers, Set of 4",
+   "slug": "highball-tumblers-set-of-4",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Look like glass, survive a fall",
+   "description": "Made of a shatter-resistant copolyester that stays clear in the dishwasher.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "650 ml each"
+    },
+    {
+     "label": "Material",
+     "value": "BPA-free copolyester"
+    },
+    {
+     "label": "Care",
+     "value": "Dishwasher safe"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Clear",
+     "hex": "#E4EAEC",
+     "photos": [
+      "highball-tumblers-set-of-4-1.webp",
+      "highball-tumblers-set-of-4-2.webp",
+      "highball-tumblers-set-of-4-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1064",
+   "name": "Pearl Edge Flatware, 20 Pieces",
+   "slug": "pearl-edge-flatware-20-pieces",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Service for four with a beaded edge",
+   "description": "Weighted steel that feels right in the hand. Mirror finish that does not stain.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "20"
+    },
+    {
+     "label": "Material",
+     "value": "18/0 stainless steel"
+    },
+    {
+     "label": "Care",
+     "value": "Dishwasher safe"
+    }
+   ],
+   "price": 179000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Steel",
+     "hex": "#BFC1C2",
+     "photos": [
+      "pearl-edge-flatware-20-pieces-1.webp",
+      "pearl-edge-flatware-20-pieces-2.webp",
+      "pearl-edge-flatware-20-pieces-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1065",
+   "name": "Royal Blue Dinnerware, 18 Pieces",
+   "slug": "royal-blue-dinnerware-18-pieces",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "A saturated glaze for six",
+   "description": "Dinner plates, dessert plates and bowls that make plain food look planned.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "18, service for 6"
+    },
+    {
+     "label": "Material",
+     "value": "Stoneware"
+    },
+    {
+     "label": "Care",
+     "value": "Dishwasher and microwave safe"
+    }
+   ],
+   "price": 389000,
+   "was": 449000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Royal blue",
+     "hex": "#2A4688",
+     "photos": [
+      "royal-blue-dinnerware-18-pieces-1.webp",
+      "royal-blue-dinnerware-18-pieces-2.webp",
+      "royal-blue-dinnerware-18-pieces-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1066",
+   "name": "Speckle Dinnerware, 18 Pieces",
+   "slug": "speckle-dinnerware-18-pieces",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Freckled glaze, thin rim",
+   "description": "Every plate has its own constellation. The bowls are wide enough for pasta.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "18, service for 6"
+    },
+    {
+     "label": "Material",
+     "value": "Stoneware"
+    },
+    {
+     "label": "Care",
+     "value": "Dishwasher and microwave safe"
+    }
+   ],
+   "price": 429000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Speckled white",
+     "hex": "#E9E4D6",
+     "photos": [
+      "speckle-dinnerware-18-pieces-1.webp",
+      "speckle-dinnerware-18-pieces-2.webp",
+      "speckle-dinnerware-18-pieces-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1067",
+   "name": "Black Sand Dinnerware, 18 Pieces",
+   "slug": "black-sand-dinnerware-18-pieces",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Matte stoneware that frames the food",
+   "description": "A reactive glaze with the texture of fine sand.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "18, service for 6"
+    },
+    {
+     "label": "Material",
+     "value": "Stoneware"
+    },
+    {
+     "label": "Care",
+     "value": "Dishwasher and microwave safe"
+    }
+   ],
+   "price": 429000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black sand",
+     "hex": "#47494B",
+     "photos": [
+      "black-sand-dinnerware-18-pieces-1.webp",
+      "black-sand-dinnerware-18-pieces-2.webp",
+      "black-sand-dinnerware-18-pieces-3.webp",
+      "black-sand-dinnerware-18-pieces-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1068",
+   "name": "Non-Stick Cookware, 10 Pieces",
+   "slug": "non-stick-cookware-10-pieces",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Every pot a first kitchen needs",
+   "description": "Two skillets, two saucepans and two casseroles with vented glass lids.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "10"
+    },
+    {
+     "label": "Material",
+     "value": "Aluminium, non-stick coating"
+    },
+    {
+     "label": "Works on",
+     "value": "Gas, electric and ceramic"
+    }
+   ],
+   "price": 459000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1C1C1C",
+     "photos": [
+      "non-stick-cookware-10-pieces-1.webp",
+      "non-stick-cookware-10-pieces-2.webp",
+      "non-stick-cookware-10-pieces-3.webp",
+      "non-stick-cookware-10-pieces-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1069",
+   "name": "Baking Sheets, Set of 3",
+   "slug": "baking-sheets-set-of-3",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Three sizes that nest",
+   "description": "Heavy carbon steel that does not warp in a hot oven.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "3"
+    },
+    {
+     "label": "Material",
+     "value": "Carbon steel, non-stick"
+    },
+    {
+     "label": "Oven safe",
+     "value": "Up to 230 °C"
+    }
+   ],
+   "price": 119000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Graphite",
+     "hex": "#5B5859",
+     "photos": [
+      "baking-sheets-set-of-3-1.webp",
+      "baking-sheets-set-of-3-2.webp",
+      "baking-sheets-set-of-3-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1070",
+   "name": "Locking Food Containers, 11 Sets",
+   "slug": "locking-food-containers-11-sets",
+   "categories": [
+    "Kitchen & dining"
+   ],
+   "tagline": "Four latches, no leaks",
+   "description": "Clear on every side, so leftovers get eaten. Freezer, microwave and dishwasher safe without the lid.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "22, lids included"
+    },
+    {
+     "label": "Material",
+     "value": "BPA-free copolyester"
+    },
+    {
+     "label": "Seal",
+     "value": "Silicone"
+    }
+   ],
+   "price": 199000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Clear and slate",
+     "hex": "#4C5C68",
+     "photos": [
+      "locking-food-containers-11-sets-1.webp",
+      "locking-food-containers-11-sets-2.webp",
+      "locking-food-containers-11-sets-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1071",
+   "name": "Washed Percale Duvet Set",
+   "slug": "washed-percale-duvet-set",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "Crisp, cool and matte",
+   "description": "Brushed cotton percale that breathes. Includes the duvet cover and two pillowcases.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "100% cotton percale"
+    },
+    {
+     "label": "Pieces",
+     "value": "3"
+    },
+    {
+     "label": "Closure",
+     "value": "Hidden buttons"
+    }
+   ],
+   "price": 259000,
+   "was": null,
+   "featured": true,
+   "sizes": {
+    "Double": 259000,
+    "Queen": 289000,
+    "King": 329000
+   },
+   "colors": [
+    {
+     "name": "Lake blue",
+     "hex": "#5B8DB8",
+     "photos": [
+      "washed-percale-duvet-set-1.webp",
+      "washed-percale-duvet-set-2.webp",
+      "washed-percale-duvet-set-3.webp"
+     ]
+    },
+    {
+     "name": "Sage",
+     "hex": "#B9BDB3",
+     "photos": [
+      "washed-percale-duvet-set-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1072",
+   "name": "Satin Cotton Sheet Set",
+   "slug": "satin-cotton-sheet-set",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "400 threads with a soft sheen",
+   "description": "Smooth from the first night. The fitted sheet reaches mattresses up to 40 cm deep.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "100% cotton, 400 thread count"
+    },
+    {
+     "label": "Pieces",
+     "value": "4"
+    },
+    {
+     "label": "Care",
+     "value": "Machine wash warm"
+    }
+   ],
+   "price": 229000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "Double": 229000,
+    "Queen": 259000,
+    "King": 289000
+   },
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#F4F5F6",
+     "photos": [
+      "satin-cotton-sheet-set-1.webp",
+      "satin-cotton-sheet-set-2.webp",
+      "satin-cotton-sheet-set-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1073",
+   "name": "Hotel Stitch Sheet Set",
+   "slug": "hotel-stitch-sheet-set",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "White with three embroidered lines",
+   "description": "The detail that makes a bed look finished, on easy-care microfiber.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Brushed microfiber"
+    },
+    {
+     "label": "Pieces",
+     "value": "4"
+    },
+    {
+     "label": "Care",
+     "value": "Machine wash cold"
+    }
+   ],
+   "price": 169000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "Double": 169000,
+    "Queen": 189000
+   },
+   "colors": [
+    {
+     "name": "Navy stitch",
+     "hex": "#2B3450",
+     "photos": [
+      "hotel-stitch-sheet-set-1.webp",
+      "hotel-stitch-sheet-set-2.webp",
+      "hotel-stitch-sheet-set-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1074",
+   "name": "Cotton Washcloths, Set of 12",
+   "slug": "cotton-washcloths-set-of-12",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "Organic cotton, dense loops",
+   "description": "Soft enough for a baby, tough enough for daily washing.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "33 x 33 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Organic cotton"
+    },
+    {
+     "label": "Weight",
+     "value": "500 g/m²"
+    }
+   ],
+   "price": 99000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Indigo",
+     "hex": "#3A2F5E",
+     "photos": [
+      "cotton-washcloths-set-of-12-1.webp",
+      "cotton-washcloths-set-of-12-2.webp"
+     ]
+    },
+    {
+     "name": "Blush",
+     "hex": "#E9C2B6",
+     "photos": [
+      "cotton-washcloths-set-of-12-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1075",
+   "name": "Cotton Towel Set, 6 Pieces",
+   "slug": "cotton-towel-set-6-pieces",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "Two bath, two hand, two face",
+   "description": "Thick, absorbent and quick to dry thanks to a zero-twist yarn.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "6"
+    },
+    {
+     "label": "Material",
+     "value": "Egyptian cotton"
+    },
+    {
+     "label": "Weight",
+     "value": "500 g/m²"
+    }
+   ],
+   "price": 219000,
+   "was": 259000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#2F3560",
+     "photos": [
+      "cotton-towel-set-6-pieces-1.webp",
+      "cotton-towel-set-6-pieces-2.webp"
+     ]
+    },
+    {
+     "name": "White",
+     "hex": "#F1F3F6",
+     "photos": [
+      "cotton-towel-set-6-pieces-3.webp"
+     ]
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#4B4A4C",
+     "photos": [
+      "cotton-towel-set-6-pieces-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1076",
+   "name": "Blackout Curtains, Pair",
+   "slug": "blackout-curtains-pair",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "Dark rooms, quieter mornings",
+   "description": "A dense triple weave blocks light and insulates from heat. Tiebacks included.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "117 x 137 cm each"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Hangs",
+     "value": "Rod pocket"
+    }
+   ],
+   "price": 149000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#1F2B50",
+     "photos": [
+      "blackout-curtains-pair-1.webp",
+      "blackout-curtains-pair-2.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1C22",
+     "photos": [
+      "blackout-curtains-pair-3.webp"
+     ]
+    },
+    {
+     "name": "Taupe",
+     "hex": "#8D7C69",
+     "photos": [
+      "blackout-curtains-pair-4.webp"
+     ]
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2F1",
+     "photos": [
+      "blackout-curtains-pair-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1077",
+   "name": "Turquoise Grommet Curtains, Pair",
+   "slug": "turquoise-grommet-curtains-pair",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "A fresh color that filters the sun",
+   "description": "A light room-darkening weave with metal grommets that slide without catching.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "120 x 210 cm each"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Hangs",
+     "value": "Metal grommets"
+    }
+   ],
+   "price": 139000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Turquoise",
+     "hex": "#58C6C6",
+     "photos": [
+      "turquoise-grommet-curtains-pair-1.webp",
+      "turquoise-grommet-curtains-pair-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1078",
+   "name": "Studio On-Ear Headphones",
+   "slug": "studio-on-ear-headphones",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "Light, foldable and wired",
+   "description": "A balanced sound with a cushioned band that disappears after ten minutes.",
+   "details": [
+    {
+     "label": "Driver",
+     "value": "40 mm"
+    },
+    {
+     "label": "Cable",
+     "value": "1.2 m, 3.5 mm plug"
+    },
+    {
+     "label": "Weight",
+     "value": "160 g"
+    }
+   ],
+   "price": 119000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#EDEBE8",
+     "photos": [
+      "studio-on-ear-headphones-1.webp",
+      "studio-on-ear-headphones-2.webp",
+      "studio-on-ear-headphones-3.webp",
+      "studio-on-ear-headphones-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1079",
+   "name": "Mono Over-Ear Headphones",
+   "slug": "mono-over-ear-headphones",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "Closed back for busy places",
+   "description": "Soft pads that seal around the ear and a hinge that folds flat into a bag.",
+   "details": [
+    {
+     "label": "Driver",
+     "value": "40 mm"
+    },
+    {
+     "label": "Cable",
+     "value": "Detachable, 3.5 mm plug"
+    },
+    {
+     "label": "Weight",
+     "value": "230 g"
+    }
+   ],
+   "price": 159000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "photos": [
+      "mono-over-ear-headphones-1.webp",
+      "mono-over-ear-headphones-2.webp",
+      "mono-over-ear-headphones-3.webp",
+      "mono-over-ear-headphones-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1080",
+   "name": "Dock Wireless Headphones",
+   "slug": "dock-wireless-headphones",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "They charge when you put them down",
+   "description": "Listen to the TV from any room. The stand is also the transmitter and the charger.",
+   "details": [
+    {
+     "label": "Range",
+     "value": "30 m"
+    },
+    {
+     "label": "Battery",
+     "value": "15 hours"
+    },
+    {
+     "label": "Connection",
+     "value": "Optical and 3.5 mm"
+    }
+   ],
+   "price": 329000,
+   "was": 389000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#2B2523",
+     "photos": [
+      "dock-wireless-headphones-1.webp",
+      "dock-wireless-headphones-2.webp",
+      "dock-wireless-headphones-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1081",
+   "name": "Pulse Portable Speaker",
+   "slug": "pulse-portable-speaker",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "Fifteen watts that handle rain",
+   "description": "Stereo sound with a passive radiator. Pair two for a wider stage.",
+   "details": [
+    {
+     "label": "Power",
+     "value": "15 W"
+    },
+    {
+     "label": "Battery",
+     "value": "12 hours"
+    },
+    {
+     "label": "Protection",
+     "value": "IPX5"
+    }
+   ],
+   "price": 199000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1E1E20",
+     "photos": [
+      "pulse-portable-speaker-1.webp",
+      "pulse-portable-speaker-2.webp",
+      "pulse-portable-speaker-3.webp"
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#B01F33",
+     "photos": [
+      "pulse-portable-speaker-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1082",
+   "name": "Active Bookshelf Speakers",
+   "slug": "active-bookshelf-speakers",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "A wooden cabinet with its own amplifier",
+   "description": "Plug in a turntable, a TV or a phone. Bass and treble controls sit on the side panel.",
+   "details": [
+    {
+     "label": "Power",
+     "value": "40 W"
+    },
+    {
+     "label": "Inputs",
+     "value": "Optical, coaxial, RCA, Bluetooth"
+    },
+    {
+     "label": "Cabinet",
+     "value": "MDF, walnut finish"
+    }
+   ],
+   "price": 649000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Walnut",
+     "hex": "#8A3F1E",
+     "photos": [
+      "active-bookshelf-speakers-1.webp",
+      "active-bookshelf-speakers-2.webp",
+      "active-bookshelf-speakers-3.webp",
+      "active-bookshelf-speakers-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1083",
+   "name": "Heritage Bluetooth Speaker",
+   "slug": "heritage-bluetooth-speaker",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "A 1950s face with today's sound",
+   "description": "A wooden cabinet, a brass grille and real knobs you will want to turn.",
+   "details": [
+    {
+     "label": "Power",
+     "value": "50 W"
+    },
+    {
+     "label": "Inputs",
+     "value": "Bluetooth, USB, 3.5 mm"
+    },
+    {
+     "label": "Size",
+     "value": "33 x 18 x 19 cm"
+    }
+   ],
+   "price": 489000,
+   "was": 559000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Walnut and brass",
+     "hex": "#8B3E1C",
+     "photos": [
+      "heritage-bluetooth-speaker-1.webp",
+      "heritage-bluetooth-speaker-2.webp",
+      "heritage-bluetooth-speaker-3.webp",
+      "heritage-bluetooth-speaker-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1084",
+   "name": "Prism Mini Speaker",
+   "slug": "prism-mini-speaker",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "Fits in the palm of your hand",
+   "description": "Small enough for a jacket pocket, loud enough for a picnic.",
+   "details": [
+    {
+     "label": "Power",
+     "value": "3 W"
+    },
+    {
+     "label": "Battery",
+     "value": "8 hours"
+    },
+    {
+     "label": "Weight",
+     "value": "200 g"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Graphite",
+     "hex": "#55585B",
+     "photos": [
+      "prism-mini-speaker-1.webp",
+      "prism-mini-speaker-2.webp",
+      "prism-mini-speaker-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1085",
+   "name": "Sport In-Ear Headphones",
+   "slug": "sport-in-ear-headphones",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "The hook keeps them in place",
+   "description": "A flexible loop over the ear, sealed against sweat, with a microphone on the cable.",
+   "details": [
+    {
+     "label": "Protection",
+     "value": "IPX4"
+    },
+    {
+     "label": "Cable",
+     "value": "1.2 m, 3.5 mm plug"
+    },
+    {
+     "label": "Includes",
+     "value": "3 sizes of tips, pouch"
+    }
+   ],
+   "price": 69000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1D1D1D",
+     "photos": [
+      "sport-in-ear-headphones-1.webp",
+      "sport-in-ear-headphones-2.webp",
+      "sport-in-ear-headphones-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1086",
+   "name": "USB-C Travel Hub, 8 Ports",
+   "slug": "usb-c-travel-hub-8-ports",
+   "categories": [
+    "Audio & tech",
+    "Home office"
+   ],
+   "tagline": "One cable for everything on your desk",
+   "description": "HDMI, VGA, Ethernet, two USB-A and card readers in an aluminium body.",
+   "details": [
+    {
+     "label": "Video",
+     "value": "4K at 30 Hz"
+    },
+    {
+     "label": "Ports",
+     "value": "8"
+    },
+    {
+     "label": "Material",
+     "value": "Aluminium"
+    }
+   ],
+   "price": 239000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Space grey",
+     "hex": "#8A8A90",
+     "photos": [
+      "usb-c-travel-hub-8-ports-1.webp",
+      "usb-c-travel-hub-8-ports-2.webp",
+      "usb-c-travel-hub-8-ports-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1087",
+   "name": "Duo Wireless Charging Pad",
+   "slug": "duo-wireless-charging-pad",
+   "categories": [
+    "Audio & tech"
+   ],
+   "tagline": "Two devices, no cables",
+   "description": "Charges two phones, or a phone and earbuds, through most cases.",
+   "details": [
+    {
+     "label": "Power",
+     "value": "10 W per pad"
+    },
+    {
+     "label": "Standard",
+     "value": "Qi"
+    },
+    {
+     "label": "Includes",
+     "value": "Wall adapter"
+    }
+   ],
+   "price": 149000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1C1C1E",
+     "photos": [
+      "duo-wireless-charging-pad-1.webp",
+      "duo-wireless-charging-pad-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1088",
+   "name": "Harvey Derby Shoes",
+   "slug": "harvey-derby-shoes",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Polished leather for the days that count",
+   "description": "A clean derby with a slim toe and a leather lining.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Leather"
+    },
+    {
+     "label": "Sole",
+     "value": "Rubber"
+    },
+    {
+     "label": "Fit",
+     "value": "True to size"
+    }
+   ],
+   "price": 349000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "40": 349000,
+    "41": 349000,
+    "42": 349000,
+    "43": 349000,
+    "44": 349000
+   },
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#17171A",
+     "photos": [
+      "harvey-derby-shoes-1.webp",
+      "harvey-derby-shoes-2.webp",
+      "harvey-derby-shoes-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1089",
+   "name": "Canvas Low Sneakers",
+   "slug": "canvas-low-sneakers",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Washed canvas, rubber toe",
+   "description": "The pair that goes with everything in summer.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Cotton canvas"
+    },
+    {
+     "label": "Sole",
+     "value": "Rubber"
+    },
+    {
+     "label": "Fit",
+     "value": "True to size"
+    }
+   ],
+   "price": 159000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "36": 159000,
+    "37": 159000,
+    "38": 159000,
+    "39": 159000,
+    "40": 159000
+   },
+   "colors": [
+    {
+     "name": "Pale blue",
+     "hex": "#C3D3E3",
+     "photos": [
+      "canvas-low-sneakers-1.webp",
+      "canvas-low-sneakers-2.webp",
+      "canvas-low-sneakers-3.webp",
+      "canvas-low-sneakers-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1090",
+   "name": "Kids Brogue Boots",
+   "slug": "kids-brogue-boots",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Grown-up details in small sizes",
+   "description": "Side zip, padded collar and a sole that bends with the foot.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Leather"
+    },
+    {
+     "label": "Sole",
+     "value": "Rubber"
+    },
+    {
+     "label": "Closure",
+     "value": "Laces and side zip"
+    }
+   ],
+   "price": 199000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "26": 199000,
+    "28": 199000,
+    "30": 199000,
+    "32": 199000
+   },
+   "colors": [
+    {
+     "name": "Tan",
+     "hex": "#B5744B",
+     "photos": [
+      "kids-brogue-boots-1.webp",
+      "kids-brogue-boots-2.webp",
+      "kids-brogue-boots-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1091",
+   "name": "Court Platform Sneakers",
+   "slug": "court-platform-sneakers",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Minimal leather, raised sole",
+   "description": "No logos, no extra seams. Just a good shape in soft leather.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Leather"
+    },
+    {
+     "label": "Sole",
+     "value": "4 cm rubber platform"
+    },
+    {
+     "label": "Fit",
+     "value": "True to size"
+    }
+   ],
+   "price": 299000,
+   "was": null,
+   "featured": true,
+   "sizes": {
+    "36": 299000,
+    "37": 299000,
+    "38": 299000,
+    "39": 299000
+   },
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1A1A1D",
+     "photos": [
+      "court-platform-sneakers-1.webp",
+      "court-platform-sneakers-2.webp"
+     ]
+    },
+    {
+     "name": "White",
+     "hex": "#F3F4F6",
+     "photos": [
+      "court-platform-sneakers-3.webp"
+     ]
+    },
+    {
+     "name": "Beige",
+     "hex": "#D9D5C3",
+     "photos": [
+      "court-platform-sneakers-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1092",
+   "name": "Flow Knit Slip-Ons",
+   "slug": "flow-knit-slip-ons",
+   "categories": [
+    "Shoes",
+    "Sports & fitness"
+   ],
+   "tagline": "A knit that bends with you",
+   "description": "Pull them on and go. The sole is light and the upper lets air through.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Knit polyester"
+    },
+    {
+     "label": "Sole",
+     "value": "EVA"
+    },
+    {
+     "label": "Weight",
+     "value": "190 g"
+    }
+   ],
+   "price": 169000,
+   "was": 199000,
+   "featured": false,
+   "sizes": {
+    "36": 169000,
+    "37": 169000,
+    "38": 169000,
+    "39": 169000,
+    "40": 169000
+   },
+   "colors": [
+    {
+     "name": "Light grey",
+     "hex": "#A9B0B6",
+     "photos": [
+      "flow-knit-slip-ons-1.webp",
+      "flow-knit-slip-ons-2.webp",
+      "flow-knit-slip-ons-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1093",
+   "name": "Strappy Flat Sandals",
+   "slug": "strappy-flat-sandals",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Slim straps, buckle at the back",
+   "description": "A flat sandal that looks intentional with a dress or jeans.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Synthetic leather"
+    },
+    {
+     "label": "Sole",
+     "value": "Rubber"
+    },
+    {
+     "label": "Heel",
+     "value": "1.5 cm"
+    }
+   ],
+   "price": 129000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "36": 129000,
+    "37": 129000,
+    "38": 129000,
+    "39": 129000,
+    "40": 129000
+   },
+   "colors": [
+    {
+     "name": "Bronze",
+     "hex": "#B06F3C",
+     "photos": [
+      "strappy-flat-sandals-1.webp",
+      "strappy-flat-sandals-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1094",
+   "name": "Moccasin Lace-Ups",
+   "slug": "moccasin-lace-ups",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Soft suede on a crepe sole",
+   "description": "A 1970s shape with a hand-sewn toe seam.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Suede"
+    },
+    {
+     "label": "Sole",
+     "value": "Crepe rubber"
+    },
+    {
+     "label": "Fit",
+     "value": "Half a size large"
+    }
+   ],
+   "price": 289000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "36": 289000,
+    "37": 289000,
+    "38": 289000,
+    "39": 289000,
+    "40": 289000
+   },
+   "colors": [
+    {
+     "name": "Sand",
+     "hex": "#D3BC93",
+     "photos": [
+      "moccasin-lace-ups-1.webp",
+      "moccasin-lace-ups-2.webp",
+      "moccasin-lace-ups-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1095",
+   "name": "Stride Running Shoes",
+   "slug": "stride-running-shoes",
+   "categories": [
+    "Shoes",
+    "Sports & fitness"
+   ],
+   "tagline": "Cushioned for daily kilometres",
+   "description": "A breathable upper with a locked-in heel and a foam sole that gives back.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Mesh"
+    },
+    {
+     "label": "Sole",
+     "value": "EVA and rubber"
+    },
+    {
+     "label": "Drop",
+     "value": "8 mm"
+    }
+   ],
+   "price": 249000,
+   "was": null,
+   "featured": true,
+   "sizes": {
+    "40": 249000,
+    "41": 249000,
+    "42": 249000,
+    "43": 249000,
+    "44": 249000
+   },
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1E2024",
+     "photos": [
+      "stride-running-shoes-1.webp",
+      "stride-running-shoes-2.webp",
+      "stride-running-shoes-3.webp",
+      "stride-running-shoes-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1096",
+   "name": "Atwood Chelsea Boots",
+   "slug": "atwood-chelsea-boots",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Suede, elastic sides, crepe sole",
+   "description": "Easy to pull on, hard to take off for the weekend.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Suede"
+    },
+    {
+     "label": "Sole",
+     "value": "Crepe rubber"
+    },
+    {
+     "label": "Fit",
+     "value": "True to size"
+    }
+   ],
+   "price": 379000,
+   "was": null,
+   "featured": true,
+   "sizes": {
+    "40": 379000,
+    "41": 379000,
+    "42": 379000,
+    "43": 379000,
+    "44": 379000
+   },
+   "colors": [
+    {
+     "name": "Tan",
+     "hex": "#A85B25",
+     "photos": [
+      "atwood-chelsea-boots-1.webp",
+      "atwood-chelsea-boots-2.webp",
+      "atwood-chelsea-boots-3.webp",
+      "atwood-chelsea-boots-4.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1D26",
+     "photos": [
+      "atwood-chelsea-boots-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1097",
+   "name": "Worker Zip Boots",
+   "slug": "worker-zip-boots",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Laces for the look, a zip for the hurry",
+   "description": "A lined suede boot with a grippy sole for wet streets.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Suede"
+    },
+    {
+     "label": "Lining",
+     "value": "Textile"
+    },
+    {
+     "label": "Sole",
+     "value": "Rubber"
+    }
+   ],
+   "price": 399000,
+   "was": 459000,
+   "featured": false,
+   "sizes": {
+    "40": 399000,
+    "41": 399000,
+    "42": 399000,
+    "43": 399000,
+    "44": 399000
+   },
+   "colors": [
+    {
+     "name": "Olive",
+     "hex": "#55543F",
+     "photos": [
+      "worker-zip-boots-1.webp",
+      "worker-zip-boots-2.webp",
+      "worker-zip-boots-3.webp"
+     ]
+    },
+    {
+     "name": "Tobacco",
+     "hex": "#A9682C",
+     "photos": [
+      "worker-zip-boots-4.webp",
+      "worker-zip-boots-5.webp",
+      "worker-zip-boots-6.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1098",
+   "name": "Kids Desert Boots",
+   "slug": "kids-desert-boots",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Suede with a red lining",
+   "description": "A wedge sole, a side zip and laces that they can practise with.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Suede"
+    },
+    {
+     "label": "Sole",
+     "value": "Rubber"
+    },
+    {
+     "label": "Closure",
+     "value": "Laces and side zip"
+    }
+   ],
+   "price": 189000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "26": 189000,
+    "28": 189000,
+    "30": 189000,
+    "32": 189000
+   },
+   "colors": [
+    {
+     "name": "Grey",
+     "hex": "#9A918F",
+     "photos": [
+      "kids-desert-boots-1.webp",
+      "kids-desert-boots-2.webp",
+      "kids-desert-boots-3.webp"
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#C0202B",
+     "photos": [
+      "kids-desert-boots-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1099",
+   "name": "Lug Sole Chelsea Boots",
+   "slug": "lug-sole-chelsea-boots",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "A chunky sole under soft leather",
+   "description": "Deep treads for rain and a pull tab at the heel.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Nubuck"
+    },
+    {
+     "label": "Sole",
+     "value": "Rubber lug"
+    },
+    {
+     "label": "Heel",
+     "value": "3.5 cm"
+    }
+   ],
+   "price": 369000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "36": 369000,
+    "37": 369000,
+    "38": 369000,
+    "39": 369000,
+    "40": 369000
+   },
+   "colors": [
+    {
+     "name": "Chestnut",
+     "hex": "#8A4524",
+     "photos": [
+      "lug-sole-chelsea-boots-1.webp",
+      "lug-sole-chelsea-boots-2.webp",
+      "lug-sole-chelsea-boots-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1100",
+   "name": "Lizzie Block Heel Sandals",
+   "slug": "lizzie-block-heel-sandals",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Ruffled strap, steady heel",
+   "description": "A block heel you can dance on.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Suede"
+    },
+    {
+     "label": "Heel",
+     "value": "6 cm"
+    },
+    {
+     "label": "Closure",
+     "value": "Ankle buckle"
+    }
+   ],
+   "price": 279000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "36": 279000,
+    "37": 279000,
+    "38": 279000,
+    "39": 279000,
+    "40": 279000
+   },
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1C1B1E",
+     "photos": [
+      "lizzie-block-heel-sandals-1.webp",
+      "lizzie-block-heel-sandals-2.webp",
+      "lizzie-block-heel-sandals-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1101",
+   "name": "Barely There Heels",
+   "slug": "barely-there-heels",
+   "categories": [
+    "Shoes"
+   ],
+   "tagline": "Thin straps, square toe",
+   "description": "A minimal sandal for evenings that start late.",
+   "details": [
+    {
+     "label": "Upper",
+     "value": "Leather"
+    },
+    {
+     "label": "Heel",
+     "value": "7 cm"
+    },
+    {
+     "label": "Closure",
+     "value": "Ankle buckle"
+    }
+   ],
+   "price": 289000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "36": 289000,
+    "37": 289000,
+    "38": 289000,
+    "39": 289000,
+    "40": 289000
+   },
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1D",
+     "photos": [
+      "barely-there-heels-1.webp",
+      "barely-there-heels-2.webp",
+      "barely-there-heels-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1102",
+   "name": "Hampton Circle Bag",
+   "slug": "hampton-circle-bag",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "A round crossbody in pebbled leather",
+   "description": "A structured circle with a top handle, a long strap and a zip that opens all the way.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "20 x 20 x 8 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Leather"
+    },
+    {
+     "label": "Strap",
+     "value": "Removable, adjustable"
+    }
+   ],
+   "price": 329000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Orange",
+     "hex": "#D9641E",
+     "photos": [
+      "hampton-circle-bag-1.webp",
+      "hampton-circle-bag-2.webp",
+      "hampton-circle-bag-3.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#17171A",
+     "photos": [
+      "hampton-circle-bag-4.webp",
+      "hampton-circle-bag-5.webp",
+      "hampton-circle-bag-6.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1103",
+   "name": "Ring Handle Bucket Bag",
+   "slug": "ring-handle-bucket-bag",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "Metallic leather, metal ring",
+   "description": "A small tote with a ring that slips over the wrist.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "22 x 24 x 11 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Leather"
+    },
+    {
+     "label": "Closure",
+     "value": "Magnetic"
+    }
+   ],
+   "price": 349000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Silver",
+     "hex": "#85878A",
+     "photos": [
+      "ring-handle-bucket-bag-1.webp",
+      "ring-handle-bucket-bag-2.webp",
+      "ring-handle-bucket-bag-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1104",
+   "name": "Audrey Leather Satchel",
+   "slug": "audrey-leather-satchel",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "Structured, with a removable strap",
+   "description": "Carries a tablet, a notebook and the rest of the day.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "32 x 25 x 14 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Leather"
+    },
+    {
+     "label": "Closure",
+     "value": "Zip"
+    }
+   ],
+   "price": 459000,
+   "was": 529000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Wine",
+     "hex": "#5C1A24",
+     "photos": [
+      "audrey-leather-satchel-1.webp",
+      "audrey-leather-satchel-2.webp",
+      "audrey-leather-satchel-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1105",
+   "name": "Talia Camera Bag",
+   "slug": "talia-camera-bag",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "A braided strap on a compact bag",
+   "description": "Two compartments and an outside pocket for the phone.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "23 x 16 x 7 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Leather"
+    },
+    {
+     "label": "Strap",
+     "value": "Adjustable"
+    }
+   ],
+   "price": 299000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Cognac",
+     "hex": "#9C5A34",
+     "photos": [
+      "talia-camera-bag-1.webp",
+      "talia-camera-bag-2.webp",
+      "talia-camera-bag-3.webp"
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#C2242C",
+     "photos": [
+      "talia-camera-bag-4.webp"
+     ]
+    },
+    {
+     "name": "Silver",
+     "hex": "#9A9C9C",
+     "photos": [
+      "talia-camera-bag-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1106",
+   "name": "Preston Belt Bag",
+   "slug": "preston-belt-bag",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "Hands free, embossed texture",
+   "description": "Wear it at the waist or across the chest.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "28 x 14 x 6 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Vegan leather"
+    },
+    {
+     "label": "Strap",
+     "value": "70 to 110 cm"
+    }
+   ],
+   "price": 189000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Pearl grey",
+     "hex": "#C3BCB4",
+     "photos": [
+      "preston-belt-bag-1.webp",
+      "preston-belt-bag-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1107",
+   "name": "Rolltop Backpack",
+   "slug": "rolltop-backpack",
+   "categories": [
+    "Bags & travel",
+    "Home office"
+   ],
+   "tagline": "Expands when the day does",
+   "description": "A hidden pocket against the back and a sleeve for a 15 inch laptop.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "18 to 24 litres"
+    },
+    {
+     "label": "Material",
+     "value": "Recycled polyester"
+    },
+    {
+     "label": "Laptop",
+     "value": "Up to 15 inches"
+    }
+   ],
+   "price": 229000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Denim blue",
+     "hex": "#4A698D",
+     "photos": [
+      "rolltop-backpack-1.webp",
+      "rolltop-backpack-2.webp",
+      "rolltop-backpack-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1108",
+   "name": "Carry-On Travel Backpack",
+   "slug": "carry-on-travel-backpack",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "Opens like a suitcase, carries like a backpack",
+   "description": "Fits under airline limits, with compression straps and a separate laptop pocket.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "40 litres"
+    },
+    {
+     "label": "Size",
+     "value": "53 x 35 x 20 cm"
+    },
+    {
+     "label": "Laptop",
+     "value": "Up to 17 inches"
+    }
+   ],
+   "price": 279000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#24408A",
+     "photos": [
+      "carry-on-travel-backpack-1.webp",
+      "carry-on-travel-backpack-2.webp",
+      "carry-on-travel-backpack-3.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1C",
+     "photos": [
+      "carry-on-travel-backpack-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1109",
+   "name": "Flap City Backpack",
+   "slug": "flap-city-backpack",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "A clean front with one buckle",
+   "description": "Slides over a suitcase handle and opens from the back.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "21 litres"
+    },
+    {
+     "label": "Material",
+     "value": "Water-resistant polyester"
+    },
+    {
+     "label": "Laptop",
+     "value": "Up to 15 inches"
+    }
+   ],
+   "price": 189000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#2A2830",
+     "photos": [
+      "flap-city-backpack-1.webp",
+      "flap-city-backpack-2.webp",
+      "flap-city-backpack-3.webp"
+     ]
+    },
+    {
+     "name": "Grey",
+     "hex": "#8E8687",
+     "photos": [
+      "flap-city-backpack-4.webp"
+     ]
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3047",
+     "photos": [
+      "flap-city-backpack-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1110",
+   "name": "Classic Backpack",
+   "slug": "classic-backpack",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "The one that lasts from school to work",
+   "description": "A single big compartment, a front pocket and padded straps.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "21 litres"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Weight",
+     "value": "450 g"
+    }
+   ],
+   "price": 99000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1D",
+     "photos": [
+      "classic-backpack-1.webp",
+      "classic-backpack-2.webp",
+      "classic-backpack-3.webp"
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#A5141D",
+     "photos": [
+      "classic-backpack-4.webp"
+     ]
+    },
+    {
+     "name": "White",
+     "hex": "#ECECEE",
+     "photos": [
+      "classic-backpack-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1111",
+   "name": "Packable Day Pack",
+   "slug": "packable-day-pack",
+   "categories": [
+    "Bags & travel",
+    "Sports & fitness"
+   ],
+   "tagline": "Folds into its own pocket",
+   "description": "Weighs less than an apple and a half. Bring it empty, come back with it full.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "25 litres"
+    },
+    {
+     "label": "Material",
+     "value": "Ripstop nylon"
+    },
+    {
+     "label": "Weight",
+     "value": "270 g"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1E1C1C",
+     "photos": [
+      "packable-day-pack-1.webp",
+      "packable-day-pack-2.webp",
+      "packable-day-pack-3.webp"
+     ]
+    },
+    {
+     "name": "Light blue",
+     "hex": "#27A3DE",
+     "photos": [
+      "packable-day-pack-4.webp"
+     ]
+    },
+    {
+     "name": "Orange",
+     "hex": "#EE8A1B",
+     "photos": [
+      "packable-day-pack-5.webp"
+     ]
+    },
+    {
+     "name": "Navy",
+     "hex": "#2E3F92",
+     "photos": [
+      "packable-day-pack-6.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1112",
+   "name": "Ribbed Hard-Shell Suitcase",
+   "slug": "ribbed-hard-shell-suitcase",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "Four double wheels and a TSA lock",
+   "description": "A scratch-hiding ribbed shell that expands by 15%.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "ABS"
+    },
+    {
+     "label": "Wheels",
+     "value": "4 double spinners"
+    },
+    {
+     "label": "Lock",
+     "value": "TSA, built in"
+    }
+   ],
+   "price": 329000,
+   "was": 379000,
+   "featured": true,
+   "sizes": {
+    "Cabin 55 cm": 329000,
+    "Medium 68 cm": 429000,
+    "Large 78 cm": 529000
+   },
+   "colors": [
+    {
+     "name": "Red",
+     "hex": "#A83A40",
+     "photos": [
+      "ribbed-hard-shell-suitcase-1.webp",
+      "ribbed-hard-shell-suitcase-2.webp",
+      "ribbed-hard-shell-suitcase-3.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1F20",
+     "photos": [
+      "ribbed-hard-shell-suitcase-4.webp",
+      "ribbed-hard-shell-suitcase-5.webp",
+      "ribbed-hard-shell-suitcase-6.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1113",
+   "name": "Vienna Retro Suitcase",
+   "slug": "vienna-retro-suitcase",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "Contrast trim, smooth wheels",
+   "description": "Easy to spot on the belt and quiet on the pavement.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "ABS and polycarbonate"
+    },
+    {
+     "label": "Wheels",
+     "value": "4 double spinners"
+    },
+    {
+     "label": "Lock",
+     "value": "TSA"
+    }
+   ],
+   "price": 359000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "Cabin 55 cm": 359000,
+    "Medium 68 cm": 459000
+   },
+   "colors": [
+    {
+     "name": "Brick",
+     "hex": "#A64443",
+     "photos": [
+      "vienna-retro-suitcase-1.webp",
+      "vienna-retro-suitcase-2.webp",
+      "vienna-retro-suitcase-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1114",
+   "name": "Expandable Soft Suitcase",
+   "slug": "expandable-soft-suitcase",
+   "categories": [
+    "Bags & travel"
+   ],
+   "tagline": "Outside pockets for the last minute",
+   "description": "A tough fabric shell with two in-line wheels that handle cobblestones.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Polyester 1200D"
+    },
+    {
+     "label": "Wheels",
+     "value": "2 in-line"
+    },
+    {
+     "label": "Lock",
+     "value": "TSA"
+    }
+   ],
+   "price": 299000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "Medium 66 cm": 299000,
+    "Large 76 cm": 379000
+   },
+   "colors": [
+    {
+     "name": "Olive",
+     "hex": "#4B4A3B",
+     "photos": [
+      "expandable-soft-suitcase-1.webp",
+      "expandable-soft-suitcase-2.webp",
+      "expandable-soft-suitcase-3.webp"
+     ]
+    },
+    {
+     "name": "Purple",
+     "hex": "#4C2046",
+     "photos": [
+      "expandable-soft-suitcase-4.webp"
+     ]
+    },
+    {
+     "name": "Blue",
+     "hex": "#26407F",
+     "photos": [
+      "expandable-soft-suitcase-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1115",
+   "name": "Slim Laptop Briefcase",
+   "slug": "slim-laptop-briefcase",
+   "categories": [
+    "Bags & travel",
+    "Home office"
+   ],
+   "tagline": "Padded, light, with room for the charger",
+   "description": "A quilted case with a trolley sleeve and quick-access front pockets.",
+   "details": [
+    {
+     "label": "Laptop",
+     "value": "Up to 15.6 inches"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Strap",
+     "value": "Removable"
+    }
+   ],
+   "price": 129000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#201F20",
+     "photos": [
+      "slim-laptop-briefcase-1.webp",
+      "slim-laptop-briefcase-2.webp",
+      "slim-laptop-briefcase-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1116",
+   "name": "Nicole Long Wallet",
+   "slug": "nicole-long-wallet",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Room for twelve cards and a phone",
+   "description": "Tan leather with a stitched detail and a zipped coin pocket.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "19 x 10 x 2.5 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Leather"
+    },
+    {
+     "label": "Slots",
+     "value": "12 cards"
+    }
+   ],
+   "price": 129000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Tan",
+     "hex": "#B8742D",
+     "photos": [
+      "nicole-long-wallet-1.webp",
+      "nicole-long-wallet-2.webp",
+      "nicole-long-wallet-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1117",
+   "name": "Slim RFID Wallet",
+   "slug": "slim-rfid-wallet",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Leather that protects your cards",
+   "description": "Blocks contactless reading and fits a front pocket.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "12 x 9 x 1.5 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Leather"
+    },
+    {
+     "label": "Slots",
+     "value": "8 cards"
+    }
+   ],
+   "price": 119000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Charcoal",
+     "hex": "#35322F",
+     "photos": [
+      "slim-rfid-wallet-1.webp",
+      "slim-rfid-wallet-2.webp",
+      "slim-rfid-wallet-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1118",
+   "name": "Aviator Rectangle Sunglasses",
+   "slug": "aviator-rectangle-sunglasses",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Polarized lenses in a light metal frame",
+   "description": "They cut the glare from wet roads and water.",
+   "details": [
+    {
+     "label": "Lens",
+     "value": "Polarized, UV400"
+    },
+    {
+     "label": "Width",
+     "value": "58 mm"
+    },
+    {
+     "label": "Includes",
+     "value": "Case and cloth"
+    }
+   ],
+   "price": 199000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Gunmetal",
+     "hex": "#3B3F40",
+     "photos": [
+      "aviator-rectangle-sunglasses-1.webp",
+      "aviator-rectangle-sunglasses-2.webp",
+      "aviator-rectangle-sunglasses-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1119",
+   "name": "Square Mirrored Sunglasses",
+   "slug": "square-mirrored-sunglasses",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "A clear frame with blue mirror lenses",
+   "description": "An oversized square that is lighter than it looks.",
+   "details": [
+    {
+     "label": "Lens",
+     "value": "Polarized, UV400"
+    },
+    {
+     "label": "Width",
+     "value": "57 mm"
+    },
+    {
+     "label": "Includes",
+     "value": "Case and cloth"
+    }
+   ],
+   "price": 189000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Clear",
+     "hex": "#9CC3E6",
+     "photos": [
+      "square-mirrored-sunglasses-1.webp",
+      "square-mirrored-sunglasses-2.webp"
+     ]
+    },
+    {
+     "name": "Tortoise",
+     "hex": "#4A3121",
+     "photos": [
+      "square-mirrored-sunglasses-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1120",
+   "name": "Browline Sunglasses",
+   "slug": "browline-sunglasses",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Tortoise on top, metal below",
+   "description": "A classic from the fifties that still works on most faces.",
+   "details": [
+    {
+     "label": "Lens",
+     "value": "UV400"
+    },
+    {
+     "label": "Width",
+     "value": "51 mm"
+    },
+    {
+     "label": "Includes",
+     "value": "Case and cloth"
+    }
+   ],
+   "price": 179000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Tortoise",
+     "hex": "#4A3121",
+     "photos": [
+      "browline-sunglasses-1.webp",
+      "browline-sunglasses-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1121",
+   "name": "Round Keyhole Sunglasses",
+   "slug": "round-keyhole-sunglasses",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Soft curves with metal temples",
+   "description": "A rounder shape for square faces.",
+   "details": [
+    {
+     "label": "Lens",
+     "value": "UV400"
+    },
+    {
+     "label": "Width",
+     "value": "52 mm"
+    },
+    {
+     "label": "Includes",
+     "value": "Case and cloth"
+    }
+   ],
+   "price": 179000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Tortoise",
+     "hex": "#4A3121",
+     "photos": [
+      "round-keyhole-sunglasses-1.webp",
+      "round-keyhole-sunglasses-2.webp"
+     ]
+    },
+    {
+     "name": "Amber",
+     "hex": "#9A5A34",
+     "photos": [
+      "round-keyhole-sunglasses-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1122",
+   "name": "Windproof Travel Umbrella",
+   "slug": "windproof-travel-umbrella",
+   "categories": [
+    "Accessories",
+    "Bags & travel"
+   ],
+   "tagline": "Opens and closes with a button",
+   "description": "A vented double canopy lets gusts through instead of turning inside out.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "104 cm"
+    },
+    {
+     "label": "Closed",
+     "value": "29 cm"
+    },
+    {
+     "label": "Weight",
+     "value": "390 g"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#262A4B",
+     "photos": [
+      "windproof-travel-umbrella-1.webp",
+      "windproof-travel-umbrella-2.webp",
+      "windproof-travel-umbrella-3.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#242222",
+     "photos": [
+      "windproof-travel-umbrella-4.webp"
+     ]
+    },
+    {
+     "name": "Green",
+     "hex": "#1F4A43",
+     "photos": [
+      "windproof-travel-umbrella-5.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1123",
+   "name": "Washed Baseball Cap",
+   "slug": "washed-baseball-cap",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Soft cotton with a metal buckle",
+   "description": "Pre-washed, so it feels yours from the first day.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Cotton twill"
+    },
+    {
+     "label": "Size",
+     "value": "Adjustable"
+    },
+    {
+     "label": "Care",
+     "value": "Hand wash"
+    }
+   ],
+   "price": 59000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#26356A",
+     "photos": [
+      "washed-baseball-cap-1.webp",
+      "washed-baseball-cap-2.webp"
+     ]
+    },
+    {
+     "name": "Mustard",
+     "hex": "#B79A1F",
+     "photos": [
+      "washed-baseball-cap-3.webp"
+     ]
+    },
+    {
+     "name": "Khaki",
+     "hex": "#86713F",
+     "photos": [
+      "washed-baseball-cap-4.webp"
+     ]
+    },
+    {
+     "name": "Grey",
+     "hex": "#6E6A68",
+     "photos": [
+      "washed-baseball-cap-5.webp",
+      "washed-baseball-cap-6.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1124",
+   "name": "Love Knot Necklace",
+   "slug": "love-knot-necklace",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "A stone held by a rose gold knot",
+   "description": "A fine chain with a pendant that catches the light when you move.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Rose gold plated silver"
+    },
+    {
+     "label": "Stone",
+     "value": "Cubic zirconia"
+    },
+    {
+     "label": "Chain",
+     "value": "45 cm"
+    }
+   ],
+   "price": 249000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Rose gold",
+     "hex": "#D8A184",
+     "photos": [
+      "love-knot-necklace-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1125",
+   "name": "Pavé Disc Necklace",
+   "slug": "pave-disc-necklace",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "A small gold disc full of sparkle",
+   "description": "Wear it alone or layered with a longer chain.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Gold plated silver"
+    },
+    {
+     "label": "Stone",
+     "value": "Cubic zirconia"
+    },
+    {
+     "label": "Chain",
+     "value": "50 cm"
+    }
+   ],
+   "price": 229000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Gold",
+     "hex": "#CBA75B",
+     "photos": [
+      "pave-disc-necklace-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1126",
+   "name": "Blue Topaz Necklace",
+   "slug": "blue-topaz-necklace",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "A square halo in sterling silver",
+   "description": "A swiss blue topaz with two small stones along the chain.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Sterling silver"
+    },
+    {
+     "label": "Stone",
+     "value": "Topaz"
+    },
+    {
+     "label": "Chain",
+     "value": "40 cm, extends 5 cm"
+    }
+   ],
+   "price": 279000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Silver",
+     "hex": "#BFC6CC",
+     "photos": [
+      "blue-topaz-necklace-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1127",
+   "name": "Halo Cocktail Ring",
+   "slug": "halo-cocktail-ring",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "A pink stone in a crown of light",
+   "description": "A statement ring that stays comfortable all evening.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Rose gold plated silver"
+    },
+    {
+     "label": "Stone",
+     "value": "Topaz"
+    },
+    {
+     "label": "Weight",
+     "value": "4 g"
+    }
+   ],
+   "price": 319000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "6": 319000,
+    "7": 319000,
+    "8": 319000
+   },
+   "colors": [
+    {
+     "name": "Rose gold",
+     "hex": "#D8A184",
+     "photos": [
+      "halo-cocktail-ring-1.webp",
+      "halo-cocktail-ring-2.webp",
+      "halo-cocktail-ring-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1128",
+   "name": "Steel Channel Ring",
+   "slug": "steel-channel-ring",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Brushed steel with black stones",
+   "description": "A solid band with a row of black stones set flush.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Stainless steel"
+    },
+    {
+     "label": "Stone",
+     "value": "Cubic zirconia"
+    },
+    {
+     "label": "Width",
+     "value": "8 mm"
+    }
+   ],
+   "price": 149000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "9": 149000,
+    "10": 149000,
+    "11": 149000
+   },
+   "colors": [
+    {
+     "name": "Steel",
+     "hex": "#B7B9B9",
+     "photos": [
+      "steel-channel-ring-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1129",
+   "name": "Open Circle Earrings",
+   "slug": "open-circle-earrings",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Two rings of light on a hook",
+   "description": "Light enough to forget, bright enough to be noticed.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Sterling silver"
+    },
+    {
+     "label": "Stone",
+     "value": "Cubic zirconia"
+    },
+    {
+     "label": "Drop",
+     "value": "3 cm"
+    }
+   ],
+   "price": 159000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Silver",
+     "hex": "#BFC6CC",
+     "photos": [
+      "open-circle-earrings-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1130",
+   "name": "Classic Gold Hoops",
+   "slug": "classic-gold-hoops",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "A medium hoop with a secure clasp",
+   "description": "The pair you put on without thinking.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Gold plated silver"
+    },
+    {
+     "label": "Diameter",
+     "value": "3 cm"
+    },
+    {
+     "label": "Closure",
+     "value": "Hinged"
+    }
+   ],
+   "price": 139000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Gold",
+     "hex": "#C2A06A",
+     "photos": [
+      "classic-gold-hoops-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1131",
+   "name": "Leaf Climber Earrings",
+   "slug": "leaf-climber-earrings",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "A branch that follows the ear",
+   "description": "Two gold leaves that climb from the lobe.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Gold plated silver"
+    },
+    {
+     "label": "Length",
+     "value": "2 cm"
+    },
+    {
+     "label": "Closure",
+     "value": "Push back"
+    }
+   ],
+   "price": 149000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Gold",
+     "hex": "#D9BE6B",
+     "photos": [
+      "leaf-climber-earrings-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1132",
+   "name": "Tennis Bracelet",
+   "slug": "tennis-bracelet",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "A full row of small stones",
+   "description": "A flexible line that lies flat on the wrist, with a safety clasp.",
+   "details": [
+    {
+     "label": "Metal",
+     "value": "Sterling silver"
+    },
+    {
+     "label": "Stone",
+     "value": "Cubic zirconia"
+    },
+    {
+     "label": "Length",
+     "value": "18 cm"
+    }
+   ],
+   "price": 349000,
+   "was": 399000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Silver",
+     "hex": "#C9CDD1",
+     "photos": [
+      "tennis-bracelet-1.webp",
+      "tennis-bracelet-2.webp",
+      "tennis-bracelet-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1133",
+   "name": "Aventurine Bracelet",
+   "slug": "aventurine-bracelet",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Three rows of green drops",
+   "description": "Natural stones on elastic thread. Each one has its own shade.",
+   "details": [
+    {
+     "label": "Stone",
+     "value": "Green aventurine"
+    },
+    {
+     "label": "Length",
+     "value": "19 cm, stretch"
+    },
+    {
+     "label": "Closure",
+     "value": "None"
+    }
+   ],
+   "price": 99000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Green",
+     "hex": "#1F7A57",
+     "photos": [
+      "aventurine-bracelet-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1134",
+   "name": "Agate Bead Bracelet",
+   "slug": "agate-bead-bracelet",
+   "categories": [
+    "Accessories"
+   ],
+   "tagline": "Banded stone with a carved center",
+   "description": "Warm browns and creams that go with a leather strap.",
+   "details": [
+    {
+     "label": "Stone",
+     "value": "Dyed agate"
+    },
+    {
+     "label": "Length",
+     "value": "19 cm, stretch"
+    },
+    {
+     "label": "Closure",
+     "value": "None"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Brown",
+     "hex": "#6E4A2E",
+     "photos": [
+      "agate-bead-bracelet-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1135",
+   "name": "Grip Yoga Mat",
+   "slug": "grip-yoga-mat",
+   "categories": [
+    "Sports & fitness"
+   ],
+   "tagline": "Six millimetres, no slipping",
+   "description": "A closed-cell surface that does not absorb sweat. Light enough to carry to class.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "183 x 61 cm"
+    },
+    {
+     "label": "Thickness",
+     "value": "6 mm"
+    },
+    {
+     "label": "Material",
+     "value": "TPE"
+    }
+   ],
+   "price": 109000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#3A3633",
+     "photos": [
+      "grip-yoga-mat-1.webp",
+      "grip-yoga-mat-2.webp",
+      "grip-yoga-mat-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1136",
+   "name": "Interlocking Gym Tiles",
+   "slug": "interlocking-gym-tiles",
+   "categories": [
+    "Sports & fitness"
+   ],
+   "tagline": "A floor that takes a dropped weight",
+   "description": "Rubber-topped foam that protects the floor and the neighbours' patience.",
+   "details": [
+    {
+     "label": "Covers",
+     "value": "2.2 m², 6 tiles"
+    },
+    {
+     "label": "Thickness",
+     "value": "12 mm"
+    },
+    {
+     "label": "Material",
+     "value": "Rubber and EVA"
+    }
+   ],
+   "price": 239000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black speckled",
+     "hex": "#2A2A2A",
+     "photos": [
+      "interlocking-gym-tiles-1.webp",
+      "interlocking-gym-tiles-2.webp",
+      "interlocking-gym-tiles-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1137",
+   "name": "Textured Foam Roller",
+   "slug": "textured-foam-roller",
+   "categories": [
+    "Sports & fitness"
+   ],
+   "tagline": "Deep pressure for tired legs",
+   "description": "Three zones of texture around a hollow core that does not deform.",
+   "details": [
+    {
+     "label": "Length",
+     "value": "33 cm"
+    },
+    {
+     "label": "Diameter",
+     "value": "14 cm"
+    },
+    {
+     "label": "Maximum load",
+     "value": "150 kg"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Orange",
+     "hex": "#F28A1E",
+     "photos": [
+      "textured-foam-roller-1.webp",
+      "textured-foam-roller-2.webp"
+     ]
+    },
+    {
+     "name": "Lime",
+     "hex": "#B7D531",
+     "photos": [
+      "textured-foam-roller-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1138",
+   "name": "Cast Iron Kettlebell 16 kg",
+   "slug": "cast-iron-kettlebell-16-kg",
+   "categories": [
+    "Sports & fitness"
+   ],
+   "tagline": "One piece, no seams",
+   "description": "A wide handle for two hands and a flat base for push-ups.",
+   "details": [
+    {
+     "label": "Weight",
+     "value": "16 kg"
+    },
+    {
+     "label": "Material",
+     "value": "Cast iron, painted"
+    },
+    {
+     "label": "Handle",
+     "value": "35 mm"
+    }
+   ],
+   "price": 189000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#201F20",
+     "photos": [
+      "cast-iron-kettlebell-16-kg-1.webp",
+      "cast-iron-kettlebell-16-kg-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1139",
+   "name": "Aerobic Step Platform",
+   "slug": "aerobic-step-platform",
+   "categories": [
+    "Sports & fitness"
+   ],
+   "tagline": "Three heights, non-slip top",
+   "description": "Add or remove the risers in seconds.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "102 x 41 cm"
+    },
+    {
+     "label": "Height",
+     "value": "10, 15 and 20 cm"
+    },
+    {
+     "label": "Maximum load",
+     "value": "135 kg"
+    }
+   ],
+   "price": 279000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Coral",
+     "hex": "#EE6C57",
+     "photos": [
+      "aerobic-step-platform-1.webp",
+      "aerobic-step-platform-2.webp"
+     ]
+    },
+    {
+     "name": "Blue",
+     "hex": "#3F95DC",
+     "photos": [
+      "aerobic-step-platform-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1140",
+   "name": "Weight Plate Tree",
+   "slug": "weight-plate-tree",
+   "categories": [
+    "Sports & fitness"
+   ],
+   "tagline": "Everything off the floor",
+   "description": "Seven pegs and two bar holders on a wide steel base.",
+   "details": [
+    {
+     "label": "Maximum load",
+     "value": "180 kg"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Fits",
+     "value": "25 and 50 mm plates"
+    }
+   ],
+   "price": 289000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1D1D20",
+     "photos": [
+      "weight-plate-tree-1.webp",
+      "weight-plate-tree-2.webp",
+      "weight-plate-tree-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1141",
+   "name": "Thick Bar Grips",
+   "slug": "thick-bar-grips",
+   "categories": [
+    "Sports & fitness"
+   ],
+   "tagline": "Turn any bar into a thicker one",
+   "description": "They work the forearm without changing your routine.",
+   "details": [
+    {
+     "label": "Length",
+     "value": "10 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Silicone"
+    },
+    {
+     "label": "Pieces",
+     "value": "2"
+    }
+   ],
+   "price": 69000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Blue",
+     "hex": "#2347B5",
+     "photos": [
+      "thick-bar-grips-1.webp",
+      "thick-bar-grips-2.webp",
+      "thick-bar-grips-3.webp"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1E1E1F",
+     "photos": [
+      "thick-bar-grips-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1142",
+   "name": "Adjustable Dumbbell Set 18 kg",
+   "slug": "adjustable-dumbbell-set-18-kg",
+   "categories": [
+    "Sports & fitness"
+   ],
+   "tagline": "Two bars, twelve plates",
+   "description": "Change the weight in seconds with threaded collars.",
+   "details": [
+    {
+     "label": "Weight",
+     "value": "18 kg in total"
+    },
+    {
+     "label": "Material",
+     "value": "Cast iron, chrome"
+    },
+    {
+     "label": "Includes",
+     "value": "Carry case"
+    }
+   ],
+   "price": 359000,
+   "was": 419000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black and chrome",
+     "hex": "#38373A",
+     "photos": [
+      "adjustable-dumbbell-set-18-kg-1.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1143",
+   "name": "Merino Trekking Socks, 2 Pairs",
+   "slug": "merino-trekking-socks-2-pairs",
+   "categories": [
+    "Sports & fitness",
+    "Accessories"
+   ],
+   "tagline": "Dry feet at the end of the trail",
+   "description": "Merino wool where you need warmth, ventilation where you do not.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Merino wool blend"
+    },
+    {
+     "label": "Pairs",
+     "value": "2"
+    },
+    {
+     "label": "Cushioning",
+     "value": "Heel and toe"
+    }
+   ],
+   "price": 79000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "36-39": 79000,
+    "40-43": 79000,
+    "44-47": 79000
+   },
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#26272B",
+     "photos": [
+      "merino-trekking-socks-2-pairs-1.webp",
+      "merino-trekking-socks-2-pairs-2.webp",
+      "merino-trekking-socks-2-pairs-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1144",
+   "name": "Slate Tile Fire Pit",
+   "slug": "slate-tile-fire-pit",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "Natural stone with a copper bowl",
+   "description": "Sit close, stay late. Includes the spark screen, the poker and a cover.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "86 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Slate, steel"
+    },
+    {
+     "label": "Fuel",
+     "value": "Wood"
+    }
+   ],
+   "price": 890000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Slate and copper",
+     "hex": "#6E5C4C",
+     "photos": [
+      "slate-tile-fire-pit-1.webp",
+      "slate-tile-fire-pit-2.webp",
+      "slate-tile-fire-pit-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1145",
+   "name": "Wicker Loungers and Side Table",
+   "slug": "wicker-loungers-and-side-table",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "Two loungers that fold flat",
+   "description": "Five backrest positions and a small table for the drinks.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Resin wicker, steel"
+    },
+    {
+     "label": "Pieces",
+     "value": "3"
+    },
+    {
+     "label": "Maximum load",
+     "value": "120 kg each"
+    }
+   ],
+   "price": 1490000,
+   "was": 1690000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Brown",
+     "hex": "#5C4A3F",
+     "photos": [
+      "wicker-loungers-and-side-table-1.webp",
+      "wicker-loungers-and-side-table-2.webp",
+      "wicker-loungers-and-side-table-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1146",
+   "name": "Market Umbrella 2.3 m",
+   "slug": "market-umbrella-2-3-m",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "Shade with a crank and a tilt",
+   "description": "Turn the crank to open and tilt the canopy to follow the sun. Base sold separately.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "2.3 m"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester 180 g, steel"
+    },
+    {
+     "label": "Protection",
+     "value": "UPF 50+"
+    }
+   ],
+   "price": 349000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Sand",
+     "hex": "#DCC9A4",
+     "photos": [
+      "market-umbrella-2-3-m-1.webp",
+      "market-umbrella-2-3-m-2.webp",
+      "market-umbrella-2-3-m-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1147",
+   "name": "Cast Aluminium Chairs, Set of 2",
+   "slug": "cast-aluminium-chairs-set-of-2",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "They never rust",
+   "description": "A lattice back and thick cushions on a frame that lives outside all year.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Cast aluminium, olefin"
+    },
+    {
+     "label": "Pieces",
+     "value": "2"
+    },
+    {
+     "label": "Maximum load",
+     "value": "130 kg each"
+    }
+   ],
+   "price": 1090000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Bronze",
+     "hex": "#3B2E29",
+     "photos": [
+      "cast-aluminium-chairs-set-of-2-1.webp",
+      "cast-aluminium-chairs-set-of-2-2.webp",
+      "cast-aluminium-chairs-set-of-2-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1148",
+   "name": "Hayden Wicker Armchair",
+   "slug": "hayden-wicker-armchair",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "All-weather weave, high back",
+   "description": "Hand-woven resin over aluminium. The cushion dries fast.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Resin wicker, aluminium"
+    },
+    {
+     "label": "Width",
+     "value": "61 cm"
+    },
+    {
+     "label": "Includes",
+     "value": "Seat cushion"
+    }
+   ],
+   "price": 549000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Espresso",
+     "hex": "#3F342F",
+     "photos": [
+      "hayden-wicker-armchair-1.webp",
+      "hayden-wicker-armchair-2.webp",
+      "hayden-wicker-armchair-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1149",
+   "name": "Railing Planter Box, Set of 2",
+   "slug": "railing-planter-box-set-of-2",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "A garden on the balcony",
+   "description": "Hooks that adjust to the railing and a liner that keeps the soil in.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "48 x 20 x 19 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Recycled wood, steel"
+    },
+    {
+     "label": "Pieces",
+     "value": "2"
+    }
+   ],
+   "price": 149000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Redwood",
+     "hex": "#8A3E22",
+     "photos": [
+      "railing-planter-box-set-of-2-1.webp",
+      "railing-planter-box-set-of-2-2.webp",
+      "railing-planter-box-set-of-2-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1150",
+   "name": "Heavy-Duty Garden Hose 15 m",
+   "slug": "heavy-duty-garden-hose-15-m",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "Brass fittings, no kinks",
+   "description": "Reinforced in five layers and flexible even on cold mornings.",
+   "details": [
+    {
+     "label": "Length",
+     "value": "15 m"
+    },
+    {
+     "label": "Diameter",
+     "value": "16 mm"
+    },
+    {
+     "label": "Pressure",
+     "value": "10 bar"
+    }
+   ],
+   "price": 129000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Green",
+     "hex": "#1D8A45",
+     "photos": [
+      "heavy-duty-garden-hose-15-m-1.webp",
+      "heavy-duty-garden-hose-15-m-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1151",
+   "name": "Soft-Sided Pet Carrier",
+   "slug": "soft-sided-pet-carrier",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "Mesh on four sides, fleece inside",
+   "description": "Opens from the top and the front. Fits under most airline seats in the small size.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Polyester, mesh"
+    },
+    {
+     "label": "Maximum load",
+     "value": "10 kg"
+    },
+    {
+     "label": "Includes",
+     "value": "Washable fleece"
+    }
+   ],
+   "price": 119000,
+   "was": null,
+   "featured": true,
+   "sizes": {
+    "Small": 119000,
+    "Large": 159000
+   },
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1C1C1D",
+     "photos": [
+      "soft-sided-pet-carrier-1.webp",
+      "soft-sided-pet-carrier-2.webp",
+      "soft-sided-pet-carrier-3.webp"
+     ]
+    },
+    {
+     "name": "Grey",
+     "hex": "#8B8C8E",
+     "photos": [
+      "soft-sided-pet-carrier-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1152",
+   "name": "Cuddler Pet Bed",
+   "slug": "cuddler-pet-bed",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "High walls, removable cushion",
+   "description": "Raised sides to rest the chin on and a cushion that goes in the washing machine.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Polyester, plush"
+    },
+    {
+     "label": "Care",
+     "value": "Machine wash"
+    },
+    {
+     "label": "Base",
+     "value": "Non-slip"
+    }
+   ],
+   "price": 129000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "Small": 129000,
+    "Medium": 169000,
+    "Large": 229000
+   },
+   "colors": [
+    {
+     "name": "Charcoal",
+     "hex": "#2F333C",
+     "photos": [
+      "cuddler-pet-bed-1.webp",
+      "cuddler-pet-bed-2.webp",
+      "cuddler-pet-bed-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1153",
+   "name": "Herringbone Pet Sofa",
+   "slug": "herringbone-pet-sofa",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "A bed that matches your living room",
+   "description": "A woven outside, a thick fleece inside and a low front step.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Woven polyester, fleece"
+    },
+    {
+     "label": "Care",
+     "value": "Removable cover"
+    },
+    {
+     "label": "Base",
+     "value": "Non-slip"
+    }
+   ],
+   "price": 199000,
+   "was": null,
+   "featured": false,
+   "sizes": {
+    "Medium": 199000,
+    "Large": 259000
+   },
+   "colors": [
+    {
+     "name": "Sage",
+     "hex": "#5F7675",
+     "photos": [
+      "herringbone-pet-sofa-1.webp",
+      "herringbone-pet-sofa-2.webp",
+      "herringbone-pet-sofa-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1154",
+   "name": "Donut Calming Bed",
+   "slug": "donut-calming-bed",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "They curl up and disappear",
+   "description": "Long plush that holds the heat and a rim that supports the neck.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "75 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Faux fur"
+    },
+    {
+     "label": "Care",
+     "value": "Removable cover"
+    }
+   ],
+   "price": 159000,
+   "was": 189000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Beige",
+     "hex": "#CDBBA5",
+     "photos": [
+      "donut-calming-bed-1.webp",
+      "donut-calming-bed-2.webp",
+      "donut-calming-bed-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1155",
+   "name": "Cat Tower with Hammock",
+   "slug": "cat-tower-with-hammock",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "Five levels and somewhere to hide",
+   "description": "Sisal posts for the claws, a hammock for the nap and a wide base that does not wobble.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "143 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Sisal, plush"
+    },
+    {
+     "label": "Maximum load",
+     "value": "8 kg"
+    }
+   ],
+   "price": 359000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Beige and brown",
+     "hex": "#D9C6A5",
+     "photos": [
+      "cat-tower-with-hammock-1.webp",
+      "cat-tower-with-hammock-2.webp",
+      "cat-tower-with-hammock-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1156",
+   "name": "Folding Cat Cube",
+   "slug": "folding-cat-cube",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "A house, a seat and a box",
+   "description": "A hideout below, a perch on top, and flat in the closet when you move.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "38 x 38 x 43 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Faux suede"
+    },
+    {
+     "label": "Folds",
+     "value": "Yes"
+    }
+   ],
+   "price": 129000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy",
+     "hex": "#24316B",
+     "photos": [
+      "folding-cat-cube-1.webp",
+      "folding-cat-cube-2.webp",
+      "folding-cat-cube-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1157",
+   "name": "Double-Door Dog Crate",
+   "slug": "double-door-dog-crate",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "Folds flat in ten seconds",
+   "description": "Two doors, a removable tray and rounded corners.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "122 x 76 x 82 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Includes",
+     "value": "Divider"
+    }
+   ],
+   "price": 289000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1F1F20",
+     "photos": [
+      "double-door-dog-crate-1.webp",
+      "double-door-dog-crate-2.webp",
+      "double-door-dog-crate-3.webp"
+     ]
+    }
+   ]
+  }
+ ]
+}

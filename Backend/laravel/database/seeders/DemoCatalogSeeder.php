@@ -4,149 +4,149 @@ namespace Database\Seeders;
 
 use App\Application\Catalog\SaveCategory;
 use App\Application\Catalog\SaveProduct;
+use App\Infrastructure\Persistence\Eloquent\Models\CategoryModel;
+use App\Infrastructure\Persistence\Eloquent\Models\ProductImageModel;
 use App\Infrastructure\Persistence\Eloquent\Models\ProductModel;
+use App\Infrastructure\Persistence\Eloquent\Models\ProductVariantModel;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
+/**
+ * Loads database/seeders/demo/catalog.json with its photos. Safe to repeat: what already exists is skipped.
+ * The photos are CC BY 4.0, see PHOTO_CREDITS.md.
+ */
 class DemoCatalogSeeder extends Seeder
 {
+    private const FOLDER = __DIR__.'/demo';
+
     public function run(SaveCategory $saveCategory, SaveProduct $saveProduct): void
     {
-        if (ProductModel::exists()) {
-            return;
+        $catalog = json_decode(file_get_contents(self::FOLDER.'/catalog.json'), true, flags: JSON_THROW_ON_ERROR);
+        $media = Storage::disk(config('store.media_disk'));
+
+        $categoryIds = [];
+        foreach ($catalog['categories'] as $position => $c) {
+            $categoryIds[$c['name']] = CategoryModel::where('name', $c['name'])->value('id')
+                ?? $this->category($saveCategory, $media, $c, $position);
         }
 
-        $categories = [];
-        foreach ([
-            ['Sound', 'Headphones, speakers and vinyl.', '#7FE9D8'],
-            ['Desk', 'Tools for the place where you work.', '#B9F3E8'],
-            ['Outdoor', 'Made to leave the house with you.', '#5FD6CB'],
-            ['Kitchen', 'Better mornings, one cup at a time.', '#D6F7F0'],
-        ] as $position => [$name, $description, $color]) {
-            $categories[$name] = $saveCategory->handle(null, [
-                'name' => $name, 'description' => $description, 'color_hex' => $color, 'position' => $position,
-            ]);
-        }
-
-        foreach (array_reverse($this->products()) as $p) {
-            $variants = [];
-            foreach ($p['colors'] as [$colorName, $hex]) {
-                foreach ($p['sizes'] ?? [null => $p['price']] as $size => $price) {
-                    $variants[] = [
-                        'sku' => strtoupper(implode('-', array_filter([
-                            $p['code'], substr($colorName, 0, 3), preg_replace('/[^0-9A-Za-z]/', '', (string) $size),
-                        ]))),
-                        'color_name' => $colorName,
-                        'color_hex' => $hex,
-                        'size' => $size === '' ? null : $size,
-                        'price_cents' => $price * 100,
-                        'stock' => $p['stock'][count($variants) % count($p['stock'])],
-                    ];
-                }
+        foreach ($this->mixed($catalog['products']) as $p) {
+            $isLoaded = ProductVariantModel::withTrashed()->where('sku', 'like', $p['code'].'-%')->exists();
+            if (! $isLoaded) {
+                $this->product($saveProduct, $media, $p, $categoryIds);
             }
-
-            $saveProduct->handle(null, [
-                'name' => $p['name'],
-                'tagline' => $p['tagline'],
-                'description' => $p['description'],
-                'status' => 'active',
-                'model_key' => $p['model'],
-                'is_featured' => $p['featured'] ?? false,
-                'category_ids' => array_map(fn ($name) => $categories[$name], $p['categories']),
-                'variants' => $variants,
-            ]);
         }
     }
 
-    /** @return list<array<string, mixed>> prices in whole pesos */
-    private function products(): array
+    /** @param array<string, mixed> $c */
+    private function category(SaveCategory $save, Filesystem $media, array $c, int $position): int
     {
-        return [
-            [
-                'code' => 'MAKO', 'name' => 'Mako Headphones', 'model' => 'headphones', 'featured' => true,
-                'tagline' => 'Closed-back, wireless, very quiet inside',
-                'description' => "Soft oval cups that seal without squeezing, and a headband that spreads the weight so you forget it is there.\n\nUp to 38 hours per charge. Folds flat. Comes with a cable for the days you forget to charge.",
-                'categories' => ['Sound'], 'price' => 489000, 'stock' => [18, 9, 4],
-                'colors' => [['Foam', '#3CF8D5'], ['Abyss', '#06526A'], ['Mist', '#A5F2E3']],
-            ],
-            [
-                'code' => 'SONAR', 'name' => 'Sonar Speaker', 'model' => 'speaker', 'featured' => true,
-                'tagline' => 'A small speaker with a wide voice',
-                'description' => "One full-range driver and a passive radiator at the back. Put it near a wall and the low end doubles.\n\nSplash resistant, 14 hours of battery, pairs with a second one for stereo.",
-                'categories' => ['Sound', 'Outdoor'], 'price' => 259000, 'stock' => [22, 15, 0],
-                'colors' => [['Lagoon', '#147C87'], ['Reef', '#23AEA7'], ['Pearl', '#F1FBF9']],
-            ],
-            [
-                'code' => 'EDDY', 'name' => 'Eddy Turntable', 'model' => 'turntable',
-                'tagline' => 'Belt drive, two speeds, no fuss',
-                'description' => "A heavy platter, a straight arm and a built-in preamp, so it plugs into any speaker.\n\nArrives calibrated: place the platter, drop the needle and play.",
-                'categories' => ['Sound'], 'price' => 879000, 'stock' => [6, 3],
-                'colors' => [['Mist', '#A5F2E3'], ['Abyss', '#06526A']],
-            ],
-            [
-                'code' => 'NAUT', 'name' => 'Nautilus Keyboard', 'model' => 'keyboard', 'featured' => true,
-                'tagline' => 'Compact, tactile, pleasantly loud',
-                'description' => "A 65% layout with arrows, in a solid case that does not flex. Switches are hot-swappable, so you can change the feel without soldering.\n\nWorks over cable or Bluetooth with three devices.",
-                'categories' => ['Desk'], 'price' => 425000, 'stock' => [11, 7, 5],
-                'colors' => [['Lagoon', '#147C87'], ['Foam', '#3CF8D5'], ['Pearl', '#F1FBF9']],
-            ],
-            [
-                'code' => 'ANGL', 'name' => 'Angler Lamp', 'model' => 'lamp', 'featured' => true,
-                'tagline' => 'A warm light that leans in',
-                'description' => "Named after the fish that carries its own lamp. The arm bends where you need it and stays there.\n\nThree brightness levels, touch dimmer on the base, warm 2700 K light.",
-                'categories' => ['Desk'], 'price' => 198000, 'stock' => [14, 20, 8],
-                'colors' => [['Reef', '#23AEA7'], ['Mist', '#A5F2E3'], ['Abyss', '#06526A']],
-            ],
-            [
-                'code' => 'KELP', 'name' => 'Kelp Planter', 'model' => 'planter',
-                'tagline' => 'Ribbed ceramic with a hidden tray',
-                'description' => "The ribs run from base to rim and hide a drainage tray, so you can water without a plate underneath.\n\nFits a 12 cm nursery pot. The plant is not included.",
-                'categories' => ['Desk', 'Kitchen'], 'price' => 84000, 'stock' => [30, 26, 17],
-                'colors' => [['Pearl', '#F1FBF9'], ['Reef', '#23AEA7'], ['Lagoon', '#147C87']],
-            ],
-            [
-                'code' => 'TIDAL', 'name' => 'Tidal Bottle', 'model' => 'bottle', 'featured' => true,
-                'tagline' => 'Cold for a day, hot until lunch',
-                'description' => "Double-wall steel with a powder coat that keeps its grip when wet. The loop on the cap holds a finger or a carabiner.\n\nDoes not sweat, does not leak, fits a bike cage in the 500 ml size.",
-                'categories' => ['Outdoor', 'Kitchen'], 'price' => 0, 'stock' => [40, 32, 25, 3],
-                'sizes' => ['500 ml' => 89000, '750 ml' => 109000],
-                'colors' => [['Mist', '#A5F2E3'], ['Lagoon', '#147C87'], ['Foam', '#3CF8D5']],
-            ],
-            [
-                'code' => 'DEPTH', 'name' => 'Depth Watch', 'model' => 'watch', 'featured' => true,
-                'tagline' => 'A diver you can wear to dinner',
-                'description' => "Automatic movement, 200 m water resistance and a bezel that clicks properly.\n\nSapphire crystal and a rubber strap that takes a standard 20 mm replacement.",
-                'categories' => ['Outdoor'], 'price' => 1290000, 'stock' => [5, 2, 6],
-                'colors' => [['Abyss', '#06526A'], ['Reef', '#23AEA7'], ['Lagoon', '#147C87']],
-            ],
-            [
-                'code' => 'POLAR', 'name' => 'Polar Shades', 'model' => 'sunglasses',
-                'tagline' => 'Thick frame, polarized lens',
-                'description' => "Bio-acetate frame with spring hinges. The polarized lens cuts glare from water and wet roads.\n\n100% UVA and UVB protection. Includes a soft pouch.",
-                'categories' => ['Outdoor'], 'price' => 176000, 'stock' => [13, 19, 10],
-                'colors' => [['Foam', '#3CF8D5'], ['Abyss', '#06526A'], ['Mist', '#A5F2E3']],
-            ],
-            [
-                'code' => 'DORSAL', 'name' => 'Dorsal Skateboard', 'model' => 'skateboard',
-                'tagline' => 'Seven plies of maple, ready to ride',
-                'description' => "A complete board: medium concave, aluminium trucks and 54 mm wheels that forgive rough streets.\n\nAssembled and adjusted before it ships.",
-                'categories' => ['Outdoor'], 'price' => 0, 'stock' => [8, 6, 9, 4],
-                'sizes' => ['8.0 in' => 329000, '8.25 in' => 339000],
-                'colors' => [['Reef', '#23AEA7'], ['Lagoon', '#147C87']],
-            ],
-            [
-                'code' => 'REEF', 'name' => 'Reef Mug', 'model' => 'mug',
-                'tagline' => 'A generous handle and 350 ml of coffee',
-                'description' => "Stoneware with a thick wall that holds the heat, and a round handle that fits three fingers.\n\nDishwasher and microwave safe.",
-                'categories' => ['Kitchen'], 'price' => 46000, 'stock' => [50, 44, 38, 29],
-                'colors' => [['Reef', '#23AEA7'], ['Mist', '#A5F2E3'], ['Foam', '#3CF8D5'], ['Lagoon', '#147C87']],
-            ],
-            [
-                'code' => 'GEYS', 'name' => 'Geyser Kettle', 'model' => 'kettle',
-                'tagline' => 'Slow, precise pour for filter coffee',
-                'description' => "The gooseneck spout gives you a thin, steady stream, and the handle stays cool.\n\n0.9 litres, works on gas, electric and induction.",
-                'categories' => ['Kitchen'], 'price' => 215000, 'stock' => [12, 5, 9],
-                'colors' => [['Pearl', '#F1FBF9'], ['Abyss', '#06526A'], ['Foam', '#3CF8D5']],
-            ],
-        ];
+        $id = $save->handle(null, [
+            'name' => $c['name'],
+            'department' => $c['department'],
+            'description' => $c['description'],
+            'color_hex' => $c['color'],
+            'position' => $position,
+        ]);
+        $path = "categories/demo-{$c['photo']}";
+        $media->put($path, file_get_contents(self::FOLDER."/categories/{$c['photo']}"));
+        CategoryModel::whereKey($id)->update(['image_path' => $path]);
+
+        return $id;
+    }
+
+    /**
+     * @param  array<string, mixed>  $p  prices in whole pesos
+     * @param  array<string, int>  $categoryIds
+     */
+    private function product(SaveProduct $save, Filesystem $media, array $p, array $categoryIds): void
+    {
+        $id = $save->handle(null, [
+            'name' => $p['name'],
+            'tagline' => $p['tagline'],
+            'description' => $p['description'],
+            'status' => 'active',
+            'details' => $p['details'],
+            'is_featured' => $p['featured'],
+            'category_ids' => array_map(fn (string $name) => $categoryIds[$name], $p['categories']),
+            'variants' => $this->variants($p),
+        ]);
+
+        $photos = [];
+        foreach ($p['colors'] as $color) {
+            foreach ($color['photos'] as $file) {
+                $path = "products/demo/{$file}";
+                $media->put($path, file_get_contents(self::FOLDER."/photos/{$file}"));
+                $photos[] = [
+                    'product_id' => $id, 'path' => $path, 'color_name' => $color['name'], 'position' => count($photos),
+                    'alt' => "{$p['name']}, ".mb_strtolower($color['name']), 'created_at' => now(), 'updated_at' => now(),
+                ];
+            }
+        }
+        ProductImageModel::insert($photos);
+        // One minute apart, so "newest" has a stable order.
+        ProductModel::whereKey($id)->update(['created_at' => now()->subMinutes(500 - $id % 500)]);
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function variants(array $p): array
+    {
+        $variants = [];
+        foreach ($p['colors'] as $color) {
+            foreach ($p['sizes'] ?: [null => $p['price']] as $size => $price) {
+                $size = (string) $size;
+                $sku = strtoupper(implode('-', array_filter([
+                    $p['code'],
+                    $this->colorCode($color['name']),
+                    substr(preg_replace('/[^0-9A-Za-z]/', '', $size), 0, 8),
+                ])));
+                $variants[] = [
+                    'sku' => $sku,
+                    'color_name' => $color['name'],
+                    'color_hex' => $color['hex'],
+                    'size' => $size ?: null,
+                    'price_cents' => $price * 100,
+                    'compare_at_cents' => $p['was'] ? (int) (round($p['was'] * $price / $p['price'], -4) * 100) : null,
+                    'stock' => $this->stock($sku),
+                ];
+            }
+        }
+
+        return $variants;
+    }
+
+    /** "Navy" is NAVY and "White and tan" is WHITAN. */
+    private function colorCode(string $name): string
+    {
+        $words = array_values(array_diff(explode(' ', strtolower($name)), ['and']));
+
+        return count($words) === 1 ? substr($words[0], 0, 5) : implode('', array_map(fn ($word) => substr($word, 0, 3), $words));
+    }
+
+    /** Always the same number for a SKU: a few sold out, some low, most of them available. */
+    private function stock(string $sku): int
+    {
+        $n = crc32($sku) % 100;
+
+        return match (true) {
+            $n < 4 => 0,
+            $n < 14 => $n % 5 + 1,
+            default => 8 + $n % 45,
+        };
+    }
+
+    /**
+     * Takes one product of each category in turn, so the first page shows a bit of everything.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function mixed(array $products): array
+    {
+        $byCategory = collect($products)->groupBy(fn (array $p) => $p['categories'][0]);
+        $rows = range(0, $byCategory->max(fn ($group) => $group->count()) - 1);
+
+        return collect($rows)->flatMap(fn (int $i) => $byCategory->map(fn ($group) => $group->get($i))->filter()->values())
+            ->values()->all();
     }
 }
