@@ -35,11 +35,11 @@ async function update(user: Row, changes: Partial<Pick<Row, 'role' | 'is_active'
   <PanelTable :list="data" :loading="loading" :problem="problem" empty="No users match." :columns="['Person', 'Since', 'Orders', 'Role', '']" @retry="reload" @go="goTo">
     <template #row="{ item: u }">
       <tr>
-        <td><p class="font-semibold">{{ u.name }}<span v-if="!u.is_active" class="ml-2 rounded-full bg-line px-2.5 text-sm">Disabled</span></p><p class="text-wine-soft">{{ u.email }}</p></td>
+        <td><p class="font-semibold">{{ u.name }}<span v-if="!u.is_active" class="ml-2 rounded-full bg-line px-2.5 text-sm">Disabled</span></p><p class="text-ink-soft">{{ u.email }}</p></td>
         <td class="whitespace-nowrap">{{ date(u.created_at) }}</td>
         <td class="tabular-nums">{{ u.orders_count }}</td>
         <td><select class="input min-h-10! w-auto!" :value="u.role" :disabled="u.id === auth.user?.id" :aria-label="`Role of ${u.name}`" @change="update(u, { role: ($event.target as HTMLSelectElement).value })"><option v-for="r in ROLES" :key="r" :value="r">{{ capitalize(r) }}</option></select></td>
-        <td class="text-right"><button v-if="u.id !== auth.user?.id" class="btn btn-line btn-sm" @click="update(u, { is_active: !u.is_active })">{{ u.is_active ? 'Disable' : 'Enable' }}</button><span v-else class="text-wine-soft">You</span></td>
+        <td class="text-right"><button v-if="u.id !== auth.user?.id" class="btn btn-line btn-sm" @click="update(u, { is_active: !u.is_active })">{{ u.is_active ? 'Disable' : 'Enable' }}</button><span v-else class="text-ink-soft">You</span></td>
       </tr>
     </template>
   </PanelTable>

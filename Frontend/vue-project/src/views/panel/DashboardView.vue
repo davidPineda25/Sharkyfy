@@ -30,7 +30,7 @@ const { data, problem, loading, reload } = useResource(() => getData<Summary>('/
     <div v-if="data" class="grid gap-6 xl:grid-cols-3">
       <section class="card p-6 xl:col-span-2">
         <h2 class="text-lg">Sales</h2>
-        <p class="mt-1 mb-6 font-display text-4xl font-extrabold">{{ money(data.revenue_cents) }} <span class="font-sans text-base font-normal text-wine-soft">from {{ plural(data.orders, 'paid order') }}</span></p>
+        <p class="mt-1 mb-6 font-display text-4xl font-semibold">{{ money(data.revenue_cents) }} <span class="font-sans text-base font-normal text-ink-soft">from {{ plural(data.orders, 'paid order') }}</span></p>
         <SalesChart :days="data.sales" />
       </section>
       <section class="card p-6">
@@ -41,18 +41,18 @@ const { data, problem, loading, reload } = useResource(() => getData<Summary>('/
       </section>
       <section class="card p-6">
         <h2 class="mb-4 text-lg">Running low</h2>
-        <p v-if="!data.low_stock.length" class="text-wine-soft">Every variant has enough stock.</p>
-        <ul class="divide-y divide-line"><li v-for="v in data.low_stock" :key="v.variant_id" class="flex justify-between gap-3 py-2.5"><span>{{ v.name }} <span class="text-wine-soft">{{ v.label }}</span></span><span class="font-semibold whitespace-nowrap" :class="{ 'text-danger': !v.stock }">{{ v.stock ? `${v.stock} left` : 'Sold out' }}</span></li></ul>
+        <p v-if="!data.low_stock.length" class="text-ink-soft">Every variant has enough stock.</p>
+        <ul class="divide-y divide-line"><li v-for="v in data.low_stock" :key="v.variant_id" class="flex justify-between gap-3 py-2.5"><span>{{ v.name }} <span class="text-ink-soft">{{ v.label }}</span></span><span class="font-semibold whitespace-nowrap" :class="{ 'text-ink': !v.stock }">{{ v.stock ? `${v.stock} left` : 'Sold out' }}</span></li></ul>
         <RouterLink v-if="auth.can('stock.manage')" class="link mt-4 inline-block" :to="{ name: 'panel-inventory', query: { low: 1 } }">Restock</RouterLink>
       </section>
       <section class="card p-6">
         <h2 class="mb-4 text-lg">Most sold</h2>
-        <p v-if="!data.top_products.length" class="text-wine-soft">No sales in this period.</p>
-        <ol class="grid gap-3"><li v-for="p in data.top_products" :key="p.id"><div class="flex justify-between gap-3"><span>{{ p.name }}</span><span class="font-semibold tabular-nums">{{ p.units }}</span></div><div class="mt-1 h-2 rounded-r bg-cobalt" :style="{ width: `${(p.units / data.top_products[0]!.units) * 100}%` }" /></li></ol>
+        <p v-if="!data.top_products.length" class="text-ink-soft">No sales in this period.</p>
+        <ol class="grid gap-3"><li v-for="p in data.top_products" :key="p.id"><div class="flex justify-between gap-3"><span>{{ p.name }}</span><span class="font-semibold tabular-nums">{{ p.units }}</span></div><div class="mt-1 h-2 rounded-r bg-lagoon" :style="{ width: `${(p.units / data.top_products[0]!.units) * 100}%` }" /></li></ol>
       </section>
       <section class="card p-6">
         <h2 class="mb-4 text-lg">Latest reviews</h2>
-        <p v-if="!data.latest_reviews.length" class="text-wine-soft">No reviews yet.</p>
+        <p v-if="!data.latest_reviews.length" class="text-ink-soft">No reviews yet.</p>
         <ul class="grid gap-4"><li v-for="r in data.latest_reviews" :key="r.id"><p class="flex flex-wrap items-center gap-2 font-semibold"><RatingFins :rating="r.rating" />{{ r.product }}</p><p class="line-clamp-2 text-[15px]">{{ r.body }}</p></li></ul>
       </section>
     </div>

@@ -17,14 +17,14 @@ const toasts = useToasts()
 const catalog = useCatalogStore()
 const { data, problem, loading, reload } = useResource(() => getData<Category[]>('/admin/categories'))
 const editing = ref<number | 'new' | null>(null)
-const form = reactive({ name: '', description: '', color_hex: '#f59aa8', position: 0, is_active: true })
+const form = reactive({ name: '', description: '', color_hex: '#b9f3e8', position: 0, is_active: true })
 const saving = useAction()
 
 function open(category?: Category) {
   saving.problem.value = null
   editing.value = category?.id ?? 'new'
   Object.assign(form, {
-    name: category?.name ?? '', description: category?.description ?? '', color_hex: category?.color_hex ?? '#f59aa8',
+    name: category?.name ?? '', description: category?.description ?? '', color_hex: category?.color_hex ?? '#b9f3e8',
     position: category?.position ?? data.value?.length ?? 0, is_active: category?.is_active ?? true,
   })
 }
@@ -49,11 +49,11 @@ async function remove(category: Category) {
 </script>
 
 <template>
-  <PanelHeader title="Categories"><button class="btn btn-lemon" @click="open()">New category</button></PanelHeader>
+  <PanelHeader title="Categories"><button class="btn btn-main" @click="open()">New category</button></PanelHeader>
   <ResourceState :loading="loading" :problem="problem" :has-data="!!data" :empty="!data?.length" @retry="reload">
     <template #empty><p>Create the first category to publish products.</p></template>
     <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <li v-for="c in data" :key="c.id" class="flex min-h-52 flex-col rounded-fin p-6" :style="{ backgroundColor: c.color_hex }">
+      <li v-for="c in data" :key="c.id" class="flex min-h-52 flex-col rounded-3xl p-6" :style="{ backgroundColor: c.color_hex }">
         <h2 class="text-2xl">{{ c.name }}</h2>
         <p class="mt-2 text-[15px]">{{ c.description }}</p>
         <p class="mt-auto pt-4 font-semibold">{{ plural(c.products_count ?? 0, 'product') }}{{ c.is_active ? '' : ', hidden' }}</p>
@@ -69,7 +69,7 @@ async function remove(category: Category) {
         <FormField v-model="form.color_hex" label="Background color" type="color" hint="Pick a light one: the text on it is dark." class="p-1!" />
         <FormField v-model.number="form.position" label="Order in the menu" type="number" min="0" max="999" :error="saving.problem.value?.fields.position" />
       </div>
-      <label class="flex cursor-pointer items-center gap-2.5 font-semibold"><input v-model="form.is_active" type="checkbox" class="size-5 accent-cobalt" />Show in the store</label>
+      <label class="flex cursor-pointer items-center gap-2.5 font-semibold"><input v-model="form.is_active" type="checkbox" class="size-5 accent-lagoon" />Show in the store</label>
       <ProblemNote :problem="saving.problem.value" />
       <button class="btn btn-main justify-self-start" :disabled="saving.busy.value">Save category</button>
     </form>

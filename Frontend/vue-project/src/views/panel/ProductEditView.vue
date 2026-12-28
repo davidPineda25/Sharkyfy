@@ -34,7 +34,7 @@ const router = useRouter()
 const toasts = useToasts()
 const isNew = props.id === 'new'
 let nextKey = 0
-const blankVariant = (): VariantRow => ({ key: nextKey++, sku: '', color_name: '', color_hex: '#f0788c', size: '', price: '', stock: 0 })
+const blankVariant = (): VariantRow => ({ key: nextKey++, sku: '', color_name: '', color_hex: '#2dc9b5', size: '', price: '', stock: 0 })
 
 const form = reactive({
   name: '', tagline: '', description: '', status: 'draft', model_key: '', is_featured: false,
@@ -48,7 +48,7 @@ function fill(p: Product) {
     name: p.name, tagline: p.tagline ?? '', description: p.description, status: p.status, model_key: p.model_key ?? '',
     is_featured: p.is_featured, category_ids: p.categories.map((c) => c.id),
     variants: p.variants.map((v) => ({
-      key: nextKey++, id: v.id, sku: v.sku, color_name: v.color_name ?? '', color_hex: v.color_hex ?? '#f0788c',
+      key: nextKey++, id: v.id, sku: v.sku, color_name: v.color_name ?? '', color_hex: v.color_hex ?? '#2dc9b5',
       size: v.size ?? '', price: v.price_cents / 100, stock: v.stock,
     })),
   })
@@ -138,7 +138,7 @@ async function remove() {
 
         <section class="card p-6">
           <h2 class="text-lg">Variants</h2>
-          <p class="mt-1 mb-5 text-[15px] text-wine-soft">One row for each combination a customer can buy. Without options, keep a single row and leave color and size empty.</p>
+          <p class="mt-1 mb-5 text-[15px] text-ink-soft">One row for each combination a customer can buy. Without options, keep a single row and leave color and size empty.</p>
           <div class="grid gap-4">
             <fieldset v-for="(v, i) in form.variants" :key="v.key" class="grid grid-cols-2 items-end gap-3 rounded-lg bg-mist p-4 md:grid-cols-[3rem_1fr_0.9fr_1.9fr_1.1fr_4.5rem_1.5rem]">
               <legend class="sr-only">Variant {{ i + 1 }}</legend>
@@ -148,21 +148,21 @@ async function remove() {
               <FormField v-model="v.sku" label="SKU" required maxlength="60" :error="errors[`variants.${i}.sku`]" />
               <FormField v-model="v.price" label="Price (COP)" type="number" min="1" step="1" required :error="errors[`variants.${i}.price_cents`]" />
               <FormField v-model="v.stock" label="Stock" type="number" min="0" step="1" :disabled="!!v.id" :title="v.id ? 'Change it from Inventory' : undefined" :error="errors[`variants.${i}.stock`]" />
-              <button type="button" class="grid h-12 place-items-center text-wine-soft hover:text-danger disabled:opacity-30" :aria-label="`Remove variant ${i + 1}`" :disabled="form.variants.length === 1" @click="form.variants.splice(i, 1)"><IconGlyph name="trash" class="size-5!" /></button>
+              <button type="button" class="grid h-12 place-items-center text-ink-soft hover:text-lagoon disabled:opacity-30" :aria-label="`Remove variant ${i + 1}`" :disabled="form.variants.length === 1" @click="form.variants.splice(i, 1)"><IconGlyph name="trash" class="size-5!" /></button>
             </fieldset>
           </div>
           <div class="mt-4 flex flex-wrap items-center gap-4">
             <button type="button" class="btn btn-line btn-sm" @click="form.variants.push(blankVariant())"><IconGlyph name="plus" class="size-4!" />Add variant</button>
-            <span class="text-[15px] text-wine-soft">Stock of saved variants changes from Inventory, so every change is recorded.</span>
+            <span class="text-[15px] text-ink-soft">Stock of saved variants changes from Inventory, so every change is recorded.</span>
           </div>
         </section>
 
         <section class="card p-6">
           <h2 class="mb-4 text-lg">Photos</h2>
-          <p v-if="isNew" class="text-[15px] text-wine-soft">Save the product first, then add its photos.</p>
+          <p v-if="isNew" class="text-[15px] text-ink-soft">Save the product first, then add its photos.</p>
           <div v-else class="flex flex-wrap gap-3">
-            <div v-for="img in images" :key="img.id" class="relative size-28 overflow-hidden rounded-lg border border-line"><img :src="img.url" :alt="img.alt ?? ''" class="h-full w-full object-cover" /><button type="button" class="absolute top-1 right-1 grid size-8 place-items-center rounded-full bg-white hover:text-danger" aria-label="Remove photo" @click="removeImage(img)"><IconGlyph name="close" class="size-4!" /></button></div>
-            <label class="grid size-28 cursor-pointer place-items-center rounded-lg border-2 border-dashed border-wine/30 text-center text-sm font-semibold hover:border-wine has-focus-visible:outline-3 has-focus-visible:outline-cobalt">Add photo<input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" @change="upload" /></label>
+            <div v-for="img in images" :key="img.id" class="relative size-28 overflow-hidden rounded-lg border border-line"><img :src="img.url" :alt="img.alt ?? ''" class="h-full w-full object-cover" /><button type="button" class="absolute top-1 right-1 grid size-8 place-items-center rounded-full bg-white hover:text-lagoon" aria-label="Remove photo" @click="removeImage(img)"><IconGlyph name="close" class="size-4!" /></button></div>
+            <label class="grid size-28 cursor-pointer place-items-center rounded-lg border-2 border-dashed border-ink/30 text-center text-sm font-semibold hover:border-ink has-focus-visible:outline-3 has-focus-visible:outline-lagoon">Add photo<input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" @change="upload" /></label>
           </div>
         </section>
       </div>
@@ -170,18 +170,18 @@ async function remove() {
       <div class="grid gap-6 xl:sticky xl:top-8">
         <section class="card grid gap-5 p-6">
           <FormField v-model="form.status" label="Status" :options="['draft', 'active', 'archived'].map((s) => ({ value: s, label: capitalize(s) }))" :error="errors.status" />
-          <label class="flex cursor-pointer items-center gap-2.5 font-semibold"><input v-model="form.is_featured" type="checkbox" class="size-5 accent-cobalt" />Feature on the home page</label>
+          <label class="flex cursor-pointer items-center gap-2.5 font-semibold"><input v-model="form.is_featured" type="checkbox" class="size-5 accent-lagoon" />Feature on the home page</label>
           <fieldset>
             <legend class="mb-2 text-[15px] font-semibold">Categories</legend>
-            <label v-for="c in categories" :key="c.id" class="flex cursor-pointer items-center gap-2.5 py-1.5"><input v-model="form.category_ids" type="checkbox" :value="c.id" class="size-5 accent-cobalt" />{{ c.name }}</label>
+            <label v-for="c in categories" :key="c.id" class="flex cursor-pointer items-center gap-2.5 py-1.5"><input v-model="form.category_ids" type="checkbox" :value="c.id" class="size-5 accent-lagoon" />{{ c.name }}</label>
           </fieldset>
           <ProblemNote :problem="saving.problem.value" />
-          <button class="btn btn-lemon" :disabled="saving.busy.value">Save product</button>
-          <button v-if="!isNew" type="button" class="link justify-self-center text-[15px] hover:text-danger!" @click="remove">{{ confirming ? 'Click again to delete' : 'Delete product' }}</button>
+          <button class="btn btn-main" :disabled="saving.busy.value">Save product</button>
+          <button v-if="!isNew" type="button" class="link justify-self-center text-[15px] hover:text-lagoon" @click="remove">{{ confirming ? 'Click again to delete' : 'Delete product' }}</button>
         </section>
         <section class="card p-6">
           <FormField v-model="form.model_key" label="3D model" hint="Without a model, the store shows your photos." :options="[{ value: '', label: 'None' }, ...MODELS.map((m) => ({ value: m, label: capitalize(m) }))]" />
-          <div v-if="form.model_key" class="mt-4 overflow-hidden rounded-fin-sm bg-mist"><ProductThumb :key="form.model_key" :model-key="form.model_key" :color="previewColor" name="Preview" /></div>
+          <div v-if="form.model_key" class="mt-4 overflow-hidden rounded-2xl bg-mist"><ProductThumb :key="form.model_key" :model-key="form.model_key" :color="previewColor" name="Preview" /></div>
         </section>
       </div>
     </form>

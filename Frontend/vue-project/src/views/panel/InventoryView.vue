@@ -51,15 +51,15 @@ async function save() {
 <template>
   <PanelHeader title="Inventory">
     <input v-model="search" type="search" class="input w-56!" placeholder="Product or SKU" aria-label="Search inventory" />
-    <label class="flex min-h-12 cursor-pointer items-center gap-2.5 font-semibold"><input type="checkbox" class="size-5 accent-cobalt" :checked="!!low" @change="low = low ? '' : '1'" />Only low stock</label>
+    <label class="flex min-h-12 cursor-pointer items-center gap-2.5 font-semibold"><input type="checkbox" class="size-5 accent-lagoon" :checked="!!low" @change="low = low ? '' : '1'" />Only low stock</label>
   </PanelHeader>
   <PanelTable :list="data" :loading="loading" :problem="problem" empty="Nothing matches." :columns="['Product', 'Option', 'SKU', 'Stock', '']" @retry="reload" @go="goTo">
     <template #row="{ item: v }">
       <tr>
         <td class="font-semibold">{{ v.product_name }}</td>
-        <td class="whitespace-nowrap"><span v-if="v.color_hex" class="mr-2 inline-block size-3.5 rounded-full align-[-2px] ring-1 ring-wine/20" :style="{ backgroundColor: v.color_hex }" />{{ v.label ?? 'Single option' }}</td>
+        <td class="whitespace-nowrap"><span v-if="v.color_hex" class="mr-2 inline-block size-3.5 rounded-full align-[-2px] ring-1 ring-ink/20" :style="{ backgroundColor: v.color_hex }" />{{ v.label ?? 'Single option' }}</td>
         <td class="whitespace-nowrap">{{ v.sku }}</td>
-        <td class="whitespace-nowrap tabular-nums" :class="{ 'font-semibold text-danger': v.is_low }">{{ v.stock }}{{ v.is_low ? ' (low)' : '' }}</td>
+        <td class="whitespace-nowrap tabular-nums" :class="{ 'font-semibold text-ink': v.is_low }">{{ v.stock }}{{ v.is_low ? ' (low)' : '' }}</td>
         <td class="text-right"><button class="btn btn-line btn-sm" @click="open(v)">Adjust</button></td>
       </tr>
     </template>
@@ -75,10 +75,10 @@ async function save() {
     <h3 class="mt-8 mb-2 text-lg">History</h3>
     <ul class="max-h-60 divide-y divide-line overflow-y-auto text-[15px]">
       <li v-for="m in history.data.value" :key="m.id" class="flex justify-between gap-4 py-2.5">
-        <span>{{ capitalize(m.reason) }}<template v-if="m.order_number"> {{ m.order_number }}</template><template v-if="m.note">: {{ m.note }}</template><span class="block text-wine-soft">{{ dateTime(m.created_at) }}<template v-if="m.user">, {{ m.user }}</template></span></span>
-        <span class="text-right font-semibold whitespace-nowrap tabular-nums">{{ m.quantity > 0 ? '+' : '' }}{{ m.quantity }}<span class="block font-normal text-wine-soft">{{ m.stock_after }} left</span></span>
+        <span>{{ capitalize(m.reason) }}<template v-if="m.order_number"> {{ m.order_number }}</template><template v-if="m.note">: {{ m.note }}</template><span class="block text-ink-soft">{{ dateTime(m.created_at) }}<template v-if="m.user">, {{ m.user }}</template></span></span>
+        <span class="text-right font-semibold whitespace-nowrap tabular-nums">{{ m.quantity > 0 ? '+' : '' }}{{ m.quantity }}<span class="block font-normal text-ink-soft">{{ m.stock_after }} left</span></span>
       </li>
-      <li v-if="history.data.value && !history.data.value.length" class="py-2.5 text-wine-soft">No changes recorded.</li>
+      <li v-if="history.data.value && !history.data.value.length" class="py-2.5 text-ink-soft">No changes recorded.</li>
     </ul>
   </ModalDialog>
 </template>

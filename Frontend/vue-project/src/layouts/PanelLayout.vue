@@ -27,18 +27,18 @@ async function logOut() {
 
 <template>
   <div class="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
-    <aside class="bg-wine text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
+    <aside class="bg-abyss text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
       <div class="flex h-16 items-center justify-between px-5 lg:h-20">
-        <RouterLink to="/panel" class="flex items-center gap-2 font-display text-xl font-black text-lemon [font-stretch:135%]"><SharkFin class="h-5 w-6" />Sharkyfy</RouterLink>
+        <RouterLink to="/panel" class="flex items-center gap-2 font-display text-xl font-black text-foam"><SharkFin class="h-5 w-6" />Sharkyfy</RouterLink>
         <button class="p-2 lg:hidden" aria-label="Menu" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen"><IconGlyph :name="menuOpen ? 'close' : 'menu'" /></button>
       </div>
       <nav class="gap-1 px-3 pb-4 lg:grid" :class="menuOpen ? 'grid' : 'hidden'" aria-label="Panel">
-        <RouterLink v-for="r in links" :key="r.path" :to="r.path" class="rounded-lg px-3 py-2.5 font-semibold" :class="isCurrent(r.path) ? 'bg-lemon text-wine' : 'text-white/85 hover:bg-white/10'" :aria-current="isCurrent(r.path) ? 'page' : undefined">{{ r.meta?.title }}</RouterLink>
+        <RouterLink v-for="r in links" :key="r.path" :to="r.path" class="rounded-lg px-3 py-2.5 font-semibold" :class="isCurrent(r.path) ? 'bg-foam text-ink' : 'text-white/85 hover:bg-white/10'" :aria-current="isCurrent(r.path) ? 'page' : undefined">{{ r.meta?.title }}</RouterLink>
       </nav>
       <div class="mt-auto px-6 pb-6 text-[15px] lg:block" :class="menuOpen ? 'block' : 'hidden'">
         <p class="font-semibold">{{ auth.user?.name }}</p>
         <p class="text-white/70">{{ capitalize(auth.user?.role ?? '') }}</p>
-        <div class="mt-3 flex gap-4"><RouterLink to="/" class="underline underline-offset-4 hover:text-lemon">View store</RouterLink><button class="underline underline-offset-4 hover:text-lemon" @click="logOut">Log out</button></div>
+        <div class="mt-3 flex gap-4"><RouterLink to="/" class="underline underline-offset-4 hover:text-foam">View store</RouterLink><button class="underline underline-offset-4 hover:text-foam" @click="logOut">Log out</button></div>
       </div>
     </aside>
     <main class="min-w-0 px-4 py-8 sm:px-8 lg:px-10"><slot /></main>

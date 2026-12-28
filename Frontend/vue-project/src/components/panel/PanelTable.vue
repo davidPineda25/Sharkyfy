@@ -10,7 +10,7 @@ defineSlots<{ row(props: { item: T }): unknown }>()
 
 <template>
   <ResourceState :loading="loading" :problem="problem" :has-data="!!list" :empty="!list?.data.length" @retry="$emit('retry')">
-    <template #empty><p class="text-wine-soft">{{ empty }}</p></template>
+    <template #empty><p class="text-ink-soft">{{ empty }}</p></template>
     <div class="card overflow-x-auto">
       <table class="table">
         <thead><tr><th v-for="c in columns" :key="c" scope="col">{{ c }}</th></tr></thead>
