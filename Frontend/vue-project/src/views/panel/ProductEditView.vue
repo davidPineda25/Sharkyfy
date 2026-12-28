@@ -10,14 +10,10 @@ import FormField from '@/components/ui/FormField.vue'
 import IconGlyph from '@/components/ui/IconGlyph.vue'
 import PanelHeader from '@/components/panel/PanelHeader.vue'
 import ProblemNote from '@/components/ui/ProblemNote.vue'
-import ProductThumb from '@/components/product/ProductThumb.vue'
 import ResourceState from '@/components/ui/ResourceState.vue'
 import { capitalize } from '@/utils/format'
 
 const props = defineProps<{ id: string }>()
-
-/** Same keys as BUILDERS in three/models.ts, listed here so the editor does not load Three.js to show a menu. */
-const MODELS = ['headphones', 'speaker', 'turntable', 'keyboard', 'lamp', 'planter', 'bottle', 'watch', 'sunglasses', 'skateboard', 'mug', 'kettle']
 
 interface VariantRow {
   key: number
@@ -37,7 +33,7 @@ let nextKey = 0
 const blankVariant = (): VariantRow => ({ key: nextKey++, sku: '', color_name: '', color_hex: '#2dc9b5', size: '', price: '', stock: 0 })
 
 const form = reactive({
-  name: '', tagline: '', description: '', status: 'draft', model_key: '', is_featured: false,
+  name: '', tagline: '', description: '', status: 'draft', is_featured: false,
   category_ids: [] as number[], variants: [blankVariant()],
 })
 const images = ref<ProductImage[]>([])
@@ -45,7 +41,7 @@ const categories = ref<Category[]>([])
 
 function fill(p: Product) {
   Object.assign(form, {
-    name: p.name, tagline: p.tagline ?? '', description: p.description, status: p.status, model_key: p.model_key ?? '',
+    name: p.name, tagline: p.tagline ?? '', description: p.description, status: p.status,
     is_featured: p.is_featured, category_ids: p.categories.map((c) => c.id),
     variants: p.variants.map((v) => ({
       key: nextKey++, id: v.id, sku: v.sku, color_name: v.color_name ?? '', color_hex: v.color_hex ?? '#2dc9b5',
@@ -67,12 +63,10 @@ const { data, problem, loading, reload } = useResource(async () => {
 
 const saving = useAction()
 const errors = computed(() => saving.problem.value?.fields ?? {})
-const previewColor = computed(() => form.variants[0]?.color_hex)
 
 async function save() {
   const body = {
     ...form,
-    model_key: form.model_key || null,
     variants: form.variants.map(({ price, id, stock, ...v }) => ({
       sku: v.sku, color_name: v.color_name, size: v.size, id, price_cents: Math.round(Number(price) * 100), color_hex: v.color_name ? v.color_hex : null,
       ...(id ? {} : { stock: Number(stock) || 0 }),
@@ -178,10 +172,6 @@ async function remove() {
           <ProblemNote :problem="saving.problem.value" />
           <button class="btn btn-main" :disabled="saving.busy.value">Save product</button>
           <button v-if="!isNew" type="button" class="link justify-self-center text-[15px] hover:text-lagoon" @click="remove">{{ confirming ? 'Click again to delete' : 'Delete product' }}</button>
-        </section>
-        <section class="card p-6">
-          <FormField v-model="form.model_key" label="3D model" hint="Without a model, the store shows your photos." :options="[{ value: '', label: 'None' }, ...MODELS.map((m) => ({ value: m, label: capitalize(m) }))]" />
-          <div v-if="form.model_key" class="mt-4 overflow-hidden rounded-2xl bg-mist"><ProductThumb :key="form.model_key" :model-key="form.model_key" :color="previewColor" name="Preview" /></div>
         </section>
       </div>
     </form>

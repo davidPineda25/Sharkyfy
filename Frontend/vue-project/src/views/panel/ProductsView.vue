@@ -5,7 +5,7 @@ import { usePanelList } from '@/composables/usePanelList'
 import { money } from '@/utils/format'
 import PanelHeader from '@/components/panel/PanelHeader.vue'
 import PanelTable from '@/components/panel/PanelTable.vue'
-import ProductThumb from '@/components/product/ProductThumb.vue'
+import ProductPhoto from '@/components/product/ProductPhoto.vue'
 import StatusTag from '@/components/ui/StatusTag.vue'
 
 const { data, problem, loading, reload, search, filter, goTo } = usePanelList<ProductSummary>('/admin/products')
@@ -21,7 +21,7 @@ const status = filter('status')
   <PanelTable :list="data" :loading="loading" :problem="problem" empty="No products match." :columns="['Product', 'Categories', 'Price', 'Stock', 'Status']" @retry="reload" @go="goTo">
     <template #row="{ item: p }">
       <tr>
-        <td><RouterLink class="flex min-w-56 items-center gap-3 font-semibold hover:text-lagoon" :to="{ name: 'panel-product', params: { id: p.id } }"><span class="w-14 shrink-0 overflow-hidden rounded-lg text-[0]" :style="{ backgroundColor: p.categories[0]?.color_hex ?? '#effaf8' }"><ProductThumb :model-key="p.model_key" :color="p.colors[0]?.hex" :image="p.image" :name="p.name" /></span>{{ p.name }}</RouterLink></td>
+        <td><RouterLink class="flex min-w-56 items-center gap-3 font-semibold hover:text-lagoon" :to="{ name: 'panel-product', params: { id: p.id } }"><span class="tile w-14 shrink-0 rounded-lg! p-1"><ProductPhoto :src="p.image" /></span>{{ p.name }}</RouterLink></td>
         <td>{{ p.categories.map((c) => c.name).join(', ') || 'None' }}</td>
         <td class="whitespace-nowrap tabular-nums">{{ money(p.min_price_cents) }}</td>
         <td class="tabular-nums" :class="{ 'font-semibold text-ink': !p.stock }">{{ p.stock }}</td>

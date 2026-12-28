@@ -7,7 +7,7 @@ import { useToasts } from '@/stores/toasts'
 import { date } from '@/utils/format'
 import PanelHeader from '@/components/panel/PanelHeader.vue'
 import PanelTable from '@/components/panel/PanelTable.vue'
-import RatingFins from '@/components/ui/RatingFins.vue'
+import StarRating from '@/components/ui/StarRating.vue'
 
 type Row = Review & { product_name: string; product_slug: string; is_visible: boolean }
 
@@ -31,7 +31,7 @@ async function toggle(review: Row) {
   <PanelTable :list="data" :loading="loading" :problem="problem" empty="No reviews here." :columns="['Review', 'Product', 'Date', '']" @retry="reload" @go="goTo">
     <template #row="{ item: r }">
       <tr :class="{ 'text-ink-soft': !r.is_visible }">
-        <td class="max-w-xl min-w-72"><p class="flex items-center gap-2 font-semibold"><RatingFins :rating="r.rating" />{{ r.author }}<span v-if="!r.is_visible" class="rounded-full bg-line px-2.5 text-sm">Hidden</span></p><p class="mt-1">{{ r.body }}</p></td>
+        <td class="max-w-xl min-w-72"><p class="flex items-center gap-2 font-semibold"><StarRating :rating="r.rating" />{{ r.author }}<span v-if="!r.is_visible" class="rounded-full bg-line px-2.5 text-sm">Hidden</span></p><p class="mt-1">{{ r.body }}</p></td>
         <td><RouterLink class="link" :to="{ name: 'product', params: { slug: r.product_slug } }">{{ r.product_name }}</RouterLink></td>
         <td class="whitespace-nowrap">{{ date(r.created_at) }}</td>
         <td class="text-right"><button class="btn btn-line btn-sm" @click="toggle(r)">{{ r.is_visible ? 'Hide' : 'Show' }}</button></td>

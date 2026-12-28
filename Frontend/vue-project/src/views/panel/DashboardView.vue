@@ -5,7 +5,7 @@ import { useResource } from '@/composables/useResource'
 import { useAuthStore } from '@/stores/auth'
 import { money, plural } from '@/utils/format'
 import PanelHeader from '@/components/panel/PanelHeader.vue'
-import RatingFins from '@/components/ui/RatingFins.vue'
+import StarRating from '@/components/ui/StarRating.vue'
 import ResourceState from '@/components/ui/ResourceState.vue'
 import SalesChart from '@/components/panel/SalesChart.vue'
 import StatusTag from '@/components/ui/StatusTag.vue'
@@ -53,7 +53,7 @@ const { data, problem, loading, reload } = useResource(() => getData<Summary>('/
       <section class="card p-6">
         <h2 class="mb-4 text-lg">Latest reviews</h2>
         <p v-if="!data.latest_reviews.length" class="text-ink-soft">No reviews yet.</p>
-        <ul class="grid gap-4"><li v-for="r in data.latest_reviews" :key="r.id"><p class="flex flex-wrap items-center gap-2 font-semibold"><RatingFins :rating="r.rating" />{{ r.product }}</p><p class="line-clamp-2 text-[15px]">{{ r.body }}</p></li></ul>
+        <ul class="grid gap-4"><li v-for="r in data.latest_reviews" :key="r.id"><p class="flex flex-wrap items-center gap-2 font-semibold"><StarRating :rating="r.rating" />{{ r.product }}</p><p class="line-clamp-2 text-[15px]">{{ r.body }}</p></li></ul>
       </section>
     </div>
   </ResourceState>

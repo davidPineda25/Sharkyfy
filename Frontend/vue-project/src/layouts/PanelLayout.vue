@@ -4,8 +4,8 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import panelRoutes from '@/router/routes/panel'
 import { useAuthStore } from '@/stores/auth'
 import { capitalize } from '@/utils/format'
+import BrandLogo from '@/components/layout/BrandLogo.vue'
 import IconGlyph from '@/components/ui/IconGlyph.vue'
-import SharkFin from '@/components/ui/SharkFin.vue'
 
 const auth = useAuthStore()
 const route = useRoute()
@@ -29,7 +29,7 @@ async function logOut() {
   <div class="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
     <aside class="bg-abyss text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
       <div class="flex h-16 items-center justify-between px-5 lg:h-20">
-        <RouterLink to="/panel" class="flex items-center gap-2 font-display text-xl font-black text-foam"><SharkFin class="h-5 w-6" />Sharkyfy</RouterLink>
+        <RouterLink to="/panel" aria-label="Panel, overview"><BrandLogo class="[--logo-a:var(--color-foam)] [--logo-b:#fff]" /></RouterLink>
         <button class="p-2 lg:hidden" aria-label="Menu" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen"><IconGlyph :name="menuOpen ? 'close' : 'menu'" /></button>
       </div>
       <nav class="gap-1 px-3 pb-4 lg:grid" :class="menuOpen ? 'grid' : 'hidden'" aria-label="Panel">

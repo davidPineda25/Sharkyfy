@@ -43,7 +43,7 @@ const refund = () => (confirmingRefund.value ? act(() => api.post(`/admin/orders
   <ResourceState :loading="loading" :problem="problem" :has-data="!!order" @retry="reload">
     <div v-if="order" class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <div class="grid gap-6">
-        <section class="card p-6"><h2 class="text-lg">Products</h2><OrderLines :items="order.items" /><OrderTotals class="mt-4 sm:ml-auto sm:w-80" :subtotal="order.subtotal_cents" :shipping="order.shipping_cents" :total="order.total_cents" /></section>
+        <section class="card p-6"><h2 class="text-lg">Products</h2><OrderLines :items="order.items" /><OrderTotals class="mt-4 sm:ml-auto sm:w-80" :subtotal="order.subtotal_cents" :discount="order.discount_cents" :coupon="order.coupon_code" :shipping="order.shipping_cents" :total="order.total_cents" /></section>
         <section class="card p-6">
           <h2 class="mb-3 text-lg">Payment attempts</h2>
           <p v-if="!order.payments.length" class="text-ink-soft">None yet.</p>

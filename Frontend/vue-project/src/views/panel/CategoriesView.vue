@@ -53,7 +53,7 @@ async function remove(category: Category) {
   <ResourceState :loading="loading" :problem="problem" :has-data="!!data" :empty="!data?.length" @retry="reload">
     <template #empty><p>Create the first category to publish products.</p></template>
     <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <li v-for="c in data" :key="c.id" class="flex min-h-52 flex-col rounded-3xl p-6" :style="{ backgroundColor: c.color_hex }">
+      <li v-for="c in data" :key="c.id" class="flex min-h-52 flex-col rounded-2xl p-6" :style="{ backgroundColor: c.color_hex }">
         <h2 class="text-2xl">{{ c.name }}</h2>
         <p class="mt-2 text-[15px]">{{ c.description }}</p>
         <p class="mt-auto pt-4 font-semibold">{{ plural(c.products_count ?? 0, 'product') }}{{ c.is_active ? '' : ', hidden' }}</p>
@@ -66,7 +66,7 @@ async function remove(category: Category) {
       <FormField v-model="form.name" label="Name" required maxlength="80" :error="saving.problem.value?.fields.name" />
       <FormField v-model="form.description" label="Description" maxlength="255" :error="saving.problem.value?.fields.description" />
       <div class="grid grid-cols-2 gap-5">
-        <FormField v-model="form.color_hex" label="Background color" type="color" hint="Pick a light one: the text on it is dark." class="p-1!" />
+        <FormField v-model="form.color_hex" label="Background color" type="color" hint="Pick a light one: the text on it is dark." class="[&_input]:p-1!" />
         <FormField v-model.number="form.position" label="Order in the menu" type="number" min="0" max="999" :error="saving.problem.value?.fields.position" />
       </div>
       <label class="flex cursor-pointer items-center gap-2.5 font-semibold"><input v-model="form.is_active" type="checkbox" class="size-5 accent-lagoon" />Show in the store</label>
