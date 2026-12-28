@@ -1,7 +1,11 @@
 # Sharkyfy storefront
 
-Vue 3, TypeScript, Tailwind 4 and Three.js. See the [main README](../../README.md) to run the whole project.
+Vue 3, TypeScript and Tailwind 4. See the [main README](../../README.md) to run the whole project.
 
-- `src/three`: 3D models, the hero shark, the product viewer and the shared thumbnail renderer.
 - `src/router/routes`: one file per feature, loaded automatically.
-- `src/styles/main.css`: colors, type and shared classes.
+- `src/config`: menus, help center questions and support topics.
+- `src/components/layout`: header, department menu, phone navigation and footer.
+- `src/directives/reveal.ts`: `v-reveal`, which shows a section with a soft rise when it enters the screen.
+- `src/styles/main.css`: colors, type, transitions and shared classes.
+
+Set `VUE_DEVTOOLS=1` in `.env` to turn on the Vue DevTools button.

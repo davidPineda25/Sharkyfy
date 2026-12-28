@@ -1,9 +1,9 @@
 # Sharkyfy
 
-An online store where every product is a 3D object the customer can turn and recolor before buying it.
+An online store for home, fashion, tech and outdoor products, with an admin panel.
 
 - `Backend/laravel`: REST API. Laravel 12, Sanctum tokens, Spatie permissions, MySQL.
-- `Frontend/vue-project`: storefront and admin panel. Vue 3, TypeScript, Tailwind 4, Three.js.
+- `Frontend/vue-project`: storefront and admin panel. Vue 3, TypeScript, Tailwind 4.
 
 ## Run it locally
 
@@ -22,7 +22,7 @@ Then open http://localhost:5173. Demo accounts, all with the password `sharky123
 | Email | Role |
 |---|---|
 | admin@sharkyfy.test | Admin: everything |
-| editor@sharkyfy.test | Editor: catalog, stock, reviews, and orders without changing them |
+| editor@sharkyfy.test | Editor: catalog, stock, reviews, support, and orders without changing them |
 | customer@sharkyfy.test | Customer |
 
 To start again with fresh demo data: `php artisan migrate:fresh --seed` inside `Backend/laravel`.
@@ -58,10 +58,16 @@ Tests use an in-memory SQLite database (`pdo_sqlite`), so they never touch your 
 `App\Domain\Payment\PaymentGateway` for the chosen provider and register it in `OrderServiceProvider`. Providers
 that confirm later through a webhook also need an endpoint that settles the pending payment.
 
-## 3D models
+## Demo catalog
 
-Models are built with code in `Frontend/vue-project/src/three/models.ts`. To add one, write a builder, add it to
-`BUILDERS`, and add its key to `MODELS` in `ProductEditView.vue`. Products without a model show their photos.
+157 products in 13 categories, with real photos under an open license (CC BY 4.0). The credit has to stay visible: the store
+shows it at `/legal/photo-credits`, and [docs/PHOTO_CREDITS.md](docs/PHOTO_CREDITS.md) explains it. Products, prices, reviews
+and orders are examples. Outside the local environment none of them are loaded.
+
+The help texts are in `Frontend/vue-project/src/config/help.ts` and the policies in `src/views/LegalView.vue`. Both are starting
+texts: review them before selling for real.
+
+The coupon announced at the top of the store is `STORE_WELCOME_COUPON` in `Backend/laravel/.env`.
 
 ## Going to production
 

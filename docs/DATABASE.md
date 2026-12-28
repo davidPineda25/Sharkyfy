@@ -15,7 +15,13 @@ erDiagram
   order_items }o--|| product_variants : "refers to"
   orders ||--o{ payments : "paid by"
   orders ||--o{ order_status_changes : tracks
+  users }o--o{ products : "wishlist_items"
+  users |o--o{ support_tickets : opens
+  orders |o--o{ support_tickets : "is about"
+  support_tickets ||--|{ support_messages : contains
 ```
+
+`coupons` and `newsletter_subscribers` stand alone: an order copies the coupon code and the discount.
 
 Roles and permissions use the Spatie tables (`roles`, `permissions`, `model_has_roles`...).
 
@@ -56,4 +62,6 @@ The new tables replace the first ones and follow the Laravel convention, English
 - **Orders copy the name, price and address.** Editing the catalog never changes a past purchase.
 - **Products are soft-deleted.** The database refuses to erase one that was sold.
 - **Stock only changes through `stock_movements`,** which records who, why and for which order.
+- **A sale price is a fact, not a flag.** `product_variants.compare_at_cents` keeps the previous price, and the store shows a discount only when it is higher.
+- **A photo can belong to a color** (`product_images.color_name`), so the gallery follows the color the shopper picks.
 - **One review per customer and product.** A second one replaces the first.

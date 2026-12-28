@@ -7,17 +7,23 @@ Answers come as `{ "data": ... }`. Lists add `meta` (`total`, `page`, `per_page`
 | Method and path | Who | What |
 |---|---|---|
 | GET `/categories` | anyone | Active categories |
-| GET `/products` | anyone | `search`, `category`, `min_cents`, `max_cents`, `in_stock`, `featured`, `sort`, `page`, `per_page` |
+| GET `/products` | anyone | `search`, `category`, `min_cents`, `max_cents`, `in_stock`, `featured`, `department`, `on_sale`, `min_rating`, `slugs`, `sort` (`featured`, `newest`, `best_selling`, `price_asc`, `price_desc`, `rating`), `page`, `per_page` |
+| GET `/store` | anyone | Shipping prices and the welcome coupon |
 | GET `/products/{slug}` | anyone | Product with variants and images |
 | GET `/products/{slug}/reviews` | anyone | Visible reviews |
-| POST `/cart/quote` | anyone | Current prices, shipping and stock problems for `items[]` |
+| POST `/cart/quote` | anyone | Current prices, shipping and stock problems for `items[]`, with an optional `coupon` |
+| POST `/orders/track` | anyone | Progress of an order, from its `number` and `email` |
+| POST `/support/tickets` | anyone | Starts a conversation with support |
+| POST `/newsletter` | anyone | Subscribes an `email` |
 | POST `/auth/register`, `/auth/login` | anyone | Returns a token |
 | POST `/auth/logout` | signed in | Ends this session |
 | GET, PUT `/me` and PUT `/me/password` | signed in | Profile |
 | GET, POST `/addresses` and PUT, DELETE `/addresses/{id}` | signed in | Own addresses |
 | POST `/products/{slug}/reviews`, DELETE `/reviews/{id}` | signed in | Own review |
-| GET, POST `/orders` and GET `/orders/{number}` | signed in | Own orders. POST reserves stock |
+| GET, POST `/orders` and GET `/orders/{number}` | signed in | Own orders. POST reserves stock and accepts a `coupon` |
 | POST `/orders/{number}/pay`, `/orders/{number}/cancel` | signed in | Own unpaid order |
+| GET, POST `/wishlist` and DELETE `/wishlist/{slug}` | signed in | Saved products. POST adds `slugs[]` |
+| GET `/support/tickets`, `/support/tickets/{number}` and POST `.../messages` | signed in | Own conversations |
 | GET `/admin/dashboard` | `panel.view` | Last 14 days |
 | `/admin/products`, `/admin/categories` | `catalog.manage` | Create, edit, delete, upload photos |
 | `/admin/inventory`, `/admin/inventory/{variant}/movements` | `stock.manage` | Stock and its history |
@@ -26,4 +32,6 @@ Answers come as `{ "data": ... }`. Lists add `meta` (`total`, `page`, `per_page`
 | POST `/admin/orders/{number}/refund` | `payments.refund` | Refund |
 | GET `/admin/payments` | `payments.view` | All payment attempts |
 | GET `/admin/reviews`, PUT `/admin/reviews/{id}/visibility` | `reviews.moderate` | Hide or show |
+| `/admin/coupons` | `coupons.manage` | Create, edit, delete |
+| `/admin/support/tickets`, POST `.../{number}/messages`, POST `.../{number}/close` | `support.manage` | Answer and close conversations |
 | GET `/admin/users`, PUT `/admin/users/{id}/access` | `users.manage` | Role and access |
