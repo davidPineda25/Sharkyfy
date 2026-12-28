@@ -2,39 +2,13 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Sharkyfy: setup",
-            "detail": "Run once. Installs dependencies and creates the MySQL database.",
-            "type": "process",
-            "command": "powershell",
-            "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/setup.ps1"],
-            "presentation": { "panel": "dedicated", "reveal": "always" },
-            "problemMatcher": []
-        },
-        {
-            "label": "Sharkyfy: backend",
-            "detail": "Laravel API on http://localhost:8000",
-            "type": "process",
-            "command": "powershell",
-            "args": ["-ExecutionPolicy", "Bypass", "-Command", ". ../../scripts/laragon.ps1; php artisan serve --port=8000"],
-            "options": { "cwd": "${workspaceFolder}/Backend/laravel" },
-            "presentation": { "panel": "dedicated", "reveal": "always", "group": "sharkyfy" },
-            "problemMatcher": []
-        },
-        {
-            "label": "Sharkyfy: frontend",
-            "detail": "Vue store on http://localhost:5173",
-            "type": "process",
-            "command": "powershell",
-            "args": ["-ExecutionPolicy", "Bypass", "-Command", ". ../../scripts/laragon.ps1; npm run dev"],
-            "options": { "cwd": "${workspaceFolder}/Frontend/vue-project" },
-            "presentation": { "panel": "dedicated", "reveal": "always", "group": "sharkyfy" },
-            "problemMatcher": []
-        },
-        {
             "label": "Sharkyfy: start",
-            "detail": "Backend and frontend side by side",
-            "dependsOn": ["Sharkyfy: backend", "Sharkyfy: frontend"],
+            "detail": "Prepares the database if needed, then starts the API and the store",
+            "type": "process",
+            "command": "node",
+            "args": ["${workspaceFolder}/scripts/start.mjs"],
             "group": { "kind": "build", "isDefault": true },
+            "presentation": { "panel": "dedicated", "reveal": "always" },
             "problemMatcher": []
         }
     ]

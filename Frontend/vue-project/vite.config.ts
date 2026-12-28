@@ -1,6 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
 
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type ProxyOptions } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
@@ -8,7 +8,17 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const target = loadEnv(mode, process.cwd(), '').API_PROXY_TARGET || 'http://127.0.0.1:8000'
-  const proxy = { '/api': target, '/storage': target }
+  const forward: ProxyOptions = {
+    target,
+    configure: (proxy) => {
+      // Tells the store that the API is down, instead of the empty error Vite sends.
+      proxy.on('error', (_error, _request, response) => {
+        if (!('writeHead' in response) || response.headersSent) return
+        response.writeHead(503, { 'Content-Type': 'application/json' }).end('{"message":"The API is not running."}')
+      })
+    },
+  }
+  const proxy = { '/api': forward, '/storage': forward }
 
   return {
     plugins: [vue(), tailwindcss(), vueDevTools()],
