@@ -42,14 +42,16 @@ export const getPage = async <T>(url: string, params?: object) =>
 export interface Problem {
   message: string
   status?: number
+  /** The server could not be reached, so trying again later makes sense. */
+  isOffline?: boolean
   /** Validation messages by field name. */
   fields: Record<string, string>
 }
 
 export function toProblem(error: unknown): Problem {
   if (!isAxiosError(error)) return { message: 'Something went wrong. Try again.', fields: {} }
-  if (!error.response) {
-    return { message: 'The store server is not responding. Check that it is running and try again.', fields: {} }
+  if (!error.response || [502, 503, 504].includes(error.response.status)) {
+    return { message: 'We cannot reach the store right now.', isOffline: true, fields: {} }
   }
   const { status, data } = error.response
   const fields = Object.fromEntries(
