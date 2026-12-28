@@ -1,8 +1,17 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\CatalogServiceProvider;
+use App\Providers\DashboardServiceProvider;
+use App\Providers\OrderServiceProvider;
+use App\Providers\ReviewServiceProvider;
+use App\Providers\UserServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\CatalogServiceProvider::class,
-    App\Providers\UserServiceProvider::class,
-    App\Providers\OrderServiceProvider::class,
+    AppServiceProvider::class,
+    CatalogServiceProvider::class,
+    UserServiceProvider::class,
+    ReviewServiceProvider::class,
+    OrderServiceProvider::class,
+    DashboardServiceProvider::class,
 ];
