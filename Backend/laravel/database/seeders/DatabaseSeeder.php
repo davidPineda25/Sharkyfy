@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
 
         // Demo data never reaches a real environment.
         if (app()->isLocal()) {
-            $this->call([DemoCatalogSeeder::class]);
+            $this->call([DemoUserSeeder::class, DemoCatalogSeeder::class]);
         }
     }
 }
