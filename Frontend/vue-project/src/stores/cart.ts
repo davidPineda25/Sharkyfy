@@ -2,6 +2,8 @@ import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { api, toProblem } from '@/api/client'
 import type { Product, Quote, Variant } from '@/api/types'
+import { photoOf } from '@/utils/product'
+import { readList, saveList } from '@/utils/storage'
 
 export interface CartItem {
   variantId: number
@@ -10,24 +12,16 @@ export interface CartItem {
   name: string
   slug: string
   label: string
-  modelKey: string | null
-  color: string | null
   image: string | null
 }
 
-const STORAGE_KEY = 'sharkyfy.cart'
-
-function restore(): CartItem[] {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-    return Array.isArray(saved) ? saved : []
-  } catch {
-    return []
-  }
-}
+const STORAGE_KEY = 'sharkyfy.bag'
+const COUPON_KEY = 'sharkyfy.coupon'
+localStorage.removeItem('sharkyfy.cart') // Held products of the first demo catalog, which are gone.
 
 export const useCartStore = defineStore('cart', () => {
-  const items = ref<CartItem[]>(restore())
+  const items = ref<CartItem[]>(readList(STORAGE_KEY))
+  const coupon = ref(localStorage.getItem(COUPON_KEY) ?? '')
   const quote = ref<Quote | null>(null)
   const problem = ref<string | null>(null)
   const quoting = ref(false)
@@ -46,7 +40,7 @@ export const useCartStore = defineStore('cart', () => {
     }
     quoting.value = true
     try {
-      const { data } = await api.post<{ data: Quote }>('/cart/quote', { items: payload.value })
+      const { data } = await api.post<{ data: Quote }>('/cart/quote', { items: payload.value, coupon: coupon.value || undefined })
       if (request !== latest) return
       quote.value = data.data
       problem.value = null
@@ -60,7 +54,7 @@ export const useCartStore = defineStore('cart', () => {
   watch(
     items,
     (value) => {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+      saveList(STORAGE_KEY, value)
       void refresh()
     },
     { deep: true },
@@ -77,9 +71,7 @@ export const useCartStore = defineStore('cart', () => {
         name: product.name,
         slug: product.slug,
         label: [variant.color_name, variant.size].filter(Boolean).join(' / '),
-        modelKey: product.model_key,
-        color: variant.color_hex,
-        image: product.image,
+        image: photoOf(product, variant.color_name),
       })
     }
     isOpen.value = true
@@ -94,9 +86,17 @@ export const useCartStore = defineStore('cart', () => {
     items.value = items.value.filter((i) => i.variantId !== variantId)
   }
 
-  function clear() {
-    items.value = []
+  function useCoupon(code: string) {
+    coupon.value = code.trim().toUpperCase()
+    localStorage.setItem(COUPON_KEY, coupon.value)
+    return refresh()
   }
 
-  return { items, quote, problem, quoting, isOpen, count, payload, lineOf, refresh, add, setQuantity, remove, clear }
+  function clear() {
+    items.value = []
+    coupon.value = ''
+    localStorage.removeItem(COUPON_KEY)
+  }
+
+  return { items, coupon, quote, problem, quoting, isOpen, count, payload, lineOf, refresh, add, setQuantity, remove, useCoupon, clear }
 })
