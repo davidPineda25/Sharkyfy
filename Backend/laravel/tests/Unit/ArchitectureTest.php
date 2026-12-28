@@ -12,7 +12,17 @@ class ArchitectureTest extends TestCase
         $this->assertImportsOnly('Domain', ['App\Domain\\']);
     }
 
+    public function test_application_depends_only_on_domain(): void
+    {
+        $this->assertImportsOnly('Application', ['App\Domain\\', 'App\Application\\']);
+    }
 
+    public function test_http_never_touches_eloquent_models(): void
+    {
+        foreach ($this->importsIn('Http') as [$file, $import]) {
+            $this->assertStringStartsNotWith('App\Infrastructure\\', $import, "{$file} imports {$import}");
+        }
+    }
 
     /** @param list<string> $allowed */
     private function assertImportsOnly(string $layer, array $allowed): void
