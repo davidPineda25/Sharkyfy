@@ -7,17 +7,15 @@ An online store where every product is a 3D object the customer can turn and rec
 
 ## Run it locally
 
-You need MySQL 8 running, PHP 8.2+ (with `pdo_mysql`, `mbstring`, `openssl`, `curl` and `fileinfo`), Composer, and Node 22.12+.
-The setup creates the `dbecommerce` database with the account `root` and no password, which is Laragon's default.
-For another account, copy `Backend/laravel/.env.example` to `.env`, change the `DB_` values and run
-`php artisan key:generate` before the setup.
+You need MySQL 8 running (in Laragon, **Start All**), PHP 8.2+, Composer and Node 22.12+. Then use any of these:
 
-| | Windows (PowerShell) | macOS / Linux |
-|---|---|---|
-| Once | `powershell -ExecutionPolicy Bypass -File .\setup.ps1` | `./setup.sh` |
-| Every time | `powershell -ExecutionPolicy Bypass -File .\start.ps1` | `./start.sh` |
+- `start.cmd` on Windows, or `./start.sh` on macOS and Linux
+- `npm run dev` inside `Frontend/vue-project`
+- `Ctrl+Shift+B` in VS Code, with this folder open
 
-In VS Code, `Ctrl+Shift+B` starts both services (`.vscode/tasks.json`).
+All of them run `scripts/start.mjs`. It installs what is missing, creates `.env` and the `dbecommerce` database with demo data
+the first time, and starts the API and the storefront together. It finds the PHP and Composer that come with Laragon even when
+they are not in PATH. It connects as `root` without a password: change the `DB_` values in `Backend/laravel/.env` for another account.
 
 Then open http://localhost:5173. Demo accounts, all with the password `sharky123`:
 
