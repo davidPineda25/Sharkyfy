@@ -29,6 +29,8 @@ export default defineConfig(({ mode }) => {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
+    // Found before the first visit, so opening the login never reloads the page to prepare them.
+    optimizeDeps: { include: ['gsap', 'three'] },
     server: { port: 5173, strictPort: true, proxy },
     preview: { port: 5173, proxy },
   }
