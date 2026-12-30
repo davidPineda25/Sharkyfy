@@ -86,45 +86,47 @@ async function submit() {
 </script>
 
 <template>
-  <section class="auth">
-    <div class="scene">
-      <RibbonStage ref="stage" :pose="pose" />
-      <div class="relative hidden h-full flex-col justify-end gap-6 p-10 text-white lg:flex xl:p-14">
-        <Transition name="fade" mode="out-in">
-          <p :key="String(isLogin)" class="max-w-md font-display text-3xl leading-tight font-semibold tracking-tight text-balance xl:text-4xl">{{ isLogin ? 'Pick up where you left off.' : 'Your account comes together here.' }}</p>
-        </Transition>
-        <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-medium">
-          <li v-for="perk in perks" :key="perk.text" class="flex items-center gap-2"><IconGlyph :name="perk.icon" class="size-5! text-foam" />{{ perk.text }}</li>
-        </ul>
+  <div class="ground">
+    <section class="auth">
+      <div class="scene">
+        <RibbonStage ref="stage" :pose="pose" />
+        <div class="relative hidden h-full flex-col justify-end gap-6 p-10 text-white lg:flex xl:p-14">
+          <Transition name="fade" mode="out-in">
+            <p :key="String(isLogin)" class="max-w-md font-display text-3xl leading-tight font-semibold tracking-tight text-balance xl:text-4xl">{{ isLogin ? 'Pick up where you left off.' : 'Your account comes together here.' }}</p>
+          </Transition>
+          <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-medium">
+            <li v-for="perk in perks" :key="perk.text" class="flex items-center gap-2"><IconGlyph :name="perk.icon" class="size-5! text-foam" />{{ perk.text }}</li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <div ref="panel" class="panel">
-      <nav data-rise class="switch" :class="{ 'switch-right': !isLogin }" aria-label="Account access">
-        <RouterLink v-for="mode in modes" :key="mode.name" :to="{ name: mode.name, query: route.query }" replace>{{ mode.label }}</RouterLink>
-      </nav>
+      <div ref="panel" class="panel">
+        <nav data-rise class="switch" :class="{ 'switch-right': !isLogin }" aria-label="Account access">
+          <RouterLink v-for="mode in modes" :key="mode.name" :to="{ name: mode.name, query: route.query }" replace>{{ mode.label }}</RouterLink>
+        </nav>
 
-      <h1 data-rise data-swap class="mt-7 text-3xl sm:text-4xl">{{ isLogin ? 'Welcome back' : 'Create your account' }}</h1>
-      <p data-rise data-swap class="mt-3 mb-7 text-ink-soft">{{ isLogin ? 'Use the email and password of your account.' : 'Three details and it is ready.' }}</p>
+        <h1 data-rise data-swap class="mt-7 text-3xl sm:text-4xl">{{ isLogin ? 'Welcome back' : 'Create your account' }}</h1>
+        <p data-rise data-swap class="mt-3 mb-7 text-ink-soft">{{ isLogin ? 'Use the email and password of your account.' : 'Three details and it is ready.' }}</p>
 
-      <form class="grid gap-4" @submit.prevent="submit">
-        <AuthField v-if="!isLogin" v-model="form.name" label="Name" icon="user" autocomplete="name" maxlength="120" required :valid="valid.name" :error="problem?.fields.name" />
-        <AuthField v-model="form.email" label="Email" icon="mail" type="email" autocomplete="email" required :valid="valid.email" :error="problem?.fields.email" />
-        <AuthField :key="String(isLogin)" v-model="form.password" label="Password" icon="lock" type="password" :autocomplete="isLogin ? 'current-password' : 'new-password'" required :minlength="isLogin ? undefined : 8" :error="problem?.fields.password" @secret="secret = $event" />
-        <PasswordRules v-if="!isLogin" data-swap :password="form.password" />
-        <ProblemNote :problem="problem" />
-        <button data-rise class="btn btn-main group mt-1 min-h-14! rounded-[0.875rem]!" :disabled="busy">
-          <template v-if="welcome"><IconGlyph name="check" class="text-foam" />You are in</template>
-          <template v-else>{{ isLogin ? 'Log in' : 'Create account' }}<IconGlyph name="arrow" class="size-5! transition-transform group-hover:translate-x-1" /></template>
-        </button>
-      </form>
+        <form class="grid gap-4" @submit.prevent="submit">
+          <AuthField v-if="!isLogin" v-model="form.name" label="Name" icon="user" autocomplete="name" maxlength="120" required :valid="valid.name" :error="problem?.fields.name" />
+          <AuthField v-model="form.email" label="Email" icon="mail" type="email" autocomplete="email" required :valid="valid.email" :error="problem?.fields.email" />
+          <AuthField :key="String(isLogin)" v-model="form.password" label="Password" icon="lock" type="password" :autocomplete="isLogin ? 'current-password' : 'new-password'" required :minlength="isLogin ? undefined : 8" :error="problem?.fields.password" @secret="secret = $event" />
+          <PasswordRules v-if="!isLogin" data-swap :password="form.password" />
+          <ProblemNote :problem="problem" />
+          <button data-rise class="btn btn-main group mt-1 min-h-14! rounded-[0.875rem]!" :disabled="busy">
+            <template v-if="welcome"><IconGlyph name="check" class="text-foam" />You are in</template>
+            <template v-else>{{ isLogin ? 'Log in' : 'Create account' }}<IconGlyph name="arrow" class="size-5! transition-transform group-hover:translate-x-1" /></template>
+          </button>
+        </form>
 
-      <p data-rise class="mt-7 text-[15px] text-ink-soft">
-        <template v-if="isLogin">Bought without an account? <RouterLink class="link text-ink" :to="{ name: 'track' }">Track your order</RouterLink></template>
-        <template v-else>By creating an account, the <RouterLink class="link text-ink" to="/legal/terms">terms</RouterLink> and <RouterLink class="link text-ink" to="/legal/privacy">privacy policy</RouterLink> apply.</template>
-      </p>
-    </div>
-  </section>
+        <p data-rise class="mt-7 text-[15px] text-ink-soft">
+          <template v-if="isLogin">Bought without an account? <RouterLink class="link text-ink" :to="{ name: 'track' }">Track your order</RouterLink></template>
+          <template v-else>By creating an account, the <RouterLink class="link text-ink" to="/legal/terms">terms</RouterLink> and <RouterLink class="link text-ink" to="/legal/privacy">privacy policy</RouterLink> apply.</template>
+        </p>
+      </div>
+    </section>
+  </div>
 </template>
 
 <style scoped>
@@ -143,10 +145,22 @@ async function submit() {
   margin-inline: auto;
   padding: 1.5rem 1rem 4rem;
 }
+/* One centered card, as wide as the rest of the store, whatever the width of the screen. */
 @media (min-width: 64rem) {
+  .ground {
+    padding: 3rem 2.5rem 4rem;
+    background: var(--color-mist);
+  }
   .auth {
-    grid-template-columns: 1.15fr 1fr;
-    min-height: 47rem;
+    grid-template-columns: 1.1fr 1fr;
+    max-width: 75rem;
+    min-height: 45rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: white;
+    box-shadow: var(--shadow-lift);
   }
   .scene {
     height: auto;
