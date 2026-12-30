@@ -1,4 +1,3 @@
-import { gsap } from 'gsap'
 import {
   AmbientLight,
   BackSide,
@@ -25,17 +24,11 @@ import {
   WebGLRenderer,
   type Material,
 } from 'three'
+import { createRibbonMotion, stageDistance, type RibbonFrame } from './ribbonMotion'
 
 const COLORS = { ink: '#04384a', abyss: '#06526a', lagoon: '#0e6f80', reef: '#23aea7', tide: '#2dc9b5', foam: '#3cf8d5' }
 const DEPTH = 3
 const ECHOES = 5
-
-export interface RibbonPose {
-  /** 0 keeps the two ribbons apart, 1 joins them into the brand mark. */
-  joined: number
-  /** Turns the mark away, used while a hidden password is being typed. */
-  away: boolean
-}
 
 /** Upper ribbon of the logo in the same units as BrandLogo.vue, centered on the origin. The lower one is this shape turned 180°. */
 function ribbonShape() {
@@ -168,34 +161,19 @@ export function createRibbonScene(canvas: HTMLCanvasElement, calm: boolean) {
   const { sea, uniforms } = pointSea()
   scene.add(sea)
 
-  const state = { joined: 1, turn: 0, spin: 0, shake: 0, zoom: 1 }
-  const pointer = { x: 0, y: 0 }
-  const follow = { x: 0, y: 0 }
-  let elapsed = 0
-  let visible = true
-
-  function draw() {
-    const apart = 1 - state.joined
+  function draw({ elapsed, halves: poses, mark: turn }: RibbonFrame) {
     halves.forEach((half, index) => {
-      const side = index ? -1 : 1
-      half.position.set(side * apart * 5, side * apart * 3.2, side * apart * 4)
-      half.rotation.set(side * apart * 0.35, side * apart * -0.75, side * apart * 0.22)
+      const pose = poses[index]!
+      half.position.set(pose.x, pose.y, pose.z)
+      half.rotation.set(pose.rx, pose.ry, pose.rz)
     })
-    const sway = calm ? 0 : Math.sin(elapsed * 0.55)
-    mark.rotation.set(0.12 - follow.y * 0.22 + sway * 0.03, -0.42 + follow.x * 0.45 + sway * 0.13 + state.turn + state.spin, 0)
-    mark.position.set(state.shake, 1.5 + (calm ? 0 : Math.sin(elapsed * 0.8) * 0.5), 0)
-    mark.scale.setScalar(state.zoom)
+    mark.rotation.set(turn.rx, turn.ry, 0)
+    mark.position.set(turn.x, turn.y, 0)
+    mark.scale.setScalar(turn.scale)
     uniforms.time.value = elapsed
     renderer.render(scene, camera)
   }
-
-  function frame(_time: number, delta: number) {
-    if (!visible || document.hidden) return
-    elapsed += Math.min(delta, 60) / 1000
-    follow.x += (pointer.x - follow.x) * 0.05
-    follow.y += (pointer.y - follow.y) * 0.05
-    draw()
-  }
+  const motion = createRibbonMotion(canvas, calm, draw)
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas
@@ -205,61 +183,27 @@ export function createRibbonScene(canvas: HTMLCanvasElement, calm: boolean) {
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     // A tall stage also holds the headline at the bottom, so the mark moves up and leaves it room.
-    const tall = height > 420
-    camera.position.set(0, 4, Math.max(tall ? 78 : 66, 66 / camera.aspect))
+    const { tall, distance } = stageDistance(width, height)
+    camera.position.set(0, 4, distance)
     camera.lookAt(0, 0, 0)
     if (tall) camera.setViewOffset(width, height, 0, height * 0.1, width, height)
     else camera.clearViewOffset()
     camera.updateProjectionMatrix()
     uniforms.scale.value = ratio
-    draw()
-  }
-
-  function onPointer(event: PointerEvent) {
-    pointer.x = (event.clientX / innerWidth) * 2 - 1
-    pointer.y = 1 - (event.clientY / innerHeight) * 2
+    motion.redraw()
   }
 
   const sizes = new ResizeObserver(resize)
   sizes.observe(canvas)
-  const sight = new IntersectionObserver(([entry]) => (visible = entry?.isIntersecting ?? true))
-  sight.observe(canvas)
-  if (!calm) {
-    addEventListener('pointermove', onPointer, { passive: true })
-    gsap.ticker.add(frame)
-    gsap.from(state, { zoom: 0.7, spin: -1.6, duration: 1.6, ease: 'expo.out' })
-  }
 
   return {
-    pose({ joined, away }: RibbonPose) {
-      const target = { joined, turn: away ? Math.PI * 0.82 : 0 }
-      if (calm) {
-        Object.assign(state, target)
-        draw()
-      } else {
-        gsap.to(state, { ...target, duration: 1.1, ease: 'expo.out', overwrite: 'auto' })
-      }
-    },
-    /** A short shake for a form that was not accepted. */
-    refuse() {
-      if (!calm) gsap.fromTo(state, { shake: -1.4 }, { shake: 0, duration: 0.7, ease: 'elastic.out(1.4, 0.25)' })
-    },
-    /** Joins the mark and gives it one full turn. Resolves when the page can move on. */
-    async celebrate() {
-      if (calm) return
-      await gsap.timeline().to(state, { joined: 1, turn: 0, duration: 0.45, ease: 'expo.out', overwrite: 'auto' }).to(state, { spin: `+=${Math.PI * 2}`, zoom: 1.12, duration: 0.75, ease: 'power3.inOut' }, 0.05)
-    },
+    ...motion,
     dispose() {
-      removeEventListener('pointermove', onPointer)
-      gsap.ticker.remove(frame)
-      gsap.killTweensOf(state)
+      motion.dispose()
       sizes.disconnect()
-      sight.disconnect()
       dispose(scene)
       reflections.dispose()
       renderer.dispose()
     },
   }
 }
-
-export type RibbonScene = ReturnType<typeof createRibbonScene>
