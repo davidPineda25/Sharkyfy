@@ -4,14 +4,14 @@ export default [
   {
     path: '/login',
     name: 'login',
-    component: () => import('@/views/account/LoginView.vue'),
-    meta: { title: 'Log in' },
+    component: () => import('@/views/account/AuthView.vue'),
+    meta: { title: 'Log in', page: 'auth' },
   },
   {
     path: '/register',
     name: 'register',
-    component: () => import('@/views/account/RegisterView.vue'),
-    meta: { title: 'Create account' },
+    component: () => import('@/views/account/AuthView.vue'),
+    meta: { title: 'Create account', page: 'auth' },
   },
   {
     path: '/account',

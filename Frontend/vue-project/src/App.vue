@@ -21,7 +21,7 @@ watch(() => auth.user, (user) => {
   <component :is="layout">
     <RouterView v-slot="{ Component }">
       <Transition name="page" mode="out-in">
-        <div :key="route.meta.keyByPath ? route.path : route.name">
+        <div :key="route.meta.keyByPath ? route.path : (route.meta.page ?? route.name)">
           <component :is="Component" />
         </div>
       </Transition>

@@ -12,6 +12,8 @@ declare module 'vue-router' {
     can?: string
     /** Rebuilds the page when only the URL parameters change. */
     keyByPath?: boolean
+    /** Routes with the same value share one page, which stays on screen between them. */
+    page?: string
   }
 }
 
@@ -30,7 +32,8 @@ export const router = createRouter({
     },
   ],
   async scrollBehavior(to, from, saved) {
-    if (to.path === from.path && !to.hash) return saved ?? undefined
+    const samePage = to.path === from.path || (!!to.meta.page && to.meta.page === from.meta.page)
+    if (samePage && !to.hash) return saved ?? undefined
     // The old page fades out first (see .page-leave-active), so the jump is never seen.
     if (to.path !== from.path) await new Promise((done) => setTimeout(done, 200))
     if (saved) return { ...saved, behavior: 'instant' }
