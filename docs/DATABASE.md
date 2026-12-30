@@ -25,7 +25,7 @@ erDiagram
 
 Roles and permissions use the Spatie tables (`roles`, `permissions`, `model_has_roles`...).
 
-## What was wrong in the first models
+## What changed from the first models
 
 | Problem | Effect | Now |
 |---|---|---|
