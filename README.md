@@ -34,7 +34,7 @@ the catalog, stock, orders, payments and support from one panel, where each pers
 
 - **A login that reacts to the form.** The brand mark is a 3D sculpture made with Three.js and GSAP. While someone signs up,
   its two ribbons start apart and join as each field is completed. It turns its back while a password is being typed, shakes when
-  the form is refused and spins on success. It respects reduced motion and falls back to a flat logo without WebGL.
+  the form is refused and spins on success. It respects reduced motion, and a small 2D canvas renderer takes over when WebGL is off.
 - **Stock that cannot be oversold.** Placing an order reserves its units inside a transaction, and the condition travels with the
   update. Unpaid orders give their units back on a schedule.
 - **Orders that never change afterwards.** Each order keeps its own copy of names, prices, address and coupon, so editing the
