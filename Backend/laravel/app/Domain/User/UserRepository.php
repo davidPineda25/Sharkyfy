@@ -6,6 +6,8 @@ interface UserRepository
 {
     public function find(int $id): ?User;
 
+    public function findByEmail(string $email): ?User;
+
     public function emailExists(string $email, ?int $exceptId = null): bool;
 
     public function register(string $name, string $email, string $plainPassword): User;

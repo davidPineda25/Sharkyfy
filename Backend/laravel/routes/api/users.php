@@ -11,6 +11,9 @@ Route::middleware('throttle:10,1,login')->group(function () {
     Route::post('auth/login', [AuthController::class, 'login']);
 });
 
+Route::post('auth/recovery-code', [AuthController::class, 'sendCode'])->middleware('throttle:recovery');
+Route::post('auth/recover', [AuthController::class, 'recover'])->middleware('throttle:10,1,recover');
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('auth/logout', [AuthController::class, 'logout']);
     Route::get('me', [AccountController::class, 'show']);

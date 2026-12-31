@@ -16,6 +16,9 @@ return [
     // People stay signed in this long.
     'session_days' => (int) env('STORE_SESSION_DAYS', 30),
 
+    // The code that recovers an account works for this long.
+    'recovery_code_minutes' => 10,
+
     // Filesystem disk for product images.
     'media_disk' => env('MEDIA_DISK', 'public'),
 

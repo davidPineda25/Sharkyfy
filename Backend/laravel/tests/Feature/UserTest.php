@@ -4,9 +4,11 @@ namespace Tests\Feature;
 
 use App\Domain\User\Role;
 use App\Http\SessionCookie;
+use App\Infrastructure\Mail\RecoveryCodeMail;
 use App\Infrastructure\Persistence\Eloquent\Models\UserModel;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class UserTest extends StoreTestCase
 {
@@ -130,5 +132,61 @@ class UserTest extends StoreTestCase
 
         $this->deleteJson("/api/v1/addresses/{$second}")->assertNoContent();
         $this->getJson('/api/v1/addresses')->assertJsonPath('data.0.id', $first)->assertJsonPath('data.0.is_default', true);
+    }
+
+    public function test_a_forgotten_password_is_replaced_with_the_code_of_the_email(): void
+    {
+        $user = UserModel::factory()->create(['email' => 'ana@mail.test']);
+        $user->createToken('old phone');
+        $code = $this->requestCode('Ana@Mail.test');
+        $this->assertDatabaseMissing('password_reset_tokens', ['token' => $code]);
+
+        $new = ['email' => 'ana@mail.test', 'code' => $code, 'password' => 'newsecret1'];
+        $this->postJson('/api/v1/auth/recover', ['password' => 'short'] + $new)->assertUnprocessable();
+        $this->postJson('/api/v1/auth/recover', $new)->assertNoContent()->assertCookie(SessionCookie::NAME);
+        $this->assertSame(1, $user->tokens()->count(), 'The other sessions are closed.');
+
+        $this->postJson('/api/v1/auth/recover', $new)->assertUnprocessable();
+        $this->postJson('/api/v1/auth/login', ['email' => 'ana@mail.test', 'password' => 'newsecret1'])->assertNoContent();
+    }
+
+    public function test_a_recovery_code_expires_and_stops_after_five_wrong_guesses(): void
+    {
+        UserModel::factory()->create(['email' => 'ana@mail.test']);
+        $try = fn (string $code) => $this->postJson('/api/v1/auth/recover', ['email' => 'ana@mail.test', 'code' => $code, 'password' => 'newsecret1']);
+
+        $code = $this->requestCode('ana@mail.test');
+        $this->travel(11)->minutes();
+        $try($code)->assertUnprocessable();
+
+        $code = $this->requestCode('ana@mail.test');
+        $wrong = $code === '000000' ? '111111' : '000000';
+        foreach (range(1, 5) as $_) {
+            $try($wrong)->assertUnprocessable();
+        }
+        $try($code)->assertUnprocessable();
+    }
+
+    public function test_asking_for_a_code_does_not_tell_who_has_an_account_and_is_limited(): void
+    {
+        Mail::fake();
+        UserModel::factory()->create(['email' => 'off@mail.test', 'is_active' => false]);
+
+        $this->postJson('/api/v1/auth/recovery-code', ['email' => 'off@mail.test'])->assertNoContent();
+        foreach (range(1, 5) as $_) {
+            $this->postJson('/api/v1/auth/recovery-code', ['email' => 'nobody@mail.test'])->assertNoContent();
+        }
+        $this->postJson('/api/v1/auth/recovery-code', ['email' => 'NOBODY@mail.test'])->assertTooManyRequests();
+        Mail::assertNothingQueued();
+    }
+
+    private function requestCode(string $email): string
+    {
+        Mail::fake();
+        $this->postJson('/api/v1/auth/recovery-code', ['email' => $email])->assertNoContent();
+        $sent = Mail::queued(RecoveryCodeMail::class)->sole();
+        $sent->assertHasTo('ana@mail.test')->assertSeeInHtml($sent->code)->assertSeeInText($sent->code);
+
+        return $sent->code;
     }
 }

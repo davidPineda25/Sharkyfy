@@ -17,6 +17,13 @@ final class EloquentUserRepository implements UserRepository
         return $model ? $this->toDomain($model) : null;
     }
 
+    public function findByEmail(string $email): ?User
+    {
+        $model = UserModel::where('email', mb_strtolower($email))->first();
+
+        return $model ? $this->toDomain($model) : null;
+    }
+
     public function emailExists(string $email, ?int $exceptId = null): bool
     {
         return UserModel::where('email', mb_strtolower($email))
