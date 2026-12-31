@@ -28,6 +28,12 @@ class PrepareStore extends Command
 
     public function handle(): int
     {
+        if (app()->environment('demo') && in_array(config('store.demo_password'), [null, '', 'sharky123'], true)) {
+            $this->error('Set STORE_DEMO_PASSWORD first. The usual password is public, and the demo accounts include the administrator.');
+
+            return self::FAILURE;
+        }
+
         try {
             // Without --force Laravel would ask before creating a missing database.
             $this->call('migrate', ['--force' => true]);
@@ -45,7 +51,7 @@ class PrepareStore extends Command
 
                 return self::FAILURE;
             }
-            if (app()->isLocal() && RetireFirstDemoSeeder::isNeeded()) {
+            if (app()->environment('local', 'demo') && RetireFirstDemoSeeder::isNeeded()) {
                 $this->line('  Replacing the first demo products with the new catalog...');
                 DB::transaction(function () {
                     foreach (self::NEW_DEMO as $seeder) {
@@ -53,7 +59,7 @@ class PrepareStore extends Command
                     }
                 });
             }
-            if (app()->isLocal() && DemoCatalogSeeder::isOutdated()) {
+            if (app()->environment('local', 'demo') && DemoCatalogSeeder::isOutdated()) {
                 $this->line('  Adding the new demo products...');
                 DB::transaction(function () {
                     $this->callSilently('db:seed', ['--class' => DemoCatalogSeeder::class, '--force' => true]);
@@ -65,7 +71,7 @@ class PrepareStore extends Command
             return self::SUCCESS;
         } catch (PDOException $e) {
             $this->error($e->getMessage());
-            $this->line(match ($e->errorInfo[1] ?? null) {
+            $this->line(app()->environment('demo') ? 'Check the DB_ variables of the host.' : match ($e->errorInfo[1] ?? null) {
                 1045 => 'MySQL refused the account. Set DB_USERNAME and DB_PASSWORD in Backend/laravel/.env to the ones you use in HeidiSQL.',
                 2002 => 'MySQL is not running. Press "Start All" in Laragon.',
                 default => 'Check the DB_ values in Backend/laravel/.env.',

@@ -9,9 +9,6 @@ use Illuminate\Database\Seeder;
 
 class DemoUserSeeder extends Seeder
 {
-    /** Every demo account uses this password. */
-    public const PASSWORD = 'sharky123';
-
     public function run(SaveAddress $addresses): void
     {
         $people = [
@@ -25,7 +22,7 @@ class DemoUserSeeder extends Seeder
 
         foreach ($people as [$name, $email, $role]) {
             $user = UserModel::firstOrCreate(['email' => $email], [
-                'name' => $name, 'password' => self::PASSWORD, 'is_active' => true,
+                'name' => $name, 'password' => config('store.demo_password'), 'is_active' => true,
             ]);
             $user->syncRoles([$role->value]);
 

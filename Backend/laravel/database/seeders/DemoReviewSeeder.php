@@ -44,7 +44,7 @@ class DemoReviewSeeder extends Seeder
 
     public function run(): void
     {
-        $password = Hash::make(DemoUserSeeder::PASSWORD);
+        $password = Hash::make(config('store.demo_password'));
         $userIds = array_map(function (string $name) use ($password) {
             $user = UserModel::firstOrCreate(['email' => Str::slug($name, '.').'@sharkyfy.test'], [
                 'name' => $name, 'password' => $password, 'is_active' => true,

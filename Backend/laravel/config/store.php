@@ -25,4 +25,7 @@ return [
     'payment_gateway' => env('PAYMENT_GATEWAY', 'sandbox'),
 
     'low_stock_threshold' => 5,
+
+    // Password of the demo accounts. The one in the documentation is only for a local copy.
+    'demo_password' => env('STORE_DEMO_PASSWORD', 'sharky123'),
 ];
