@@ -22,12 +22,14 @@ cd Frontend/vue-project
 npm.cmd run dev
 ```
 
-On macOS and Linux the last line is `npm run dev`. All of them do the same:
+On macOS and Linux the last line is `npm run dev`. `start.cmd` opens the built store, which loads faster, and `npm run dev` the
+development version, which follows the changes in the code. Both do the same first:
 
 1. Install what is missing. The first run takes a few minutes.
 2. Create `Backend/laravel/.env` when it does not exist.
-3. Create the `dbecommerce` database, its tables and the demo data.
-4. Start Laravel and Vue, and open the store in the browser.
+3. Create the `dbecommerce` database, its tables and the demo data. An older copy receives the new tables and products.
+4. Close the copy of the store that was still open, if any.
+5. Start Laravel and Vue, and open the store in the browser.
 
 Later runs only check the database and start the services, so existing data is kept. `Ctrl + C` stops both.
 
@@ -66,6 +68,10 @@ Every account uses the password `sharky123`.
 | admin@sharkyfy.test | Admin |
 | editor@sharkyfy.test | Editor |
 | customer@sharkyfy.test | Customer |
+| laura@sharkyfy.test, andres@sharkyfy.test, sofia@sharkyfy.test | Customers |
+
+The list is in `Backend/laravel/database/seeders/DemoUserSeeder.php`. In HeidiSQL, the table `users` has the emails and
+`model_has_roles` the role of each one. [The security guide](SECURITY.md) has a query that joins them.
 
 - The panel is at http://localhost:5173/panel.
 - Coupons: `WELCOME10` (10%, once per customer) and `HOME50` ($50.000 off from $600.000).
@@ -86,6 +92,8 @@ php artisan migrate:fresh --seed
 | `MySQL is not answering` | Start MySQL. The command waits and continues by itself. |
 | `MySQL refused the account` | Correct `DB_USERNAME` and `DB_PASSWORD` in `Backend/laravel/.env`. |
 | `PHP was not found` | Laragon is in another folder. Run `$env:LARAGON_ROOT="D:\path\laragon"` in the same terminal and try again. |
-| `Another program ... is using port 5173` | Another copy is running. The new one opens on the port shown in the terminal. |
+| `Another program ... is using port 5173` | A different program has the port. The store opens on the one shown in the terminal. |
+| `encrypted with another APP_KEY` | The database was used by another copy of the project. Copy its `APP_KEY` line into the `.env` of this one, or start over with `php artisan migrate:fresh --seed`, which erases everything. |
+| The browser shows an old design | Run `git pull`, start the store again and press `Ctrl + F5`. |
 | `ECONNREFUSED 127.0.0.1:8000` | Only the frontend was started with `dev:web`. Use `npm run dev`. |
 | The database is not listed in HeidiSQL | Press `F5` in HeidiSQL. |

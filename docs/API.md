@@ -1,6 +1,7 @@
 # API
 
-Base URL: `/api/v1`. Send `Accept: application/json` and, where a login is needed, `Authorization: Bearer <token>`.
+Base URL: `/api/v1`. Send `Accept: application/json`. Logging in returns the session as an encrypted cookie, `sharkyfy_session`,
+and the browser sends it back by itself. A program can keep it with a cookie jar: `curl -c jar -b jar ...`.
 Answers come as `{ "data": ... }`. Lists add `meta` (`total`, `page`, `per_page`, `last_page`). Errors come as
 `{ "message": "...", "errors": { "field": ["..."] } }`. All amounts are in cents.
 
@@ -15,7 +16,7 @@ Answers come as `{ "data": ... }`. Lists add `meta` (`total`, `page`, `per_page`
 | POST `/orders/track` | anyone | Progress of an order, from its `number` and `email` |
 | POST `/support/tickets` | anyone | Starts a conversation with support |
 | POST `/newsletter` | anyone | Subscribes an `email` |
-| POST `/auth/register`, `/auth/login` | anyone | Returns a token |
+| POST `/auth/register`, `/auth/login` | anyone | Opens a session and sets its cookie |
 | POST `/auth/logout` | signed in | Ends this session |
 | GET, PUT `/me` and PUT `/me/password` | signed in | Profile |
 | GET, POST `/addresses` and PUT, DELETE `/addresses/{id}` | signed in | Own addresses |

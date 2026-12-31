@@ -32,6 +32,8 @@ the catalog, stock, orders, payments and support from one panel, where each pers
 
 ## Highlights
 
+- **Rooms that can be shopped.** The home page opens with photos of furnished rooms, where each dot sits on a product from the
+  catalog and shows its price. The dots stay on their products whatever the crop of the screen.
 - **A login that reacts to the form.** The brand mark is a 3D sculpture made with Three.js and GSAP. While someone signs up,
   its two ribbons start apart and join as each field is completed. It turns its back while a password is being typed, shakes when
   the form is refused and spins on success. It respects reduced motion, and a small 2D canvas renderer takes over when WebGL is off.
@@ -40,6 +42,9 @@ the catalog, stock, orders, payments and support from one panel, where each pers
 - **Orders that never change afterwards.** Each order keeps its own copy of names, prices, address and coupon, so editing the
   catalog does not rewrite history.
 - **Architecture protected by tests.** The test suite fails if the domain layer imports the framework or a layer depends on the wrong one.
+- **Sessions and personal data under lock.** The session travels in an encrypted cookie that scripts cannot read, and phones and
+  addresses are stored encrypted. See [Security](#security).
+- **Light pages.** The built home page makes 33 requests and downloads 1.2 MB, down from 124 requests and 3.5 MB.
 - **One command to run it.** It installs dependencies, creates the database, loads the demo catalog and starts both services. It
   also finds the PHP and Composer that Laragon keeps out of `PATH`.
 - **A gallery that follows the color.** Photos belong to a color, so choosing one changes the gallery, the price and the stock.
@@ -52,7 +57,7 @@ the catalog, stock, orders, payments and support from one panel, where each pers
 
 **Shoppers**
 
-- 157 demo products in 13 categories and 4 departments
+- 249 demo products in 19 categories and 6 departments
 - Live search, filters that live in the URL, sale prices and ratings
 - Bag with coupons, checkout with saved addresses, retry after a declined payment
 - Order history, and order tracking for guests
@@ -75,7 +80,7 @@ the catalog, stock, orders, payments and support from one panel, where each pers
 
 | Area | Tools |
 |---|---|
-| API | PHP 8.2+, Laravel 12, Sanctum tokens, Spatie Permission |
+| API | PHP 8.2+, Laravel 12, Sanctum tokens in encrypted cookies, Spatie Permission |
 | Storefront and panel | Vue 3, TypeScript, Pinia, Vue Router, Tailwind CSS 4, Vite 7 |
 | Motion and 3D | Three.js, GSAP, CSS scroll-driven animations |
 | Data | MySQL 8, with SQLite in memory for the tests |
@@ -106,7 +111,7 @@ Frontend/vue-project/src/
   api/ stores/ composables/   Data and state
   components/ layouts/ views/ Interface
   three/                      3D scene of the login
-docs/                         Setup, API, database and photo credits
+docs/                         Setup, API, database, security and photo credits
 scripts/start.mjs             Prepares and starts everything
 ```
 
@@ -114,6 +119,27 @@ Writes go through entities and repositories. Reads go through `*Queries`, which 
 keeps its own routes, on the API and on the storefront, so a feature can be added without touching the others.
 
 More detail in [the API reference](docs/API.md) and [the database design](docs/DATABASE.md).
+
+## Security
+
+| What | How it is protected |
+|---|---|
+| Passwords | Bcrypt hash. Nobody can read them back, not even with access to the database |
+| Session | Sanctum token inside an `HttpOnly`, `SameSite=Strict` cookie, encrypted with AES-256. The database only keeps its SHA-256 hash, and logging out ends it at once |
+| Phones and addresses | Encrypted in MySQL with `APP_KEY`, also in past orders |
+| Login and sign-up | Ten attempts per minute |
+| Panel | Every route checks the permission of the role on the server |
+| Browser | Content Security Policy, no framing and no content sniffing |
+
+[The security guide](docs/SECURITY.md) explains where each value lives, how to look at it and why the store uses revocable
+tokens instead of JWT.
+
+## Performance
+
+- OPcache keeps the compiled PHP in memory. It cut a product list from 90 ms to 16 ms on the development machine.
+- Photos are read straight from the disk with cache headers, so they never wait for the API.
+- The second photo of a card is downloaded only when the pointer reaches it, and Three.js only on the login.
+- `start.cmd` opens the built storefront, with 3 scripts instead of 90.
 
 ## Getting started
 
@@ -126,8 +152,8 @@ cd Sharkyfy
 
 Then use any of these:
 
-- `start.cmd` on Windows, or `./start.sh` on macOS and Linux
-- `npm run dev` inside `Frontend/vue-project`
+- `start.cmd` on Windows, or `./start.sh` on macOS and Linux: the built store, the fastest to use
+- `npm run dev` inside `Frontend/vue-project`: the development version, which follows every change in the code
 - `Ctrl+Shift+B` in VS Code, with this folder open
 
 The store opens at http://localhost:5173 with the database `dbecommerce` ready. The default MySQL account is `root` without a
@@ -141,6 +167,8 @@ Demo accounts, all with the password `sharky123`:
 | admin@sharkyfy.test | Admin: everything |
 | editor@sharkyfy.test | Editor: catalog, stock, reviews, support, and orders without changing them |
 | customer@sharkyfy.test | Customer |
+
+They come from `Backend/laravel/database/seeders/DemoUserSeeder.php`.
 
 ## Checks
 
@@ -163,7 +191,10 @@ Tests run on an in-memory SQLite database (`pdo_sqlite`), so they never touch th
 
 - Set `APP_ENV=production`, `APP_DEBUG=false`, the database connection, `CORS_ALLOWED_ORIGINS`, `FRONTEND_URL` and
   `MEDIA_DISK=s3` (after `composer require league/flysystem-aws-s3-v3`).
-- Set `VITE_API_URL` when building the storefront.
+- Serve the storefront and the API under one domain with HTTPS, so the session cookie is marked `Secure`. For another domain,
+  set `VITE_API_URL` when building and `MEDIA_URL` in the API.
+- Keep a copy of `APP_KEY` in a safe place. Without it, the encrypted phones and addresses cannot be read again.
+- Send the headers listed in `Frontend/vue-project/vite.config.ts` from the web server too.
 - Run `php artisan schedule:run` every minute. It releases the stock of orders that were never paid.
 - Implement `App\Domain\Payment\PaymentGateway` for the chosen provider and register it in `OrderServiceProvider`. The sandbox
   gateway refuses to run in production.
@@ -174,7 +205,7 @@ Tests run on an in-memory SQLite database (`pdo_sqlite`), so they never touch th
 ## Next steps
 
 - Connect a payment provider for Colombia and its webhook
-- Password recovery by email
+- Password recovery by email and a second step for the team accounts
 - Public deployment
 
 ## Credits
