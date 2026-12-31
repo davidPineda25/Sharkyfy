@@ -44,6 +44,8 @@ the catalog, stock, orders, payments and support from one panel, where each pers
 - **Architecture protected by tests.** The test suite fails if the domain layer imports the framework or a layer depends on the wrong one.
 - **Sessions and personal data under lock.** The session travels in an encrypted cookie that scripts cannot read, and phones and
   addresses are stored encrypted. See [Security](#security).
+- **Emails with the same face as the store.** The recovery code, the order receipt and the support answers share one design, with the
+  brand mark embedded and a plain text version.
 - **Light pages.** The built home page makes 33 requests and downloads 1.2 MB, down from 124 requests and 3.5 MB.
 - **One command to run it.** It installs dependencies, creates the database, loads the demo catalog and starts both services. It
   also finds the PHP and Composer that Laragon keeps out of `PATH`.
@@ -52,6 +54,10 @@ the catalog, stock, orders, payments and support from one panel, where each pers
 | Log in | Create account |
 |---|---|
 | ![Log in page with the 3D brand mark](docs/screenshots/login.webp) | ![Sign-up page with the brand mark being put together](docs/screenshots/register.webp) |
+
+| Recovery email |
+|---|
+| <img src="docs/screenshots/email.webp" alt="Email with the brand mark and a six-digit recovery code" width="456"> |
 
 ## Features
 
@@ -128,6 +134,7 @@ More detail in [the API reference](docs/API.md) and [the database design](docs/D
 | Session | Sanctum token inside an `HttpOnly`, `SameSite=Strict` cookie, encrypted with AES-256. The database only keeps its SHA-256 hash, and logging out ends it at once |
 | Phones and addresses | Encrypted in MySQL with `APP_KEY`, also in past orders |
 | Login and sign-up | Ten attempts per minute |
+| Password recovery | Six-digit code by email, valid once for 10 minutes and five attempts. Only its keyed hash is stored |
 | Panel | Every route checks the permission of the role on the server |
 | Browser | Content Security Policy, no framing and no content sniffing |
 
@@ -205,7 +212,7 @@ Tests run on an in-memory SQLite database (`pdo_sqlite`), so they never touch th
 ## Next steps
 
 - Connect a payment provider for Colombia and its webhook
-- Password recovery by email and a second step for the team accounts
+- A second step for the team accounts
 - Public deployment
 
 ## Credits

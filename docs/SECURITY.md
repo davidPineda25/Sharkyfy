@@ -33,7 +33,19 @@ FROM personal_access_tokens t JOIN users u ON u.id = t.tokenable_id
 ORDER BY t.id DESC;
 ```
 
-### Why not JWT
+## Password recovery
+
+1. **Forgot your password?** sends a code of six digits to the email of the account. It works once, for 10 minutes.
+2. `password_reset_tokens` keeps an HMAC of the code made with `APP_KEY`, never the code, and counts the attempts. The fifth wrong
+   one cancels it.
+3. An email can ask for five codes per hour. The answer never says whether it has an account.
+4. The new password closes every open session.
+
+```sql
+SELECT email, token AS code_hash, attempts, created_at FROM password_reset_tokens;
+```
+
+## Why not JWT
 
 A JWT is signed, not encrypted: anyone who holds one can read its content. It also stays valid until it expires, so ending a
 session early needs a list of revoked tokens in the database, which is what these tokens already are. JWT pays off when several
@@ -81,4 +93,4 @@ The demo accounts exist only in the local environment.
 
 - The Content Security Policy is sent by the built store (`start.cmd`). A public web server has to send the headers of
   `Frontend/vue-project/vite.config.ts` too.
-- There is no password recovery or second step yet.
+- There is no second step at login yet.

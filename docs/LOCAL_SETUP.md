@@ -75,7 +75,7 @@ The list is in `Backend/laravel/database/seeders/DemoUserSeeder.php`. In HeidiSQ
 
 - The panel is at http://localhost:5173/panel.
 - Coupons: `WELCOME10` (10%, once per customer) and `HOME50` ($50.000 off from $600.000).
-- Emails are not sent. They are written to `Backend/laravel/storage/logs/laravel.log`.
+- Emails are written to `Backend/laravel/storage/logs/laravel.log` until [a mailbox is connected](#6-send-real-emails).
 - Prices are stored in cents: `5200000` is $52.000.
 
 To erase everything and load the demo data again:
@@ -84,6 +84,34 @@ To erase everything and load the demo data again:
 cd Backend/laravel
 php artisan migrate:fresh --seed
 ```
+
+## 6. Send real emails
+
+The store sends the recovery code, the receipt of an order and the answers from support. With Gmail:
+
+1. Turn on [2-Step Verification](https://myaccount.google.com/security) in the Google account that will send the emails.
+2. Create an [app password](https://myaccount.google.com/apppasswords). Google shows 16 letters, once. The normal password does not work.
+3. Change these lines of `Backend/laravel/.env`, a file that git ignores. Write the 16 letters without spaces:
+
+```
+MAIL_MAILER=smtp
+MAIL_SCHEME=null
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=your-account@gmail.com
+MAIL_PASSWORD=abcdefghijklmnop
+MAIL_FROM_ADDRESS="your-account@gmail.com"
+```
+
+4. Send a sample. It says whether it was sent, or what Gmail answered:
+
+```
+cd Backend/laravel
+php artisan store:mail your-account@gmail.com
+```
+
+The demo accounts use addresses that do not exist, so sign up with a real one to try **Forgot your password?**. Without a mailbox,
+the code is in the last `Subject:` line of the log.
 
 ## Troubleshooting
 
@@ -94,6 +122,8 @@ php artisan migrate:fresh --seed
 | `PHP was not found` | Laragon is in another folder. Run `$env:LARAGON_ROOT="D:\path\laragon"` in the same terminal and try again. |
 | `Another program ... is using port 5173` | A different program has the port. The store opens on the one shown in the terminal. |
 | `encrypted with another APP_KEY` | The database was used by another copy of the project. Copy its `APP_KEY` line into the `.env` of this one, or start over with `php artisan migrate:fresh --seed`, which erases everything. |
+| `Username and Password not accepted` | `MAIL_PASSWORD` needs an app password of Google, and `MAIL_USERNAME` the same account that created it. |
+| The recovery code does not arrive | Look in spam, then run `php artisan store:mail` with that address. The page does not say whether an email has an account. |
 | The browser shows an old design | Run `git pull`, start the store again and press `Ctrl + F5`. |
 | `ECONNREFUSED 127.0.0.1:8000` | Only the frontend was started with `dev:web`. Use `npm run dev`. |
 | The database is not listed in HeidiSQL | Press `F5` in HeidiSQL. |

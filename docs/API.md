@@ -17,6 +17,8 @@ Answers come as `{ "data": ... }`. Lists add `meta` (`total`, `page`, `per_page`
 | POST `/support/tickets` | anyone | Starts a conversation with support |
 | POST `/newsletter` | anyone | Subscribes an `email` |
 | POST `/auth/register`, `/auth/login` | anyone | Opens a session and sets its cookie |
+| POST `/auth/recovery-code` | anyone | Emails a code of six digits. Answers the same when the `email` has no account |
+| POST `/auth/recover` | anyone | Changes the password with `email`, `code` and `password`, and opens a session |
 | POST `/auth/logout` | signed in | Ends this session |
 | GET, PUT `/me` and PUT `/me/password` | signed in | Profile |
 | GET, POST `/addresses` and PUT, DELETE `/addresses/{id}` | signed in | Own addresses |
