@@ -34,9 +34,9 @@ watch(() => route.fullPath, close)
         <button v-if="d.categories.length > 1" class="-ml-2.5 grid size-7 place-items-center" :aria-label="`${d.name} categories`" :aria-expanded="open === d.name" @click="open = open === d.name ? null : d.name"><IconGlyph name="down" class="size-3.5! transition-transform" :class="{ 'rotate-180': open === d.name }" /></button>
       </div>
       <span v-if="catalog.departments.length" class="mx-2 h-5 w-px bg-line" />
-      <RouterLink v-for="l in HIGHLIGHTS" :key="l.label" :to="l.to" class="tab" @pointerenter="plan(null)">{{ l.label }}</RouterLink>
+      <RouterLink v-for="l in HIGHLIGHTS" :key="l.label" :to="l.to" class="tab" :class="{ 'max-xl:hidden!': l.label !== 'Deals' }" @pointerenter="plan(null)">{{ l.label }}</RouterLink>
       <div class="-mr-3 ml-auto flex h-full items-center" @pointerenter="plan(null)">
-        <RouterLink :to="{ name: 'track' }" class="tab">Track an order</RouterLink>
+        <RouterLink :to="{ name: 'track' }" class="tab max-2xl:hidden!">Track an order</RouterLink>
         <RouterLink :to="{ name: 'support' }" class="tab" :class="{ 'is-on': route.name === 'support' }">Support</RouterLink>
       </div>
     </div>
@@ -69,6 +69,7 @@ watch(() => route.fullPath, close)
   align-items: center;
   height: 100%;
   padding: 0 0.75rem;
+  white-space: nowrap;
 }
 .tab::after {
   content: '';
