@@ -27,6 +27,7 @@ class UserModel extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'phone' => 'encrypted',
             'birthday' => 'date',
             'is_active' => 'boolean',
             'password' => 'hashed',

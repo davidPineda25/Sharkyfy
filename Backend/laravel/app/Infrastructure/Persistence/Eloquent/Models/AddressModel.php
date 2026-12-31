@@ -15,7 +15,13 @@ class AddressModel extends Model
         'city', 'state', 'country', 'postal_code', 'is_default',
     ];
 
-    protected $casts = ['is_default' => 'boolean'];
+    protected $casts = [
+        'recipient' => 'encrypted',
+        'phone' => 'encrypted',
+        'line1' => 'encrypted',
+        'line2' => 'encrypted',
+        'is_default' => 'boolean',
+    ];
 
     public function user(): BelongsTo
     {

@@ -20,7 +20,7 @@ class OrderModel extends Model
         'discount_cents' => 'integer',
         'shipping_cents' => 'integer',
         'total_cents' => 'integer',
-        'shipping_address' => 'array',
+        'shipping_address' => 'encrypted:array',
         'placed_at' => 'datetime',
     ];
 
