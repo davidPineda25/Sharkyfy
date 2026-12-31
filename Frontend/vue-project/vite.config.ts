@@ -1,4 +1,4 @@
-import { createReadStream, statSync } from 'node:fs'
+import { cpSync, createReadStream, readdirSync, statSync } from 'node:fs'
 import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
@@ -25,10 +25,18 @@ const sendPhoto: Connect.NextHandleFunction = (request, response, next) => {
     next()
   }
 }
+/** A public host serves the demo photos as files of the store, so they are copied next to it under the same addresses. */
+const publishPhotos = () => {
+  if (!process.env.VERCEL) return
+  const demo = fileURLToPath(new URL('../../Backend/laravel/database/seeders/demo', import.meta.url))
+  cpSync(`${demo}/photos`, 'dist/storage/products/demo', { recursive: true })
+  for (const file of readdirSync(`${demo}/categories`)) cpSync(`${demo}/categories/${file}`, `dist/storage/categories/demo-${file}`)
+}
 const photos: Plugin = {
   name: 'sharkyfy-photos',
   configureServer: (server) => void server.middlewares.use('/storage', sendPhoto),
   configurePreviewServer: (server) => void server.middlewares.use('/storage', sendPhoto),
+  closeBundle: publishPhotos,
 }
 
 const headers = {
