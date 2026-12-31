@@ -61,7 +61,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onVisibil
 </script>
 
 <template>
-  <section class="relative grid overflow-hidden lg:h-[min(44rem,calc(100svh-11rem))] lg:min-h-[32rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-roledescription="carousel" aria-label="Collections">
+  <section class="relative grid overflow-hidden lg:h-[min(44rem,calc(100svh-11rem))] lg:min-h-[32rem] lg:grid-cols-[max(41.667%,calc(50vw-7rem))_minmax(0,1fr)]" aria-roledescription="carousel" aria-label="Collections">
     <div class="order-2 transition-colors duration-700 lg:order-1" :class="slide.panel">
       <div class="flex h-full flex-col justify-center px-4 pt-9 pb-7 sm:px-6 lg:pt-10 lg:pr-16 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
         <div class="grid" :aria-live="playing ? 'off' : 'polite'">
