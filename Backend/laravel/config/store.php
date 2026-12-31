@@ -32,4 +32,7 @@ return [
     // Some hosts stop a request as soon as it answers, and erase the files it wrote.
     'defer_mail' => (bool) env('STORE_DEFER_MAIL', true),
     'keeps_uploads' => (bool) env('STORE_KEEPS_UPLOADS', true),
+
+    // Lets the host run the scheduled tasks with a request.
+    'cron_secret' => env('CRON_SECRET'),
 ];
