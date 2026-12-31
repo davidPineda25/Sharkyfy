@@ -38,3 +38,4 @@ Answers come as `{ "data": ... }`. Lists add `meta` (`total`, `page`, `per_page`
 | `/admin/coupons` | `coupons.manage` | Create, edit, delete |
 | `/admin/support/tickets`, POST `.../{number}/messages`, POST `.../{number}/close` | `support.manage` | Answer and close conversations |
 | GET `/admin/users`, PUT `/admin/users/{id}/access` | `users.manage` | Role and access |
+| POST `/host/prepare`, GET `/host/release-unpaid` | `CRON_SECRET` as bearer token | Tasks of a host without a terminal |

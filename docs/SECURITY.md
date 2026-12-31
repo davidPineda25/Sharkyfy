@@ -87,10 +87,11 @@ ORDER BY r.name, u.email;
 | editor | Catalog, stock, reviews and support, and see the orders |
 | customer | Shop, and see only its own account |
 
-The demo accounts exist only in the local environment.
+The demo accounts exist only in the `local` and `demo` environments. The second one is for a [public demo](DEPLOY.md), and it
+refuses to load them with the password of the documentation.
 
 ## Limits
 
 - The Content Security Policy is sent by the built store (`start.cmd`). A public web server has to send the headers of
-  `Frontend/vue-project/vite.config.ts` too.
+  `Frontend/vue-project/vite.config.ts` too. `vercel.json` already has them.
 - There is no second step at login yet.

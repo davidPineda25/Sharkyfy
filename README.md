@@ -117,7 +117,7 @@ Frontend/vue-project/src/
   api/ stores/ composables/   Data and state
   components/ layouts/ views/ Interface
   three/                      3D scene of the login
-docs/                         Setup, API, database, security and photo credits
+docs/                         Setup, deployment, API, database, security and photo credits
 scripts/start.mjs             Prepares and starts everything
 ```
 
@@ -194,6 +194,11 @@ npm run build-only
 
 Tests run on an in-memory SQLite database (`pdo_sqlite`), so they never touch the MySQL data.
 
+## Publishing a free demo
+
+The store can run online at no cost, on Vercel with a TiDB Cloud database. [The deployment guide](docs/DEPLOY.md) has the steps.
+The public demo creates its own private password for the demo accounts.
+
 ## Going to production
 
 - Set `APP_ENV=production`, `APP_DEBUG=false`, the database connection, `CORS_ALLOWED_ORIGINS`, `FRONTEND_URL` and
@@ -206,7 +211,7 @@ Tests run on an in-memory SQLite database (`pdo_sqlite`), so they never touch th
 - Implement `App\Domain\Payment\PaymentGateway` for the chosen provider and register it in `OrderServiceProvider`. The sandbox
   gateway refuses to run in production.
 - Review the help texts in `Frontend/vue-project/src/config/help.ts` and the policies in `src/views/LegalView.vue`.
-- Demo data is loaded only in the local environment. The first admin is a registered account promoted with
+- Demo data is loaded only in the `local` and `demo` environments. The first admin is a registered account promoted with
   `php artisan tinker --execute="App\Infrastructure\Persistence\Eloquent\Models\UserModel::where('email', 'owner@example.com')->first()->syncRoles(['admin'])"`.
 
 ## Next steps
