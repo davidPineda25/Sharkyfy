@@ -1,4 +1,4 @@
-<x-mail::message>
+<x-mail::message :mail="$message" preheader="{{ $title }}">
 # Hello {{ $customer }},
 
 We answered your question **{{ $title }}** ({{ $number }}):

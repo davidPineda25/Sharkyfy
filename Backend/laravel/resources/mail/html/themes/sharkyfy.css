@@ -1,0 +1,195 @@
+/* Email programs only understand simple CSS. Laravel copies these rules into every element. */
+body,
+body *:not(html):not(style):not(br):not(tr):not(code) {
+    box-sizing: border-box;
+    font-family: 'Instrument Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    position: relative;
+}
+
+body {
+    -webkit-text-size-adjust: none;
+    background-color: #effaf8;
+    color: #3d6874;
+    height: 100%;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+}
+
+a {
+    color: #0e6f80;
+}
+
+a img {
+    border: none;
+}
+
+h1 {
+    color: #04384a;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin: 0 0 14px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+strong {
+    color: #04384a;
+}
+
+.wrapper {
+    background-color: #effaf8;
+    margin: 0;
+    padding: 32px 12px;
+    width: 100%;
+}
+
+.content {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.preheader {
+    display: none;
+    font-size: 1px;
+    max-height: 0;
+    overflow: hidden;
+}
+
+.header {
+    padding: 0;
+    text-align: center;
+}
+
+.header img {
+    background-color: #06526a;
+    border-radius: 20px 20px 0 0;
+    color: #ffffff;
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    height: auto;
+    margin: 0 auto;
+    max-width: 100%;
+    width: 570px;
+}
+
+.body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.inner-body {
+    background-color: #ffffff;
+    border-radius: 0 0 20px 20px;
+    margin: 0 auto;
+    padding: 0;
+    width: 570px;
+}
+
+.content-cell {
+    max-width: 100vw;
+    padding: 36px 36px 22px;
+}
+
+.code {
+    margin: 26px 0;
+}
+
+.code td {
+    background-color: #04384a;
+    border-radius: 16px;
+    color: #3cf8d5;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 10px;
+    line-height: 1;
+    padding: 26px 0 26px 10px;
+}
+
+.panel {
+    margin: 26px 0;
+}
+
+.panel-content {
+    background-color: #effaf8;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.panel-item {
+    padding: 0;
+}
+
+.panel-item p {
+    font-size: 15px;
+    margin: 0;
+}
+
+.action {
+    margin: 28px 0;
+    padding: 0;
+    width: 100%;
+}
+
+.button {
+    background-color: #04384a;
+    border-radius: 12px;
+    color: #ffffff;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 15px 30px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.table table {
+    border-collapse: collapse;
+    margin: 26px 0;
+    width: 100%;
+}
+
+.table th {
+    border-bottom: 2px solid #04384a;
+    color: #04384a;
+    font-size: 14px;
+    padding: 0 0 10px;
+}
+
+.table td {
+    border-bottom: 1px solid #cde8e5;
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0;
+    padding: 13px 0;
+}
+
+.footer {
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+    width: 570px;
+}
+
+.footer p {
+    color: #3d6874;
+    font-size: 13px;
+    margin: 0 0 10px;
+    text-align: center;
+}
+
+.footer a {
+    color: #04384a;
+    font-weight: 700;
+    text-decoration: none;
+}

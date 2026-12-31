@@ -1,4 +1,4 @@
-<x-mail::message>
+<x-mail::message :mail="$message" preheader="Order {{ $number }}, {{ $total }}.">
 # Thanks, {{ $customer }}
 
 Your payment for order **{{ $number }}** went through. We are getting it ready.
