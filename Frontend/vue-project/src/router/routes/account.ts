@@ -14,6 +14,12 @@ export default [
     meta: { title: 'Create account', page: 'auth' },
   },
   {
+    path: '/recover',
+    name: 'recover',
+    component: () => import('@/views/account/RecoverView.vue'),
+    meta: { title: 'Recover your account' },
+  },
+  {
     path: '/account',
     name: 'account',
     component: () => import('@/views/account/ProfileView.vue'),

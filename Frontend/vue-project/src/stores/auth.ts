@@ -29,7 +29,7 @@ export const useAuthStore = defineStore('auth', () => {
     return restoring
   }
 
-  async function enter(path: '/auth/login' | '/auth/register', form: object) {
+  async function enter(path: '/auth/login' | '/auth/register' | '/auth/recover', form: object) {
     await api.post(path, form)
     setSignedIn(true)
     await load()
