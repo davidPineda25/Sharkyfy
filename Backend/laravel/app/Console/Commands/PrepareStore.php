@@ -2,13 +2,17 @@
 
 namespace App\Console\Commands;
 
+use App\Infrastructure\Persistence\Eloquent\Models\AddressModel;
+use App\Infrastructure\Persistence\Eloquent\Models\OrderModel;
 use App\Infrastructure\Persistence\Eloquent\Models\ProductModel;
+use App\Infrastructure\Persistence\Eloquent\Models\UserModel;
 use Database\Seeders\DemoCatalogSeeder;
 use Database\Seeders\DemoExtrasSeeder;
 use Database\Seeders\DemoReviewSeeder;
 use Database\Seeders\RetireFirstDemoSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\DB;
 use PDOException;
 
@@ -34,12 +38,26 @@ class PrepareStore extends Command
                 // New versions may add permissions.
                 $this->callSilently('db:seed', ['--class' => RolePermissionSeeder::class, '--force' => true]);
             }
+            if (! $this->canReadPersonalData()) {
+                $this->error('The phones and addresses in this database were encrypted with another APP_KEY.');
+                $this->line('Copy the APP_KEY line from Backend/laravel/.env of the copy that created them into the .env of this one.');
+                $this->line('To start over with new demo data instead (it deletes everything): php artisan migrate:fresh --seed');
+
+                return self::FAILURE;
+            }
             if (app()->isLocal() && RetireFirstDemoSeeder::isNeeded()) {
                 $this->line('  Replacing the first demo products with the new catalog...');
                 DB::transaction(function () {
                     foreach (self::NEW_DEMO as $seeder) {
                         $this->callSilently('db:seed', ['--class' => $seeder, '--force' => true]);
                     }
+                });
+            }
+            if (app()->isLocal() && DemoCatalogSeeder::isOutdated()) {
+                $this->line('  Adding the new demo products...');
+                DB::transaction(function () {
+                    $this->callSilently('db:seed', ['--class' => DemoCatalogSeeder::class, '--force' => true]);
+                    $this->callSilently('db:seed', ['--class' => DemoReviewSeeder::class, '--force' => true]);
                 });
             }
             $this->info('  Database ready: '.ProductModel::count().' products in "'.DB::getDatabaseName().'".');
@@ -54,6 +72,19 @@ class PrepareStore extends Command
             });
 
             return self::FAILURE;
+        }
+    }
+
+    private function canReadPersonalData(): bool
+    {
+        try {
+            AddressModel::first()?->phone;
+            OrderModel::first()?->shipping_address;
+            UserModel::whereNotNull('phone')->first()?->phone;
+
+            return true;
+        } catch (DecryptException) {
+            return false;
         }
     }
 }
