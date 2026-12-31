@@ -49,19 +49,19 @@ function findPhp() {
     : 'PHP was not found. Open Laragon, or set LARAGON_ROOT to the folder where it is installed.')
 }
 
-/** Turns on the PHP extensions the API needs for this run, without editing php.ini. */
+/** Turns on the PHP extensions the API needs for this run, without editing php.ini. OPcache keeps the compiled code in memory. */
 function enableExtensions(php) {
   const loaded = () => read(php, ['-m']).toLowerCase().split(/\s+/)
   const missing = (names) => names.filter((name) => !loaded().includes(name))
   const required = ['curl', 'fileinfo', 'mbstring', 'openssl', 'pdo_mysql']
-  const wanted = missing([...required, 'zip'])
+  const wanted = missing([...required, 'zip', 'opcache'])
   if (!wanted.length) return
 
   const configured = read(php, ['-r', "echo ini_get('extension_dir');"])
   const folder = [configured, join(dirname(php), 'ext')].find((path) => path && existsSync(path)) ?? ''
   const available = wanted.filter((name) => existsSync(join(folder, isWindows ? `php_${name}.dll` : `${name}.so`)))
   const ini = mkdtempSync(join(tmpdir(), 'sharkyfy-php-'))
-  writeFileSync(join(ini, 'sharkyfy.ini'), [`extension_dir="${folder}"`, ...available.map((name) => `extension=${name}`)].join('\n'))
+  writeFileSync(join(ini, 'sharkyfy.ini'), [`extension_dir="${folder}"`, ...available.map((name) => `${name === 'opcache' ? 'zend_extension' : 'extension'}=${name}`)].join('\n'))
   // An empty first entry keeps the folder PHP already reads.
   env.PHP_INI_SCAN_DIR = `${process.env.PHP_INI_SCAN_DIR ?? ''}${delimiter}${ini}`
 
@@ -78,7 +78,7 @@ function installPhpPackages(php) {
     ...laragon.map((folder) => join(folder, 'bin', 'composer', 'composer.phar')),
   ].find(existsSync)
   if (!composer) throw new Stop('Composer was not found. Install it from https://getcomposer.org and try again.')
-  run('Installing the backend packages', php, [composer, 'install', '--no-interaction'], { cwd: api })
+  run('Installing the backend packages', php, [composer, 'install', '--no-interaction', '--optimize-autoloader'], { cwd: api })
 }
 
 function installWebPackages() {
@@ -123,10 +123,28 @@ async function freePort(port, hosts) {
   return port
 }
 
+/** A copy of the store left open keeps its port and shows its old version, so it is closed first. */
+async function closeOlderCopy(port) {
+  const page = await fetch(`http://localhost:${port}/`, { signal: AbortSignal.timeout(3000) }).then((r) => r.text(), () => '')
+  if (!page.includes('<title>Sharkyfy</title>')) return
+  const pids = isWindows
+    ? read('powershell', ['-NoProfile', '-Command', `(Get-NetTCPConnection -LocalPort ${port} -State Listen).OwningProcess`])
+    : read('lsof', ['-ti', `tcp:${port}`, '-sTCP:LISTEN'])
+  say('Closing the copy of the store that was still open.')
+  for (const pid of new Set(pids.split(/\s+/).filter(Boolean))) {
+    try {
+      process.kill(Number(pid))
+    } catch {
+      // It closed by itself, or belongs to another user. The next free port is used then.
+    }
+  }
+  // Its API stops a moment later.
+  await sleep(1500)
+}
+
 async function startApi(php) {
   const port = await freePort(8000, ['127.0.0.1'])
   const url = `http://127.0.0.1:${port}`
-  if (port !== 8000) env.APP_URL = url
   const router = join(api, 'vendor', 'laravel', 'framework', 'src', 'Illuminate', 'Foundation', 'resources', 'server.php')
   const server = spawn(php, ['-S', `127.0.0.1:${port}`, router], { cwd: join(api, 'public'), env, stdio: ['ignore', 'ignore', 'pipe'] })
   let log = ''
@@ -162,6 +180,12 @@ async function main() {
   if (!existsSync(join(api, 'public', 'storage'))) spawnSync(php, ['artisan', 'storage:link', '--force'], { cwd: api, env })
   if (process.argv.includes('--prepare-only')) return say('Ready. Start the store with "npm run dev".')
 
+  // Built files load much faster than the development ones, but do not follow the changes in the code.
+  const isBuilt = process.argv.includes('--built')
+  const viteBin = join(web, 'node_modules', 'vite', 'bin', 'vite.js')
+  if (isBuilt) run('Building the storefront', process.execPath, [viteBin, 'build', '--logLevel', 'warn'], { cwd: web })
+
+  await closeOlderCopy(5173)
   const { server, url } = await startApi(php)
   const port = await freePort(5173, ['127.0.0.1', '::1'])
   const children = [server]
@@ -180,7 +204,7 @@ async function main() {
 
   if (port !== 5173) say(`Another program, maybe an older copy of the store, is using port 5173. This one opens on ${port}.`)
   say(`API ready on ${url}. Opening the store on http://localhost:${port}. Press Ctrl + C to stop both.`)
-  const vite = spawn(process.execPath, [join(web, 'node_modules', 'vite', 'bin', 'vite.js'), '--port', String(port), ...(process.argv.includes('--no-open') ? [] : ['--open'])], {
+  const vite = spawn(process.execPath, [viteBin, ...(isBuilt ? ['preview', '--strictPort'] : []), '--port', String(port), ...(process.argv.includes('--no-open') ? [] : ['--open'])], {
     cwd: web, stdio: 'inherit', env: { ...env, API_PROXY_TARGET: url },
   })
   children.push(vite)

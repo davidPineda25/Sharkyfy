@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node ../../scripts/start.mjs",
     "dev:web": "vite",
+    "store": "node ../../scripts/start.mjs --built",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
