@@ -91,6 +91,16 @@
     @apply bg-white;
   }
 
+  /** Text and lines for a dark ground. The photo tiles stay light. */
+  .on-ink {
+    --color-ink-soft: #b5dcda;
+    --color-lagoon: var(--color-foam);
+  }
+
+  .on-ink .tile {
+    @apply bg-white text-ink;
+  }
+
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-base font-semibold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] disabled:opacity-50;
   }

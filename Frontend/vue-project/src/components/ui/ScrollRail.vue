@@ -50,7 +50,7 @@ onBeforeUnmount(() => {
 @reference '../../styles/main.css';
 
 .arrow {
-  @apply grid size-11 place-items-center rounded-lg border border-ink/20 bg-white transition-colors hover:border-ink disabled:opacity-35;
+  @apply grid size-11 place-items-center rounded-lg border border-ink/20 bg-white text-ink transition-colors hover:border-ink disabled:opacity-35;
 }
 
 /* The row starts at the page margin and runs off the edge of the screen. */
