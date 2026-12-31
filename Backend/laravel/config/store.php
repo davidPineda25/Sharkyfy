@@ -28,4 +28,8 @@ return [
 
     // Password of the demo accounts. The one in the documentation is only for a local copy.
     'demo_password' => env('STORE_DEMO_PASSWORD', 'sharky123'),
+
+    // Some hosts stop a request as soon as it answers, and erase the files it wrote.
+    'defer_mail' => (bool) env('STORE_DEFER_MAIL', true),
+    'keeps_uploads' => (bool) env('STORE_KEEPS_UPLOADS', true),
 ];

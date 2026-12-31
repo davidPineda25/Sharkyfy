@@ -10,7 +10,7 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     // Where the Vue storefront lives. Used for links in emails.
-    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+    'frontend_url' => env('FRONTEND_URL', env('VERCEL_PROJECT_PRODUCTION_URL') ? 'https://'.env('VERCEL_PROJECT_PRODUCTION_URL') : 'http://localhost:5173'),
 
     'timezone' => env('APP_TIMEZONE', 'America/Bogota'),
 

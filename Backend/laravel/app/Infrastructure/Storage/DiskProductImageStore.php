@@ -13,7 +13,7 @@ final class DiskProductImageStore implements ProductImageStore
 {
     public function add(int $productId, string $sourcePath, string $extension, ?string $alt, ?string $colorName = null): int
     {
-        $path = Storage::disk(config('store.media_disk'))
+        $path = MediaDisk::forUploads()
             ->putFileAs("products/{$productId}", new File($sourcePath), Str::uuid().'.'.$extension);
 
         return ProductImageModel::create([

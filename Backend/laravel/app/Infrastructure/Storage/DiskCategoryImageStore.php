@@ -5,7 +5,6 @@ namespace App\Infrastructure\Storage;
 use App\Domain\Catalog\CategoryImageStore;
 use App\Infrastructure\Persistence\Eloquent\Models\CategoryModel;
 use Illuminate\Http\File;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 final class DiskCategoryImageStore implements CategoryImageStore
@@ -14,7 +13,7 @@ final class DiskCategoryImageStore implements CategoryImageStore
     {
         $category = CategoryModel::findOrFail($categoryId);
         $previous = $category->image_path;
-        $disk = Storage::disk(config('store.media_disk'));
+        $disk = MediaDisk::forUploads();
 
         $category->update([
             'image_path' => $disk->putFileAs('categories', new File($sourcePath), Str::uuid().'.'.$extension),
