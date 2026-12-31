@@ -21,6 +21,9 @@ const picked = ref<string | null>(null)
 const color = computed(() => picked.value ?? props.product.colors[0]?.name)
 const photo = computed(() => props.product.colors.find((c) => c.name === picked.value)?.image ?? props.product.image)
 const percent = computed(() => percentOff(props.product.min_price_cents, props.product.compare_at_cents))
+/** The second photo is only downloaded for a card that the pointer reaches. */
+const visited = ref(false)
+const hoverReady = ref(false)
 const adding = ref(false)
 const choosing = ref<Product | null>(null)
 
@@ -42,10 +45,10 @@ async function add() {
 </script>
 
 <template>
-  <article class="group relative flex flex-col">
+  <article class="group relative flex flex-col" @pointerenter="visited = true">
     <div class="tile">
-      <ProductPhoto :src="photo" :alt="product.name" class="p-[7%] transition-[opacity,scale] duration-500 ease-out" :class="product.hover_image && !picked ? 'can-hover:group-hover:opacity-0' : 'can-hover:group-hover:scale-105'" />
-      <ProductPhoto v-if="product.hover_image && !picked" :src="product.hover_image" class="absolute inset-0 hidden p-[7%] opacity-0 transition-opacity duration-500 can-hover:block can-hover:group-hover:opacity-100" />
+      <ProductPhoto :src="photo" :alt="product.name" class="p-[7%] transition-[opacity,scale] duration-500 ease-out" :class="hoverReady && !picked ? 'can-hover:group-hover:opacity-0' : 'can-hover:group-hover:scale-105'" />
+      <ProductPhoto v-if="visited && product.hover_image && !picked" :src="product.hover_image" class="absolute inset-0 hidden p-[7%] opacity-0 transition-opacity duration-500 can-hover:block" :class="{ 'can-hover:group-hover:opacity-100': hoverReady }" @load="hoverReady = true" />
       <p class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1 text-sm font-semibold">
         <span v-if="product.stock === 0" class="rounded-md bg-ink px-2 py-0.5 text-white">Sold out</span>
         <span v-else-if="percent" class="rounded-md bg-foam px-2 py-0.5">{{ percent }}% off</span>
