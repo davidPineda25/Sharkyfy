@@ -20,9 +20,23 @@ class DemoCatalogSeeder extends Seeder
 {
     private const FOLDER = __DIR__.'/demo';
 
+    /** True when this database has the demo catalog, but not its latest products. */
+    public static function isOutdated(): bool
+    {
+        $codes = array_column(self::catalog()['products'], 'code');
+        $has = fn (string $code) => ProductVariantModel::withTrashed()->where('sku', 'like', $code.'-%')->exists();
+
+        return $has($codes[0]) && ! $has(end($codes));
+    }
+
+    private static function catalog(): array
+    {
+        return json_decode(file_get_contents(self::FOLDER.'/catalog.json'), true, flags: JSON_THROW_ON_ERROR);
+    }
+
     public function run(SaveCategory $saveCategory, SaveProduct $saveProduct): void
     {
-        $catalog = json_decode(file_get_contents(self::FOLDER.'/catalog.json'), true, flags: JSON_THROW_ON_ERROR);
+        $catalog = self::catalog();
         $media = Storage::disk(config('store.media_disk'));
 
         $categoryIds = [];

@@ -103,6 +103,54 @@
    "description": "Beds, carriers and play for the other owner of the house.",
    "color": "#A5F2E3",
    "photo": "pets.webp"
+  },
+  {
+   "name": "Wall art & clocks",
+   "slug": "wall-art-clocks",
+   "department": "Home & living",
+   "description": "Prints, canvases and clocks that finish a wall.",
+   "color": "#D6F7F0",
+   "photo": "wall-art-clocks.webp"
+  },
+  {
+   "name": "Fans & air",
+   "slug": "fans-air",
+   "department": "Tech",
+   "description": "Fans, coolers and heaters for every room.",
+   "color": "#A5F2E3",
+   "photo": "fans-air.webp"
+  },
+  {
+   "name": "Kids & toys",
+   "slug": "kids-toys",
+   "department": "Kids & music",
+   "description": "Wooden toys, soft friends and furniture their size.",
+   "color": "#CDE8E5",
+   "photo": "kids-toys.webp"
+  },
+  {
+   "name": "Music gear",
+   "slug": "music-gear",
+   "department": "Kids & music",
+   "description": "Stands, straps and small gear for practice at home.",
+   "color": "#7FE9D8",
+   "photo": "music-gear.webp"
+  },
+  {
+   "name": "Storage",
+   "slug": "storage",
+   "department": "Storage & tools",
+   "description": "Racks, baskets and shelves that keep things in place.",
+   "color": "#B9F3E8",
+   "photo": "storage.webp"
+  },
+  {
+   "name": "Tools & repair",
+   "slug": "tools-repair",
+   "department": "Storage & tools",
+   "description": "Tool sets and locks for repairs around the house.",
+   "color": "#CDE8E5",
+   "photo": "tools-repair.webp"
   }
  ],
  "products": [
@@ -6758,6 +6806,3655 @@
       "double-door-dog-crate-1.webp",
       "double-door-dog-crate-2.webp",
       "double-door-dog-crate-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1158",
+   "name": "Blush Canvas Storage Tote",
+   "slug": "blush-canvas-storage-tote",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Laundry, toys or shoes in one trip",
+   "description": "A wide canvas tote on a steel wire rim, so it stays open while you fill it. The coated lining wipes clean.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Cotton and polyester canvas"
+    },
+    {
+     "label": "Height",
+     "value": "37 cm"
+    },
+    {
+     "label": "Lining",
+     "value": "Water resistant"
+    }
+   ],
+   "price": 99000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Blush",
+     "hex": "#F3CFC5",
+     "photos": [
+      "blush-canvas-storage-tote-1.webp",
+      "blush-canvas-storage-tote-2.webp",
+      "blush-canvas-storage-tote-3.webp",
+      "blush-canvas-storage-tote-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1159",
+   "name": "Extending Shoe Rack, 4 Tiers",
+   "slug": "extending-shoe-rack-4-tiers",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Grows from narrow to wide",
+   "description": "Slide the sides apart when the collection grows. Textured bars keep heels and trainers from slipping.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Tiers",
+     "value": "4"
+    },
+    {
+     "label": "Assembly",
+     "value": "No tools needed"
+    }
+   ],
+   "price": 129000,
+   "was": 159000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Silver",
+     "hex": "#A9ACAD",
+     "photos": [
+      "extending-shoe-rack-4-tiers-1.webp",
+      "extending-shoe-rack-4-tiers-2.webp",
+      "extending-shoe-rack-4-tiers-3.webp",
+      "extending-shoe-rack-4-tiers-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1160",
+   "name": "Folding Fabric Cubes, Set of 4",
+   "slug": "folding-fabric-cubes-set-of-4",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Made for open shelves",
+   "description": "Four sturdy cubes with a metal eyelet to pull them out. They fold flat when you do not need them.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "27 x 27 x 27 cm"
+    },
+    {
+     "label": "Pieces",
+     "value": "4"
+    },
+    {
+     "label": "Material",
+     "value": "Fabric"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey",
+     "hex": "#8A9196",
+     "photos": [
+      "folding-fabric-cubes-set-of-4-1.webp",
+      "folding-fabric-cubes-set-of-4-2.webp",
+      "folding-fabric-cubes-set-of-4-3.webp",
+      "folding-fabric-cubes-set-of-4-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1161",
+   "name": "Five-Shelf Steel Rack",
+   "slug": "five-shelf-steel-rack",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "For the garage, pantry or workshop",
+   "description": "Shelves lock into the posts without bolts, and each one moves up or down to fit what you store.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "152 x 61 x 198 cm"
+    },
+    {
+     "label": "Shelves",
+     "value": "5"
+    },
+    {
+     "label": "Material",
+     "value": "Steel and aluminium"
+    }
+   ],
+   "price": 890000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Silver",
+     "hex": "#C3C6C8",
+     "photos": [
+      "five-shelf-steel-rack-1.webp",
+      "five-shelf-steel-rack-2.webp",
+      "five-shelf-steel-rack-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1162",
+   "name": "Rustic Wood Crates, Set of 3",
+   "slug": "rustic-wood-crates-set-of-3",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Three sizes that nest together",
+   "description": "Slatted hardwood crates with a metal base for books, blankets or firewood.",
+   "details": [
+    {
+     "label": "Largest",
+     "value": "42 x 42 x 33 cm"
+    },
+    {
+     "label": "Pieces",
+     "value": "3"
+    },
+    {
+     "label": "Material",
+     "value": "Hardwood and metal"
+    }
+   ],
+   "price": 289000,
+   "was": 339000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural wood",
+     "hex": "#B98A5E",
+     "photos": [
+      "rustic-wood-crates-set-of-3-1.webp",
+      "rustic-wood-crates-set-of-3-2.webp",
+      "rustic-wood-crates-set-of-3-3.webp",
+      "rustic-wood-crates-set-of-3-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1163",
+   "name": "Hanging Closet Shelf, 6 Tiers",
+   "slug": "hanging-closet-shelf-6-tiers",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Six shelves without a drill",
+   "description": "Two wide straps close around the closet rail. Good for sweaters, bags and shoes.",
+   "details": [
+    {
+     "label": "Tiers",
+     "value": "6"
+    },
+    {
+     "label": "Material",
+     "value": "Reinforced fabric"
+    },
+    {
+     "label": "Hangs from",
+     "value": "Any closet rail"
+    }
+   ],
+   "price": 79000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey",
+     "hex": "#8D8C89",
+     "photos": [
+      "hanging-closet-shelf-6-tiers-1.webp",
+      "hanging-closet-shelf-6-tiers-2.webp",
+      "hanging-closet-shelf-6-tiers-3.webp",
+      "hanging-closet-shelf-6-tiers-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1164",
+   "name": "Cubic Floating Shelves",
+   "slug": "cubic-floating-shelves",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Three frames, one piece of wall art",
+   "description": "Iron frames at different depths with warm wood bases. It arrives as a single unit, so it is easy to level.",
+   "details": [
+    {
+     "label": "Width",
+     "value": "89 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Iron and rubberwood"
+    },
+    {
+     "label": "Mounting",
+     "value": "Wall"
+    }
+   ],
+   "price": 349000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black and wood",
+     "hex": "#3A3431",
+     "photos": [
+      "cubic-floating-shelves-1.webp",
+      "cubic-floating-shelves-2.webp",
+      "cubic-floating-shelves-3.webp",
+      "cubic-floating-shelves-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1165",
+   "name": "Rope Handle Storage Basket",
+   "slug": "rope-handle-storage-basket",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Closes with a drawstring",
+   "description": "A structured basket with soft rope handles and a lining that hides what is inside.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Fabric"
+    },
+    {
+     "label": "Handles",
+     "value": "Cotton rope"
+    },
+    {
+     "label": "Folds",
+     "value": "Yes"
+    }
+   ],
+   "price": 75000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Charcoal",
+     "hex": "#6A6E75",
+     "photos": [
+      "rope-handle-storage-basket-1.webp",
+      "rope-handle-storage-basket-2.webp",
+      "rope-handle-storage-basket-3.webp",
+      "rope-handle-storage-basket-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1166",
+   "name": "Copper Wire Baskets, Set of 2",
+   "slug": "copper-wire-baskets-set-of-2",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "With leather-look handles",
+   "description": "Open wire baskets for towels, plants or magazines. The small one sits inside the large one.",
+   "details": [
+    {
+     "label": "Large",
+     "value": "40 x 34 cm"
+    },
+    {
+     "label": "Pieces",
+     "value": "2"
+    },
+    {
+     "label": "Material",
+     "value": "Metal"
+    }
+   ],
+   "price": 219000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Copper",
+     "hex": "#8A4F3A",
+     "photos": [
+      "copper-wire-baskets-set-of-2-1.webp",
+      "copper-wire-baskets-set-of-2-2.webp",
+      "copper-wire-baskets-set-of-2-3.webp",
+      "copper-wire-baskets-set-of-2-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1167",
+   "name": "Entryway Shoe Bench",
+   "slug": "entryway-shoe-bench",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Eighteen pairs and a place to sit",
+   "description": "Cubbies for the whole family under a solid top, so shoes stop at the door.",
+   "details": [
+    {
+     "label": "Width",
+     "value": "122 cm"
+    },
+    {
+     "label": "Cubbies",
+     "value": "18"
+    },
+    {
+     "label": "Material",
+     "value": "Wood"
+    }
+   ],
+   "price": 1190000,
+   "was": 1390000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#EFEDE8",
+     "photos": [
+      "entryway-shoe-bench-1.webp",
+      "entryway-shoe-bench-2.webp",
+      "entryway-shoe-bench-3.webp",
+      "entryway-shoe-bench-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1168",
+   "name": "Expandable Closet Organizer",
+   "slug": "expandable-closet-organizer",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "A full wardrobe without the wardrobe",
+   "description": "Two hanging rails and ten shelves that stretch to the width of your wall.",
+   "details": [
+    {
+     "label": "Shelves",
+     "value": "10"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Finish",
+     "value": "Black"
+    }
+   ],
+   "price": 749000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#26272A",
+     "photos": [
+      "expandable-closet-organizer-1.webp",
+      "expandable-closet-organizer-2.webp",
+      "expandable-closet-organizer-3.webp",
+      "expandable-closet-organizer-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1169",
+   "name": "Five-Hook Coat Rack",
+   "slug": "five-hook-coat-rack",
+   "categories": [
+    "Storage"
+   ],
+   "tagline": "Pine board, black hooks",
+   "description": "A simple rail for coats, bags and leashes, ready to screw to the wall.",
+   "details": [
+    {
+     "label": "Hooks",
+     "value": "5"
+    },
+    {
+     "label": "Material",
+     "value": "Wood and metal"
+    },
+    {
+     "label": "Holds",
+     "value": "2 kg per hook"
+    }
+   ],
+   "price": 69000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural",
+     "hex": "#D9BE93",
+     "photos": [
+      "five-hook-coat-rack-1.webp",
+      "five-hook-coat-rack-2.webp",
+      "five-hook-coat-rack-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1170",
+   "name": "Noir Brass Wall Clock",
+   "slug": "noir-brass-wall-clock",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "Raised numbers on deep black",
+   "description": "Four brass numerals on a deep black face, large enough to read from across the room.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "46 cm"
+    },
+    {
+     "label": "Material",
+     "value": "MDF and metal"
+    },
+    {
+     "label": "Battery",
+     "value": "1 AA, not included"
+    }
+   ],
+   "price": 259000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black and brass",
+     "hex": "#1D1A1C",
+     "photos": [
+      "noir-brass-wall-clock-1.webp",
+      "noir-brass-wall-clock-2.webp",
+      "noir-brass-wall-clock-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1171",
+   "name": "New York City Map Print",
+   "slug": "new-york-city-map-print",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "Every block of Manhattan",
+   "description": "The street map of New York in black and silver, printed on wood and set in a gold frame.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "51 x 51 cm"
+    },
+    {
+     "label": "Print",
+     "value": "On wood"
+    },
+    {
+     "label": "Frame",
+     "value": "Gold"
+    }
+   ],
+   "price": 279000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Gold frame",
+     "hex": "#B8954F",
+     "photos": [
+      "new-york-city-map-print-1.webp",
+      "new-york-city-map-print-2.webp",
+      "new-york-city-map-print-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1172",
+   "name": "Arizona Horizon Print",
+   "slug": "arizona-horizon-print",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "A calm desert at wall size",
+   "description": "Soft sand and sky on cotton paper. It hangs from two oak rails, with no frame and no glass.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "102 x 152 cm"
+    },
+    {
+     "label": "Paper",
+     "value": "Cotton, archival ink"
+    },
+    {
+     "label": "Hanger",
+     "value": "Oak"
+    }
+   ],
+   "price": 459000,
+   "was": 539000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Sand",
+     "hex": "#D8C9B6",
+     "photos": [
+      "arizona-horizon-print-1.webp",
+      "arizona-horizon-print-2.webp",
+      "arizona-horizon-print-3.webp",
+      "arizona-horizon-print-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1173",
+   "name": "Dot Wall Clock",
+   "slug": "dot-wall-clock",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "Four numbers and silence",
+   "description": "A clean white face with a quiet movement for the bedroom or the office.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "30 cm"
+    },
+    {
+     "label": "Movement",
+     "value": "Silent"
+    },
+    {
+     "label": "Battery",
+     "value": "1 AA, not included"
+    }
+   ],
+   "price": 85000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#222324",
+     "photos": [
+      "dot-wall-clock-1.webp",
+      "dot-wall-clock-2.webp",
+      "dot-wall-clock-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1174",
+   "name": "Sea Breeze Canvas",
+   "slug": "sea-breeze-canvas",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "The shore in five colors",
+   "description": "An abstract coast in greens and blues, stretched by hand in a slim silver frame.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "45 x 55 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Canvas"
+    },
+    {
+     "label": "Frame",
+     "value": "Silver"
+    }
+   ],
+   "price": 229000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Blue",
+     "hex": "#4E9CCB",
+     "photos": [
+      "sea-breeze-canvas-1.webp",
+      "sea-breeze-canvas-2.webp",
+      "sea-breeze-canvas-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1175",
+   "name": "Teal Facets Print",
+   "slug": "teal-facets-print",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "Gold lines over deep teal",
+   "description": "A geometric print that carries a whole wall. Cotton paper between two oak rails.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "102 x 152 cm"
+    },
+    {
+     "label": "Paper",
+     "value": "Cotton, archival ink"
+    },
+    {
+     "label": "Hanger",
+     "value": "Oak"
+    }
+   ],
+   "price": 459000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Teal",
+     "hex": "#0E8E96",
+     "photos": [
+      "teal-facets-print-1.webp",
+      "teal-facets-print-2.webp",
+      "teal-facets-print-3.webp",
+      "teal-facets-print-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1176",
+   "name": "Copper Retro Clock",
+   "slug": "copper-retro-clock",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "Warm metal from edge to edge",
+   "description": "A brushed copper face with a matching rim and thin black hands.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "30 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Steel and glass"
+    },
+    {
+     "label": "Battery",
+     "value": "1 AA, not included"
+    }
+   ],
+   "price": 189000,
+   "was": 219000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Copper",
+     "hex": "#C98B6B",
+     "photos": [
+      "copper-retro-clock-1.webp",
+      "copper-retro-clock-2.webp",
+      "copper-retro-clock-3.webp",
+      "copper-retro-clock-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1177",
+   "name": "Blue Tile Print",
+   "slug": "blue-tile-print",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "Inspired by Moroccan tiles",
+   "description": "An ink blue pattern with a wide white mat behind glass.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "56 x 56 cm"
+    },
+    {
+     "label": "Print",
+     "value": "On paper, behind glass"
+    },
+    {
+     "label": "Frame",
+     "value": "White"
+    }
+   ],
+   "price": 249000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Blue and white",
+     "hex": "#24407F",
+     "photos": [
+      "blue-tile-print-1.webp",
+      "blue-tile-print-2.webp",
+      "blue-tile-print-3.webp",
+      "blue-tile-print-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1178",
+   "name": "Teal Drops Print",
+   "slug": "teal-drops-print",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "Forty strokes of watercolor",
+   "description": "Rows of teal and blue brush marks on white. It looks right alone or in a group.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "81 x 81 cm"
+    },
+    {
+     "label": "Print",
+     "value": "On paper, behind glass"
+    },
+    {
+     "label": "Frame",
+     "value": "White wood"
+    }
+   ],
+   "price": 389000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Teal",
+     "hex": "#1C8C93",
+     "photos": [
+      "teal-drops-print-1.webp",
+      "teal-drops-print-2.webp",
+      "teal-drops-print-3.webp",
+      "teal-drops-print-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1179",
+   "name": "Gold Leaf Abstract Canvas",
+   "slug": "gold-leaf-abstract-canvas",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "Painted details by hand",
+   "description": "Blue and white movement with a vein of gold leaf applied by hand.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "61 x 91 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Canvas"
+    },
+    {
+     "label": "Finish",
+     "value": "Hand-painted gold"
+    }
+   ],
+   "price": 329000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Blue and gold",
+     "hex": "#7C93B8",
+     "photos": [
+      "gold-leaf-abstract-canvas-1.webp",
+      "gold-leaf-abstract-canvas-2.webp",
+      "gold-leaf-abstract-canvas-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1180",
+   "name": "Skyline Retro Print",
+   "slug": "skyline-retro-print",
+   "categories": [
+    "Wall art & clocks"
+   ],
+   "tagline": "The Empire State in pastels",
+   "description": "A mid-century view of New York in teal and pink with a frame that looks like aged wood.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "53 x 69 cm"
+    },
+    {
+     "label": "Print",
+     "value": "On paper"
+    },
+    {
+     "label": "Frame",
+     "value": "Wood look"
+    }
+   ],
+   "price": 199000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Teal and pink",
+     "hex": "#D98C74",
+     "photos": [
+      "skyline-retro-print-1.webp",
+      "skyline-retro-print-2.webp",
+      "skyline-retro-print-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1181",
+   "name": "Complete Home Tool Set, 115 Pieces",
+   "slug": "complete-home-tool-set-115-pieces",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "The first set to own",
+   "description": "Hammer, pliers, bits, a level and a tape measure, all in a bag with a shoulder strap.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "115"
+    },
+    {
+     "label": "Material",
+     "value": "Chrome vanadium steel"
+    },
+    {
+     "label": "Includes",
+     "value": "Carry bag"
+    }
+   ],
+   "price": 389000,
+   "was": 449000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black and grey",
+     "hex": "#3B3C3E",
+     "photos": [
+      "complete-home-tool-set-115-pieces-1.webp",
+      "complete-home-tool-set-115-pieces-2.webp",
+      "complete-home-tool-set-115-pieces-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1182",
+   "name": "Household Tool Case, 48 Pieces",
+   "slug": "household-tool-case-48-pieces",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "Everything in its slot",
+   "description": "The tools for most repairs in a case that shows right away what is missing.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "48"
+    },
+    {
+     "label": "Material",
+     "value": "Alloy steel"
+    },
+    {
+     "label": "Includes",
+     "value": "Hard case"
+    }
+   ],
+   "price": 249000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#2A2B2C",
+     "photos": [
+      "household-tool-case-48-pieces-1.webp",
+      "household-tool-case-48-pieces-2.webp",
+      "household-tool-case-48-pieces-3.webp",
+      "household-tool-case-48-pieces-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1183",
+   "name": "Locking Face Clamp",
+   "slug": "locking-face-clamp",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "A third hand for wood joints",
+   "description": "Wide jaws press two boards together and lock with one squeeze.",
+   "details": [
+    {
+     "label": "Length",
+     "value": "28 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Handle",
+     "value": "Soft grip"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Steel",
+     "hex": "#B7AFA4",
+     "photos": [
+      "locking-face-clamp-1.webp",
+      "locking-face-clamp-2.webp",
+      "locking-face-clamp-3.webp",
+      "locking-face-clamp-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1184",
+   "name": "Hammer Set, 5 Pieces",
+   "slug": "hammer-set-5-pieces",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "One for each kind of hit",
+   "description": "Two ball-peen hammers, a cross-peen, a sledge and a rubber mallet with shock-absorbing handles.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "5"
+    },
+    {
+     "label": "Heads",
+     "value": "Forged steel and rubber"
+    },
+    {
+     "label": "Handles",
+     "value": "Fiberglass"
+    }
+   ],
+   "price": 299000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black and grey",
+     "hex": "#55585B",
+     "photos": [
+      "hammer-set-5-pieces-1.webp",
+      "hammer-set-5-pieces-2.webp",
+      "hammer-set-5-pieces-3.webp",
+      "hammer-set-5-pieces-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1185",
+   "name": "Folding Sawhorses, Set of 2",
+   "slug": "folding-sawhorses-set-of-2",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "A workbench anywhere",
+   "description": "Unfold them, lay a board on top and start. They fold flat behind a door.",
+   "details": [
+    {
+     "label": "Holds",
+     "value": "225 kg the pair"
+    },
+    {
+     "label": "Pieces",
+     "value": "2"
+    },
+    {
+     "label": "Assembly",
+     "value": "None"
+    }
+   ],
+   "price": 259000,
+   "was": 299000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey and orange",
+     "hex": "#E2632B",
+     "photos": [
+      "folding-sawhorses-set-of-2-1.webp",
+      "folding-sawhorses-set-of-2-2.webp",
+      "folding-sawhorses-set-of-2-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1186",
+   "name": "Ratcheting Wrench Set, 7 Pieces",
+   "slug": "ratcheting-wrench-set-7-pieces",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "Turns in tight corners",
+   "description": "A fine ratchet needs only a five-degree swing, so it works where a normal wrench does not.",
+   "details": [
+    {
+     "label": "Sizes",
+     "value": "8 to 19 mm"
+    },
+    {
+     "label": "Pieces",
+     "value": "7"
+    },
+    {
+     "label": "Material",
+     "value": "Chrome vanadium steel"
+    }
+   ],
+   "price": 219000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Chrome",
+     "hex": "#C2C5C8",
+     "photos": [
+      "ratcheting-wrench-set-7-pieces-1.webp",
+      "ratcheting-wrench-set-7-pieces-2.webp",
+      "ratcheting-wrench-set-7-pieces-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1187",
+   "name": "Socket Set with Case",
+   "slug": "socket-set-with-case",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "Quick release, both ways",
+   "description": "Metric and inch sockets with a reversible ratchet, sorted in a hard case.",
+   "details": [
+    {
+     "label": "Drives",
+     "value": "Metric and inch"
+    },
+    {
+     "label": "Material",
+     "value": "Chrome vanadium steel"
+    },
+    {
+     "label": "Includes",
+     "value": "Hard case"
+    }
+   ],
+   "price": 459000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#222324",
+     "photos": [
+      "socket-set-with-case-1.webp",
+      "socket-set-with-case-2.webp",
+      "socket-set-with-case-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1188",
+   "name": "Keypad Deadbolt Lock",
+   "slug": "keypad-deadbolt-lock",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "Leave the keys inside",
+   "description": "Open the door with a code. It locks itself and warns you when the batteries run low.",
+   "details": [
+    {
+     "label": "Opens with",
+     "value": "Code or key"
+    },
+    {
+     "label": "Finish",
+     "value": "Oil-rubbed bronze"
+    },
+    {
+     "label": "Auto-lock",
+     "value": "Yes"
+    }
+   ],
+   "price": 389000,
+   "was": 449000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Bronze",
+     "hex": "#2E2B2A",
+     "photos": [
+      "keypad-deadbolt-lock-1.webp",
+      "keypad-deadbolt-lock-2.webp",
+      "keypad-deadbolt-lock-3.webp",
+      "keypad-deadbolt-lock-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1189",
+   "name": "Combination Padlock",
+   "slug": "combination-padlock",
+   "categories": [
+    "Tools & repair"
+   ],
+   "tagline": "No key to lose",
+   "description": "A four-digit code you choose, in a weather-resistant body for lockers, sheds and gates.",
+   "details": [
+    {
+     "label": "Shackle",
+     "value": "7.9 mm"
+    },
+    {
+     "label": "Code",
+     "value": "4 digits"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor and outdoor"
+    }
+   ],
+   "price": 65000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1F2022",
+     "photos": [
+      "combination-padlock-1.webp",
+      "combination-padlock-2.webp",
+      "combination-padlock-3.webp",
+      "combination-padlock-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1190",
+   "name": "Wild Elephant Plush",
+   "slug": "wild-elephant-plush",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "Thirty centimetres of hug",
+   "description": "Textured fur, soft tusks and a tail with a tuft. Machine or hand wash.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "30 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Care",
+     "value": "Machine wash"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey",
+     "hex": "#5C5F60",
+     "photos": [
+      "wild-elephant-plush-1.webp",
+      "wild-elephant-plush-2.webp",
+      "wild-elephant-plush-3.webp",
+      "wild-elephant-plush-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1191",
+   "name": "Solid Wood Kids Table and 2 Chairs",
+   "slug": "solid-wood-kids-table-and-2-chairs",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "Their own place to draw",
+   "description": "Rounded pine furniture at the right height for small feet to touch the floor.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "3"
+    },
+    {
+     "label": "Material",
+     "value": "Solid wood"
+    },
+    {
+     "label": "Assembly",
+     "value": "20 minutes"
+    }
+   ],
+   "price": 489000,
+   "was": 559000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural",
+     "hex": "#E3C68D",
+     "photos": [
+      "solid-wood-kids-table-and-2-chairs-1.webp",
+      "solid-wood-kids-table-and-2-chairs-2.webp",
+      "solid-wood-kids-table-and-2-chairs-3.webp",
+      "solid-wood-kids-table-and-2-chairs-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1192",
+   "name": "Color Kids Table and 4 Chairs",
+   "slug": "color-kids-table-and-4-chairs",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "A chair for each friend",
+   "description": "A natural table with four painted chairs that make it easy to pick a favorite.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "5"
+    },
+    {
+     "label": "Material",
+     "value": "Wood"
+    },
+    {
+     "label": "Assembly",
+     "value": "30 minutes"
+    }
+   ],
+   "price": 649000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Multicolor",
+     "hex": "#E8C832",
+     "photos": [
+      "color-kids-table-and-4-chairs-1.webp",
+      "color-kids-table-and-4-chairs-2.webp",
+      "color-kids-table-and-4-chairs-3.webp",
+      "color-kids-table-and-4-chairs-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1193",
+   "name": "Sliceable Wooden Food Set",
+   "slug": "sliceable-wooden-food-set",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "The sound of a real kitchen",
+   "description": "Fruit, vegetables and more that stick together and come apart with a wooden knife.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Rubberwood"
+    },
+    {
+     "label": "From",
+     "value": "18 months"
+    },
+    {
+     "label": "Includes",
+     "value": "Board and knife"
+    }
+   ],
+   "price": 159000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Multicolor",
+     "hex": "#E58A3A",
+     "photos": [
+      "sliceable-wooden-food-set-1.webp",
+      "sliceable-wooden-food-set-2.webp",
+      "sliceable-wooden-food-set-3.webp",
+      "sliceable-wooden-food-set-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1194",
+   "name": "Wooden City Vehicles, Set of 6",
+   "slug": "wooden-city-vehicles-set-of-6",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "Six small trucks with big jobs",
+   "description": "A fire engine, an excavator, a mixer and three more, with smooth wheels for any floor.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "6"
+    },
+    {
+     "label": "Material",
+     "value": "Rubberwood"
+    },
+    {
+     "label": "From",
+     "value": "12 months"
+    }
+   ],
+   "price": 179000,
+   "was": 209000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Multicolor",
+     "hex": "#E05A33",
+     "photos": [
+      "wooden-city-vehicles-set-of-6-1.webp",
+      "wooden-city-vehicles-set-of-6-2.webp",
+      "wooden-city-vehicles-set-of-6-3.webp",
+      "wooden-city-vehicles-set-of-6-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1195",
+   "name": "First Orchestra Set",
+   "slug": "first-orchestra-set",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "Six instruments, no lessons",
+   "description": "A drum, a xylophone, maracas and more to find out what makes each sound.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "6"
+    },
+    {
+     "label": "Material",
+     "value": "Rubberwood"
+    },
+    {
+     "label": "From",
+     "value": "18 months"
+    }
+   ],
+   "price": 219000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Multicolor",
+     "hex": "#F0B429",
+     "photos": [
+      "first-orchestra-set-1.webp",
+      "first-orchestra-set-2.webp",
+      "first-orchestra-set-3.webp",
+      "first-orchestra-set-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1196",
+   "name": "Giant Honey Teddy Bear",
+   "slug": "giant-honey-teddy-bear",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "Big enough to lean on",
+   "description": "A huge soft bear with a polka dot bow. It takes up a whole armchair, and that is the point.",
+   "details": [
+    {
+     "label": "Seated height",
+     "value": "80 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Care",
+     "value": "Hand wash"
+    }
+   ],
+   "price": 199000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Honey",
+     "hex": "#C98F4A",
+     "photos": [
+      "giant-honey-teddy-bear-1.webp",
+      "giant-honey-teddy-bear-2.webp",
+      "giant-honey-teddy-bear-3.webp",
+      "giant-honey-teddy-bear-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1197",
+   "name": "Little Penguin Plush",
+   "slug": "little-penguin-plush",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "Fits in a school bag",
+   "description": "Round, soft and easy to carry everywhere.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "19 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Care",
+     "value": "Hand wash"
+    }
+   ],
+   "price": 45000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey and white",
+     "hex": "#83838A",
+     "photos": [
+      "little-penguin-plush-1.webp",
+      "little-penguin-plush-2.webp",
+      "little-penguin-plush-3.webp",
+      "little-penguin-plush-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1198",
+   "name": "Fennec Fox Plush",
+   "slug": "fennec-fox-plush",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "All ears",
+   "description": "A desert fox with oversized ears and a very soft tail.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "26 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Care",
+     "value": "Machine wash"
+    }
+   ],
+   "price": 79000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Sand",
+     "hex": "#D9B98C",
+     "photos": [
+      "fennec-fox-plush-1.webp",
+      "fennec-fox-plush-2.webp",
+      "fennec-fox-plush-3.webp",
+      "fennec-fox-plush-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1199",
+   "name": "Counting and Stacking Blocks",
+   "slug": "counting-and-stacking-blocks",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "Numbers you can hold",
+   "description": "Five wooden games to nest, sort, count and build stairs with.",
+   "details": [
+    {
+     "label": "Games",
+     "value": "5"
+    },
+    {
+     "label": "Material",
+     "value": "Rubberwood"
+    },
+    {
+     "label": "From",
+     "value": "18 months"
+    }
+   ],
+   "price": 189000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Multicolor",
+     "hex": "#4DA9D8",
+     "photos": [
+      "counting-and-stacking-blocks-1.webp",
+      "counting-and-stacking-blocks-2.webp",
+      "counting-and-stacking-blocks-3.webp",
+      "counting-and-stacking-blocks-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1200",
+   "name": "Classroom Cubby, 8 Spaces",
+   "slug": "classroom-cubby-8-spaces",
+   "categories": [
+    "Kids & toys"
+   ],
+   "tagline": "Low enough to tidy up alone",
+   "description": "Solid pine cubbies for books, boxes and backpacks, with an anchor for the wall.",
+   "details": [
+    {
+     "label": "Spaces",
+     "value": "8"
+    },
+    {
+     "label": "Material",
+     "value": "Solid pine"
+    },
+    {
+     "label": "Assembly",
+     "value": "Required"
+    }
+   ],
+   "price": 890000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural",
+     "hex": "#E6CF97",
+     "photos": [
+      "classroom-cubby-8-spaces-1.webp",
+      "classroom-cubby-8-spaces-2.webp",
+      "classroom-cubby-8-spaces-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1201",
+   "name": "Guitar Foot Stool",
+   "slug": "guitar-foot-stool",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "Four heights, folds flat",
+   "description": "Raises the knee for a relaxed posture. The rubber top does not slip.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "13 to 25 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Metal"
+    },
+    {
+     "label": "Folds",
+     "value": "Yes"
+    }
+   ],
+   "price": 69000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#232324",
+     "photos": [
+      "guitar-foot-stool-1.webp",
+      "guitar-foot-stool-2.webp",
+      "guitar-foot-stool-3.webp",
+      "guitar-foot-stool-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1202",
+   "name": "Double-X Keyboard Stand",
+   "slug": "double-x-keyboard-stand",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "Steady for sitting or standing",
+   "description": "Two crossed frames stop the wobble while you play. The height locks with one handle.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "70 to 97 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Fits",
+     "value": "Most keyboards"
+    }
+   ],
+   "price": 189000,
+   "was": 219000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#242628",
+     "photos": [
+      "double-x-keyboard-stand-1.webp",
+      "double-x-keyboard-stand-2.webp",
+      "double-x-keyboard-stand-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1203",
+   "name": "Z-Frame Keyboard Stand",
+   "slug": "z-frame-keyboard-stand",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "More room for your knees",
+   "description": "An open Z shape for playing seated for hours.",
+   "details": [
+    {
+     "label": "Position",
+     "value": "Seated"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Assembly",
+     "value": "Required"
+    }
+   ],
+   "price": 229000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#232426",
+     "photos": [
+      "z-frame-keyboard-stand-1.webp",
+      "z-frame-keyboard-stand-2.webp",
+      "z-frame-keyboard-stand-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1204",
+   "name": "Woven Guitar Strap",
+   "slug": "woven-guitar-strap",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "Leather ends, wide band",
+   "description": "Spreads the weight across the shoulder and stays where you leave it.",
+   "details": [
+    {
+     "label": "Width",
+     "value": "5 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Woven fabric and leather"
+    },
+    {
+     "label": "Includes",
+     "value": "3 pick holders"
+    }
+   ],
+   "price": 49000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Brown",
+     "hex": "#5A463A",
+     "photos": [
+      "woven-guitar-strap-1.webp",
+      "woven-guitar-strap-2.webp",
+      "woven-guitar-strap-3.webp",
+      "woven-guitar-strap-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1205",
+   "name": "Guitar Wall Hangers, Set of 3",
+   "slug": "guitar-wall-hangers-set-of-3",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "Locks when the guitar goes in",
+   "description": "The arms close by themselves with the weight of the instrument.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "3"
+    },
+    {
+     "label": "Fits",
+     "value": "Guitar, bass and ukulele"
+    },
+    {
+     "label": "Includes",
+     "value": "Screws"
+    }
+   ],
+   "price": 99000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#222222",
+     "photos": [
+      "guitar-wall-hangers-set-of-3-1.webp",
+      "guitar-wall-hangers-set-of-3-2.webp",
+      "guitar-wall-hangers-set-of-3-3.webp",
+      "guitar-wall-hangers-set-of-3-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1206",
+   "name": "Orchestra Music Stand",
+   "slug": "orchestra-music-stand",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "Holds a full score",
+   "description": "A wide tray with a locking tilt on a folding tripod.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "64 to 110 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Folds",
+     "value": "Yes"
+    }
+   ],
+   "price": 139000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#252627",
+     "photos": [
+      "orchestra-music-stand-1.webp",
+      "orchestra-music-stand-2.webp",
+      "orchestra-music-stand-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1207",
+   "name": "Mechanical Metronome",
+   "slug": "mechanical-metronome",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "Wind it up and play",
+   "description": "The classic pyramid with a pendulum you can see and hear. No batteries.",
+   "details": [
+    {
+     "label": "Tempo",
+     "value": "40 to 208 bpm"
+    },
+    {
+     "label": "Movement",
+     "value": "Steel, wind-up"
+    },
+    {
+     "label": "Batteries",
+     "value": "None"
+    }
+   ],
+   "price": 149000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1E1F20",
+     "photos": [
+      "mechanical-metronome-1.webp",
+      "mechanical-metronome-2.webp",
+      "mechanical-metronome-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1208",
+   "name": "Maple Drumsticks, 2 Pairs",
+   "slug": "maple-drumsticks-2-pairs",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "Size 5A for every style",
+   "description": "Light maple sticks with an oval tip and a smooth finish.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "5A"
+    },
+    {
+     "label": "Pairs",
+     "value": "2"
+    },
+    {
+     "label": "Material",
+     "value": "Maple"
+    }
+   ],
+   "price": 45000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Maple",
+     "hex": "#E2C79A",
+     "photos": [
+      "maple-drumsticks-2-pairs-1.webp",
+      "maple-drumsticks-2-pairs-2.webp",
+      "maple-drumsticks-2-pairs-3.webp",
+      "maple-drumsticks-2-pairs-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1209",
+   "name": "Pocket Tuner and Metronome",
+   "slug": "pocket-tuner-and-metronome",
+   "categories": [
+    "Music gear"
+   ],
+   "tagline": "Three tools in one",
+   "description": "Tunes, keeps time and plays a reference note for guitar, bass, violin or ukulele.",
+   "details": [
+    {
+     "label": "Range",
+     "value": "A0 to C8"
+    },
+    {
+     "label": "Tempo",
+     "value": "30 to 250 bpm"
+    },
+    {
+     "label": "Includes",
+     "value": "Clip microphone"
+    }
+   ],
+   "price": 89000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#26272A",
+     "photos": [
+      "pocket-tuner-and-metronome-1.webp",
+      "pocket-tuner-and-metronome-2.webp",
+      "pocket-tuner-and-metronome-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1210",
+   "name": "Nickel Ceiling Fan with Light",
+   "slug": "nickel-ceiling-fan-with-light",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Four blades and a soft glow",
+   "description": "A frosted globe under brushed blades, with a remote for the speed and the light.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "132 cm"
+    },
+    {
+     "label": "Light",
+     "value": "LED"
+    },
+    {
+     "label": "Control",
+     "value": "Remote"
+    }
+   ],
+   "price": 790000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Brushed nickel",
+     "hex": "#A8A5A0",
+     "photos": [
+      "nickel-ceiling-fan-with-light-1.webp",
+      "nickel-ceiling-fan-with-light-2.webp",
+      "nickel-ceiling-fan-with-light-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1211",
+   "name": "Matte Black Ceiling Fan",
+   "slug": "matte-black-ceiling-fan",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Sits close to the ceiling",
+   "description": "Straight blades and an integrated light for rooms where height matters.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "132 cm"
+    },
+    {
+     "label": "Light",
+     "value": "LED"
+    },
+    {
+     "label": "Control",
+     "value": "Remote"
+    }
+   ],
+   "price": 890000,
+   "was": 990000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Matte black",
+     "hex": "#1C1D1E",
+     "photos": [
+      "matte-black-ceiling-fan-1.webp",
+      "matte-black-ceiling-fan-2.webp",
+      "matte-black-ceiling-fan-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1212",
+   "name": "Propeller Ceiling Fan",
+   "slug": "propeller-ceiling-fan",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Three carved wood-tone blades",
+   "description": "A Scandinavian shape that moves plenty of air without the noise.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "132 cm"
+    },
+    {
+     "label": "Light",
+     "value": "LED"
+    },
+    {
+     "label": "Blades",
+     "value": "3"
+    }
+   ],
+   "price": 850000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Wood and black",
+     "hex": "#C58A43",
+     "photos": [
+      "propeller-ceiling-fan-1.webp",
+      "propeller-ceiling-fan-2.webp",
+      "propeller-ceiling-fan-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1213",
+   "name": "Dual Blade Pedestal Fan",
+   "slug": "dual-blade-pedestal-fan",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Quiet enough to sleep",
+   "description": "Two sets of blades push the air farther. Timer, three speeds and a remote.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "41 cm"
+    },
+    {
+     "label": "Speeds",
+     "value": "3"
+    },
+    {
+     "label": "Control",
+     "value": "Remote"
+    }
+   ],
+   "price": 329000,
+   "was": 389000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#202122",
+     "photos": [
+      "dual-blade-pedestal-fan-1.webp",
+      "dual-blade-pedestal-fan-2.webp",
+      "dual-blade-pedestal-fan-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1214",
+   "name": "Slim Tower Fan",
+   "slug": "slim-tower-fan",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Fits in the corner",
+   "description": "Swings side to side and takes less floor than a chair leg.",
+   "details": [
+    {
+     "label": "Speeds",
+     "value": "3"
+    },
+    {
+     "label": "Modes",
+     "value": "Normal, natural and sleep"
+    },
+    {
+     "label": "Control",
+     "value": "Remote"
+    }
+   ],
+   "price": 279000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1D1E20",
+     "photos": [
+      "slim-tower-fan-1.webp",
+      "slim-tower-fan-2.webp",
+      "slim-tower-fan-3.webp",
+      "slim-tower-fan-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1215",
+   "name": "Ceramic Space Heater",
+   "slug": "ceramic-space-heater",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Warm feet in two minutes",
+   "description": "It swings, holds the temperature and turns itself off if it falls.",
+   "details": [
+    {
+     "label": "Power",
+     "value": "1500 W"
+    },
+    {
+     "label": "Modes",
+     "value": "Low, high and fan"
+    },
+    {
+     "label": "Safety",
+     "value": "Tip-over shut-off"
+    }
+   ],
+   "price": 219000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#232325",
+     "photos": [
+      "ceramic-space-heater-1.webp",
+      "ceramic-space-heater-2.webp",
+      "ceramic-space-heater-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1216",
+   "name": "Workshop Drum Fan",
+   "slug": "workshop-drum-fan",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Serious air for big rooms",
+   "description": "Metal blades and a tilting frame for garages, gyms and warehouses.",
+   "details": [
+    {
+     "label": "Diameter",
+     "value": "51 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Metal"
+    },
+    {
+     "label": "Tilts",
+     "value": "Yes"
+    }
+   ],
+   "price": 419000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#26282A",
+     "photos": [
+      "workshop-drum-fan-1.webp",
+      "workshop-drum-fan-2.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1217",
+   "name": "3-in-1 Air Cooler",
+   "slug": "3-in-1-air-cooler",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Cools, humidifies and filters",
+   "description": "Fill the tank, add the ice packs and let it run with the timer.",
+   "details": [
+    {
+     "label": "Speeds",
+     "value": "3"
+    },
+    {
+     "label": "Timer",
+     "value": "Up to 7 hours"
+    },
+    {
+     "label": "Includes",
+     "value": "2 ice packs"
+    }
+   ],
+   "price": 649000,
+   "was": 729000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#ECEEEF",
+     "photos": [
+      "3-in-1-air-cooler-1.webp",
+      "3-in-1-air-cooler-2.webp",
+      "3-in-1-air-cooler-3.webp",
+      "3-in-1-air-cooler-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1218",
+   "name": "Portable Air Conditioner",
+   "slug": "portable-air-conditioner",
+   "categories": [
+    "Fans & air"
+   ],
+   "tagline": "Rolls from room to room",
+   "description": "Cools and dries the air. The window kit is in the box.",
+   "details": [
+    {
+     "label": "Capacity",
+     "value": "12,000 BTU"
+    },
+    {
+     "label": "Covers",
+     "value": "50 m²"
+    },
+    {
+     "label": "Control",
+     "value": "Remote"
+    }
+   ],
+   "price": 2190000,
+   "was": 2490000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#EDEFF1",
+     "photos": [
+      "portable-air-conditioner-1.webp",
+      "portable-air-conditioner-2.webp",
+      "portable-air-conditioner-3.webp",
+      "portable-air-conditioner-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1219",
+   "name": "Rosette Cat Ottoman",
+   "slug": "rosette-cat-ottoman",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "A stool for you, a cave for the cat",
+   "description": "Plush outside and inside, on four solid wood legs.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "MDF and plush"
+    },
+    {
+     "label": "Legs",
+     "value": "Wood"
+    },
+    {
+     "label": "Assembly",
+     "value": "Tool-free"
+    }
+   ],
+   "price": 259000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Pink",
+     "hex": "#EFA9B5",
+     "photos": [
+      "rosette-cat-ottoman-1.webp",
+      "rosette-cat-ottoman-2.webp",
+      "rosette-cat-ottoman-3.webp",
+      "rosette-cat-ottoman-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1220",
+   "name": "Raised Mesh Dog Bed",
+   "slug": "raised-mesh-dog-bed",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "Air on every side",
+   "description": "A breathable mesh that keeps dogs off the hot or damp floor.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "110 x 65 x 19 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Steel and mesh"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor and outdoor"
+    }
+   ],
+   "price": 159000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Green",
+     "hex": "#1E7A4C",
+     "photos": [
+      "raised-mesh-dog-bed-1.webp",
+      "raised-mesh-dog-bed-2.webp",
+      "raised-mesh-dog-bed-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1221",
+   "name": "Cozy Cave Pet Bed",
+   "slug": "cozy-cave-pet-bed",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "For dogs that burrow",
+   "description": "A soft hood over a fleece cushion. The cover comes off for washing.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "Medium"
+    },
+    {
+     "label": "Material",
+     "value": "Microfiber and sherpa"
+    },
+    {
+     "label": "Care",
+     "value": "Washable"
+    }
+   ],
+   "price": 189000,
+   "was": 219000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Tan",
+     "hex": "#A5673F",
+     "photos": [
+      "cozy-cave-pet-bed-1.webp",
+      "cozy-cave-pet-bed-2.webp",
+      "cozy-cave-pet-bed-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1222",
+   "name": "Teepee Cat Bed",
+   "slug": "teepee-cat-bed",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "A small tent with a pillow",
+   "description": "High walls that keep their shape and a cushion with two sides.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "35 x 35 x 40 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Foam and polyester"
+    },
+    {
+     "label": "Care",
+     "value": "Machine wash"
+    }
+   ],
+   "price": 119000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Beige",
+     "hex": "#E3CDB4",
+     "photos": [
+      "teepee-cat-bed-1.webp",
+      "teepee-cat-bed-2.webp",
+      "teepee-cat-bed-3.webp",
+      "teepee-cat-bed-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1223",
+   "name": "Triple Sisal Scratching Post",
+   "slug": "triple-sisal-scratching-post",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "Three posts save one sofa",
+   "description": "Natural sisal at three heights and a ball that swings back.",
+   "details": [
+    {
+     "label": "Height",
+     "value": "49 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Sisal and MDF"
+    },
+    {
+     "label": "For",
+     "value": "Cats up to 6.5 kg"
+    }
+   ],
+   "price": 139000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Natural",
+     "hex": "#C9AE8C",
+     "photos": [
+      "triple-sisal-scratching-post-1.webp",
+      "triple-sisal-scratching-post-2.webp",
+      "triple-sisal-scratching-post-3.webp",
+      "triple-sisal-scratching-post-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1224",
+   "name": "Six-Meal Automatic Feeder",
+   "slug": "six-meal-automatic-feeder",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "Dinner on time, even if you are late",
+   "description": "A timer turns the plate to the next meal, up to six in a row.",
+   "details": [
+    {
+     "label": "Meals",
+     "value": "6"
+    },
+    {
+     "label": "Timer",
+     "value": "Digital"
+    },
+    {
+     "label": "Food",
+     "value": "Dry or wet"
+    }
+   ],
+   "price": 239000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Teal",
+     "hex": "#52E0BE",
+     "photos": [
+      "six-meal-automatic-feeder-1.webp",
+      "six-meal-automatic-feeder-2.webp",
+      "six-meal-automatic-feeder-3.webp",
+      "six-meal-automatic-feeder-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1225",
+   "name": "Weatherproof Dog House",
+   "slug": "weatherproof-dog-house",
+   "categories": [
+    "Pets"
+   ],
+   "tagline": "A room of their own outside",
+   "description": "Raised floor, vents and a shell that drains the rain.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "Large"
+    },
+    {
+     "label": "Material",
+     "value": "Resin"
+    },
+    {
+     "label": "Assembly",
+     "value": "Tool-free"
+    }
+   ],
+   "price": 549000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Stone",
+     "hex": "#DAD5CB",
+     "photos": [
+      "weatherproof-dog-house-1.webp",
+      "weatherproof-dog-house-2.webp",
+      "weatherproof-dog-house-3.webp",
+      "weatherproof-dog-house-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1226",
+   "name": "Canopy Porch Swing",
+   "slug": "canopy-porch-swing",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "Two seats and their own shade",
+   "description": "Woven wicker on a steel frame. The canopy tilts with the sun.",
+   "details": [
+    {
+     "label": "Width",
+     "value": "150 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Steel and resin wicker"
+    },
+    {
+     "label": "Seats",
+     "value": "2 to 3"
+    }
+   ],
+   "price": 1890000,
+   "was": 2190000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Bronze and beige",
+     "hex": "#7A6246",
+     "photos": [
+      "canopy-porch-swing-1.webp",
+      "canopy-porch-swing-2.webp",
+      "canopy-porch-swing-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1227",
+   "name": "Geometric Fire Pit",
+   "slug": "geometric-fire-pit",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "The center of the evening",
+   "description": "A square bowl with cut-out sides, a spark screen and a cover for the rain.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "66 x 66 x 61 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Includes",
+     "value": "Screen and cover"
+    }
+   ],
+   "price": 690000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Antique bronze",
+     "hex": "#3A3029",
+     "photos": [
+      "geometric-fire-pit-1.webp",
+      "geometric-fire-pit-2.webp",
+      "geometric-fire-pit-3.webp",
+      "geometric-fire-pit-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1228",
+   "name": "Kettle Charcoal Grill",
+   "slug": "kettle-charcoal-grill",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "Round, black and ready",
+   "description": "A wide grate, a thermometer on the lid and wheels to follow the shade.",
+   "details": [
+    {
+     "label": "Fuel",
+     "value": "Charcoal"
+    },
+    {
+     "label": "Lid",
+     "value": "With thermometer"
+    },
+    {
+     "label": "Wheels",
+     "value": "2"
+    }
+   ],
+   "price": 489000,
+   "was": 559000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1B1C1D",
+     "photos": [
+      "kettle-charcoal-grill-1.webp",
+      "kettle-charcoal-grill-2.webp",
+      "kettle-charcoal-grill-3.webp",
+      "kettle-charcoal-grill-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1229",
+   "name": "Pyramid Patio Heater",
+   "slug": "pyramid-patio-heater",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "A flame you can see",
+   "description": "A glass tube carries the flame up a stainless steel tower.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Stainless steel"
+    },
+    {
+     "label": "Fuel",
+     "value": "Gas bottle, not included"
+    },
+    {
+     "label": "Wheels",
+     "value": "Yes"
+    }
+   ],
+   "price": 1490000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Stainless steel",
+     "hex": "#B4B6B7",
+     "photos": [
+      "pyramid-patio-heater-1.webp",
+      "pyramid-patio-heater-2.webp",
+      "pyramid-patio-heater-3.webp",
+      "pyramid-patio-heater-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1230",
+   "name": "Rocking Bistro Set",
+   "slug": "rocking-bistro-set",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "Two rockers and a table",
+   "description": "Slim wicker chairs with cushions around a small glass table.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "3"
+    },
+    {
+     "label": "Material",
+     "value": "Resin wicker and steel"
+    },
+    {
+     "label": "Includes",
+     "value": "Cushions"
+    }
+   ],
+   "price": 990000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#2A2B2D",
+     "photos": [
+      "rocking-bistro-set-1.webp",
+      "rocking-bistro-set-2.webp",
+      "rocking-bistro-set-3.webp",
+      "rocking-bistro-set-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1231",
+   "name": "Wicker Corner Sofa Set",
+   "slug": "wicker-corner-sofa-set",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "Set it up two ways",
+   "description": "A sofa, a lounger and an ottoman that change places with the plan.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "3"
+    },
+    {
+     "label": "Material",
+     "value": "Resin wicker and steel"
+    },
+    {
+     "label": "Includes",
+     "value": "Cushions"
+    }
+   ],
+   "price": 2690000,
+   "was": 2990000,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Brown and cream",
+     "hex": "#5A3D31",
+     "photos": [
+      "wicker-corner-sofa-set-1.webp",
+      "wicker-corner-sofa-set-2.webp",
+      "wicker-corner-sofa-set-3.webp",
+      "wicker-corner-sofa-set-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1232",
+   "name": "Reclaimed Wood Planter",
+   "slug": "reclaimed-wood-planter",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "A garden above the ground",
+   "description": "Pine panels with steel corners and a liner that keeps the soil in.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "45 x 45 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Recycled pine and steel"
+    },
+    {
+     "label": "Includes",
+     "value": "Liner"
+    }
+   ],
+   "price": 259000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Wood and black",
+     "hex": "#A66A3A",
+     "photos": [
+      "reclaimed-wood-planter-1.webp",
+      "reclaimed-wood-planter-2.webp",
+      "reclaimed-wood-planter-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1233",
+   "name": "Bypass Pruning Shears",
+   "slug": "bypass-pruning-shears",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "A clean cut on live stems",
+   "description": "A hard steel blade with a hidden spring and a lock for the pocket.",
+   "details": [
+    {
+     "label": "Length",
+     "value": "21 cm"
+    },
+    {
+     "label": "Blade",
+     "value": "SK-5 steel"
+    },
+    {
+     "label": "Cuts up to",
+     "value": "2 cm"
+    }
+   ],
+   "price": 69000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Red",
+     "hex": "#D8262B",
+     "photos": [
+      "bypass-pruning-shears-1.webp",
+      "bypass-pruning-shears-2.webp",
+      "bypass-pruning-shears-3.webp",
+      "bypass-pruning-shears-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1234",
+   "name": "Lutyens Teak Bench",
+   "slug": "lutyens-teak-bench",
+   "categories": [
+    "Outdoor & garden"
+   ],
+   "tagline": "A classic that ages well",
+   "description": "A curved back in solid teak that turns silver with the years.",
+   "details": [
+    {
+     "label": "Width",
+     "value": "183 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Teak"
+    },
+    {
+     "label": "Seats",
+     "value": "3"
+    }
+   ],
+   "price": 2290000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Teak",
+     "hex": "#C78743",
+     "photos": [
+      "lutyens-teak-bench-1.webp",
+      "lutyens-teak-bench-2.webp",
+      "lutyens-teak-bench-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1235",
+   "name": "Fringed Throw Blanket",
+   "slug": "fringed-throw-blanket",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "Soft on both sides",
+   "description": "A light throw for the end of the bed or the arm of the sofa.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "130 x 170 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Polyester"
+    },
+    {
+     "label": "Care",
+     "value": "Machine wash"
+    }
+   ],
+   "price": 99000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Cream",
+     "hex": "#F3DDB4",
+     "photos": [
+      "fringed-throw-blanket-1.webp",
+      "fringed-throw-blanket-2.webp",
+      "fringed-throw-blanket-3.webp",
+      "fringed-throw-blanket-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1236",
+   "name": "Nickel Bathroom Set, 5 Pieces",
+   "slug": "nickel-bathroom-set-5-pieces",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "One finish for the whole room",
+   "description": "Two towel bars, a ring, a hook and a paper holder with hidden screws.",
+   "details": [
+    {
+     "label": "Pieces",
+     "value": "5"
+    },
+    {
+     "label": "Material",
+     "value": "Zinc alloy"
+    },
+    {
+     "label": "Includes",
+     "value": "Screws and anchors"
+    }
+   ],
+   "price": 229000,
+   "was": 269000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Satin nickel",
+     "hex": "#BDBBB5",
+     "photos": [
+      "nickel-bathroom-set-5-pieces-1.webp",
+      "nickel-bathroom-set-5-pieces-2.webp",
+      "nickel-bathroom-set-5-pieces-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1237",
+   "name": "Standing Paper Holder",
+   "slug": "standing-paper-holder",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "No holes in the tiles",
+   "description": "A weighted base and a slim arm in brushed steel.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Metal"
+    },
+    {
+     "label": "Finish",
+     "value": "Matte nickel"
+    },
+    {
+     "label": "Mounting",
+     "value": "Free-standing"
+    }
+   ],
+   "price": 79000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Nickel",
+     "hex": "#B9B8B4",
+     "photos": [
+      "standing-paper-holder-1.webp",
+      "standing-paper-holder-2.webp",
+      "standing-paper-holder-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1238",
+   "name": "Scroll Cotton Sheet Set",
+   "slug": "scroll-cotton-sheet-set",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "A quiet print in soft blue",
+   "description": "Sateen cotton that breathes at night and gets softer with every wash.",
+   "details": [
+    {
+     "label": "Thread count",
+     "value": "325"
+    },
+    {
+     "label": "Material",
+     "value": "Cotton sateen"
+    },
+    {
+     "label": "Includes",
+     "value": "Flat, fitted and 2 cases"
+    }
+   ],
+   "price": 259000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Aqua scroll",
+     "hex": "#A9C0CC",
+     "photos": [
+      "scroll-cotton-sheet-set-1.webp",
+      "scroll-cotton-sheet-set-2.webp",
+      "scroll-cotton-sheet-set-3.webp",
+      "scroll-cotton-sheet-set-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1239",
+   "name": "Striped Jersey Duvet Set",
+   "slug": "striped-jersey-duvet-set",
+   "categories": [
+    "Bed & bath"
+   ],
+   "tagline": "As soft as a favorite T-shirt",
+   "description": "Navy stripes with a line of coral, knitted instead of woven.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "260 x 240 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Cotton jersey"
+    },
+    {
+     "label": "Includes",
+     "value": "Duvet cover and 2 cases"
+    }
+   ],
+   "price": 289000,
+   "was": 339000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy stripe",
+     "hex": "#2F4168",
+     "photos": [
+      "striped-jersey-duvet-set-1.webp",
+      "striped-jersey-duvet-set-2.webp",
+      "striped-jersey-duvet-set-3.webp",
+      "striped-jersey-duvet-set-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1240",
+   "name": "Spence Walnut Bed",
+   "slug": "spence-walnut-bed",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Upholstered back, tapered legs",
+   "description": "A low walnut frame with a padded headboard to read against.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Wood and fabric"
+    },
+    {
+     "label": "Assembly",
+     "value": "2 people, 45 minutes"
+    },
+    {
+     "label": "Mattress",
+     "value": "Not included"
+    }
+   ],
+   "price": 3290000,
+   "was": 3690000,
+   "featured": true,
+   "sizes": {
+    "Queen": 3290000,
+    "King": 3690000
+   },
+   "colors": [
+    {
+     "name": "Walnut",
+     "hex": "#5B3320",
+     "photos": [
+      "spence-walnut-bed-1.webp",
+      "spence-walnut-bed-2.webp",
+      "spence-walnut-bed-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1241",
+   "name": "Aurora Platform Bed",
+   "slug": "aurora-platform-bed",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Wood slats, no box spring",
+   "description": "A steel frame with dark wood panels that holds the mattress by itself.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Steel and wood"
+    },
+    {
+     "label": "Bed size",
+     "value": "Queen"
+    },
+    {
+     "label": "Mattress",
+     "value": "Not included"
+    }
+   ],
+   "price": 1190000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black and espresso",
+     "hex": "#3A2323",
+     "photos": [
+      "aurora-platform-bed-1.webp",
+      "aurora-platform-bed-2.webp",
+      "aurora-platform-bed-3.webp",
+      "aurora-platform-bed-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1242",
+   "name": "Arch French Metal Bed",
+   "slug": "arch-french-metal-bed",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Curves from another century",
+   "description": "Round arches in black steel at both ends of the bed.",
+   "details": [
+    {
+     "label": "Bed size",
+     "value": "Queen"
+    },
+    {
+     "label": "Material",
+     "value": "Steel"
+    },
+    {
+     "label": "Mattress",
+     "value": "Not included"
+    }
+   ],
+   "price": 1790000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#1F2021",
+     "photos": [
+      "arch-french-metal-bed-1.webp",
+      "arch-french-metal-bed-2.webp",
+      "arch-french-metal-bed-3.webp",
+      "arch-french-metal-bed-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1243",
+   "name": "Brecken Seven-Drawer Dresser",
+   "slug": "brecken-seven-drawer-dresser",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Room for two",
+   "description": "Seven drawers in warm wood with long brass pulls.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "140 x 43 x 89 cm"
+    },
+    {
+     "label": "Drawers",
+     "value": "7"
+    },
+    {
+     "label": "Assembly",
+     "value": "Only the legs"
+    }
+   ],
+   "price": 2890000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Acacia",
+     "hex": "#9A6237",
+     "photos": [
+      "brecken-seven-drawer-dresser-1.webp",
+      "brecken-seven-drawer-dresser-2.webp",
+      "brecken-seven-drawer-dresser-3.webp",
+      "brecken-seven-drawer-dresser-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1244",
+   "name": "Gould Three-Drawer Chest",
+   "slug": "gould-three-drawer-chest",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Navy wash, brass rings",
+   "description": "A painted chest that works in the bedroom and at the front door.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "107 x 46 x 99 cm"
+    },
+    {
+     "label": "Drawers",
+     "value": "3"
+    },
+    {
+     "label": "Material",
+     "value": "Wood"
+    }
+   ],
+   "price": 2190000,
+   "was": 2490000,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Washed navy",
+     "hex": "#3A4355",
+     "photos": [
+      "gould-three-drawer-chest-1.webp",
+      "gould-three-drawer-chest-2.webp",
+      "gould-three-drawer-chest-3.webp",
+      "gould-three-drawer-chest-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1245",
+   "name": "Damask Storage Ottoman",
+   "slug": "damask-storage-ottoman",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "Lift the lid",
+   "description": "A studded seat that hides blankets, chargers and remote controls.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "48 x 43 x 48 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Wood, linen and cotton"
+    },
+    {
+     "label": "Storage",
+     "value": "Yes"
+    }
+   ],
+   "price": 449000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Navy damask",
+     "hex": "#46526B",
+     "photos": [
+      "damask-storage-ottoman-1.webp",
+      "damask-storage-ottoman-2.webp",
+      "damask-storage-ottoman-3.webp",
+      "damask-storage-ottoman-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1246",
+   "name": "Knit Floor Pouf",
+   "slug": "knit-floor-pouf",
+   "categories": [
+    "Furniture"
+   ],
+   "tagline": "A seat, a footrest, a side table",
+   "description": "Dense foam under a chunky knit that keeps its shape.",
+   "details": [
+    {
+     "label": "Material",
+     "value": "Knit cotton and foam"
+    },
+    {
+     "label": "Shape",
+     "value": "Round"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor"
+    }
+   ],
+   "price": 279000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Grey",
+     "hex": "#7D7377",
+     "photos": [
+      "knit-floor-pouf-1.webp",
+      "knit-floor-pouf-2.webp",
+      "knit-floor-pouf-3.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1247",
+   "name": "Crescent Oak Desk",
+   "slug": "crescent-oak-desk",
+   "categories": [
+    "Home office"
+   ],
+   "tagline": "Drawers on both sides",
+   "description": "A wide top that floats over two drawer units and a pewter base.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "138 x 61 x 79 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Oak veneer and metal"
+    },
+    {
+     "label": "Assembly",
+     "value": "30 minutes"
+    }
+   ],
+   "price": 2190000,
+   "was": null,
+   "featured": true,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Dark oak",
+     "hex": "#4C2F27",
+     "photos": [
+      "crescent-oak-desk-1.webp",
+      "crescent-oak-desk-2.webp",
+      "crescent-oak-desk-3.webp",
+      "crescent-oak-desk-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1248",
+   "name": "Daily Planner Journal",
+   "slug": "daily-planner-journal",
+   "categories": [
+    "Home office"
+   ],
+   "tagline": "Days, weeks and goals",
+   "description": "A hard cover, thick paper and sections for tasks and review.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "15 x 21 cm"
+    },
+    {
+     "label": "Cover",
+     "value": "Hard"
+    },
+    {
+     "label": "Paper",
+     "value": "Works with ink"
+    }
+   ],
+   "price": 59000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#26262A",
+     "photos": [
+      "daily-planner-journal-1.webp",
+      "daily-planner-journal-2.webp",
+      "daily-planner-journal-3.webp",
+      "daily-planner-journal-4.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SF1249",
+   "name": "Sullivan Filing Cabinet",
+   "slug": "sullivan-filing-cabinet",
+   "categories": [
+    "Home office"
+   ],
+   "tagline": "Rolls under the desk",
+   "description": "Three drawers on casters, one of them deep enough for folders.",
+   "details": [
+    {
+     "label": "Size",
+     "value": "63 x 48 x 76 cm"
+    },
+    {
+     "label": "Material",
+     "value": "Pine and MDF"
+    },
+    {
+     "label": "Wheels",
+     "value": "4"
+    }
+   ],
+   "price": 990000,
+   "was": null,
+   "featured": false,
+   "sizes": {},
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#F1F0EC",
+     "photos": [
+      "sullivan-filing-cabinet-1.webp",
+      "sullivan-filing-cabinet-2.webp",
+      "sullivan-filing-cabinet-3.webp",
+      "sullivan-filing-cabinet-4.webp"
      ]
     }
    ]
