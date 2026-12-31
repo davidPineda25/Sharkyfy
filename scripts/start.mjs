@@ -1,6 +1,7 @@
 // Prepares whatever is missing and starts the API and the storefront together.
 // Both "npm run dev" and start.cmd end up here. It only uses modules that come with Node.
 import { spawn, spawnSync } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import { connect } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -166,9 +167,33 @@ async function startApi(php) {
   throw new Stop(`The API could not start on port ${port}.\n${log}`)
 }
 
+/** Without an address it creates the settings of the public demo. With it, the published store prepares its own database. */
+async function publish(address) {
+  const file = join(api, '.env.demo')
+  if (!existsSync(file)) {
+    const local = join(api, '.env')
+    const mail = existsSync(local) ? readFileSync(local, 'utf8').match(/^MAIL_.*$/gm)?.join('\n').replaceAll('${APP_NAME}', 'Sharkyfy') : ''
+    const secrets = { APP_KEY: `base64:${randomBytes(32).toString('base64')}`, STORE_DEMO_PASSWORD: randomBytes(9).toString('hex'), CRON_SECRET: randomBytes(24).toString('hex') }
+    const settings = Object.entries(secrets).reduce((text, [name, value]) => text.replace(`\n${name}=`, `\n${name}=${value}`), readFileSync(`${file}.example`, 'utf8'))
+    writeFileSync(file, `${settings}\n# Copied from .env.\n${mail ?? ''}\n`)
+    say(`Created ${file}. Keep it: it has the key of the encrypted data and the password of the administrator.`)
+  }
+  if (!address) return say('Follow docs/DEPLOY.md, and then run this again with the address of the store.')
+
+  const secret = readFileSync(file, 'utf8').match(/^CRON_SECRET=(\w+)/m)?.[1]
+  say('Preparing the public database. The first time takes a minute or two.')
+  const answer = await fetch(new URL('/api/v1/host/prepare', address), { method: 'POST', headers: { Accept: 'application/json', Authorization: `Bearer ${secret}` } })
+  const body = await answer.text()
+  if (!answer.ok) throw new Stop(`The store answered ${answer.status}.${answer.status === 401 ? ' CRON_SECRET is not the same in the host and in .env.demo.' : ''}\n${body.slice(0, 1500)}`)
+  console.log(JSON.parse(body).output)
+  say(`Ready: ${address}`)
+}
+
 async function main() {
   const [major, minor] = process.versions.node.split('.').map(Number)
   if (major < 20 || (major === 20 && minor < 19) || (major === 22 && minor < 12)) throw new Stop(`Node ${process.versions.node} is too old. Install 22.12 or newer from https://nodejs.org`)
+  const publishing = process.argv.indexOf('--publish')
+  if (publishing > 0) return publish(process.argv[publishing + 1])
   const php = findPhp()
   enableExtensions(php)
   installPhpPackages(php)
