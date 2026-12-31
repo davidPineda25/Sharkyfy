@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { api, getData, getToken, setToken, whenSessionExpires } from '@/api/client'
+import { api, getData, isSignedIn, setSignedIn, whenSessionExpires } from '@/api/client'
 import type { User } from '@/api/types'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -14,7 +14,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   function forget() {
-    setToken(null)
+    setSignedIn(false)
     user.value = null
   }
   whenSessionExpires(forget)
@@ -25,13 +25,13 @@ export const useAuthStore = defineStore('auth', () => {
 
   /** Restores the session saved in this browser. Later calls share the first request. */
   function ready() {
-    restoring ??= getToken() ? load().catch(() => void (restoring = null)) : Promise.resolve()
+    restoring ??= isSignedIn() ? load().catch(() => void (restoring = null)) : Promise.resolve()
     return restoring
   }
 
   async function enter(path: '/auth/login' | '/auth/register', form: object) {
-    const { data } = await api.post<{ data: { token: string } }>(path, form)
-    setToken(data.data.token)
+    await api.post(path, form)
+    setSignedIn(true)
     await load()
   }
 

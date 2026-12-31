@@ -6,8 +6,10 @@ use App\Application\User\ChangePassword;
 use App\Application\User\UpdateProfile;
 use App\Application\User\UserQueries;
 use App\Http\Requests\User\ProfileRequest;
+use App\Http\SessionCookie;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\Rules\Password;
 
 class AccountController extends Controller
@@ -26,13 +28,15 @@ class AccountController extends Controller
         return $this->data($this->users->profile($request->user()->id));
     }
 
-    public function password(Request $request, ChangePassword $change): JsonResponse
+    public function password(Request $request, ChangePassword $change): Response
     {
         $input = $request->validate([
             'current_password' => ['required', 'string'],
             'password' => ['required', 'string', 'max:72', Password::min(8)->letters()->numbers()],
         ]);
 
-        return $this->data(['token' => $change->handle($request->user()->id, $input['current_password'], $input['password'])]);
+        $token = $change->handle($request->user()->id, $input['current_password'], $input['password']);
+
+        return response()->noContent()->withCookie(SessionCookie::with($token));
     }
 }

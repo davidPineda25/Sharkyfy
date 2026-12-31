@@ -10,7 +10,7 @@ final class SanctumAccessTokens implements AccessTokens
     public function issue(int $userId): string
     {
         return UserModel::findOrFail($userId)
-            ->createToken('storefront', expiresAt: now()->addDays(30))
+            ->createToken('storefront', expiresAt: now()->addDays(config('store.session_days')))
             ->plainTextToken;
     }
 

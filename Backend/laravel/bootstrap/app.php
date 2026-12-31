@@ -2,6 +2,9 @@
 
 use App\Domain\Shared\NotFound;
 use App\Domain\Shared\RuleViolation;
+use App\Http\Middleware\ReadSessionCookie;
+use App\Http\Middleware\SecurityHeaders;
+use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,6 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // The API has no login page to redirect to: guests get a 401.
         $middleware->redirectGuestsTo(fn () => null);
+        $middleware->append(SecurityHeaders::class);
+        $middleware->api(prepend: [EncryptCookies::class, ReadSessionCookie::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*') || $request->expectsJson());

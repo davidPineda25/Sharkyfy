@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { api, setToken } from '@/api/client'
+import { api } from '@/api/client'
 import type { User } from '@/api/types'
 import { useAction } from '@/composables/useAction'
 import { useAuthStore } from '@/stores/auth'
@@ -25,10 +25,7 @@ async function saveProfile() {
   if (ok) toasts.show('Profile saved.')
 }
 async function changePassword() {
-  const ok = await changing.run(async () => {
-    const { data } = await api.put<{ data: { token: string } }>('/me/password', password)
-    setToken(data.data.token)
-  })
+  const ok = await changing.run(() => api.put('/me/password', password))
   if (ok) {
     Object.assign(password, { current_password: '', password: '' })
     toasts.show('Password changed. Other devices were logged out.')

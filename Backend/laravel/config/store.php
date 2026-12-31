@@ -13,6 +13,9 @@ return [
     // The coupon announced at the top of the store. It disappears by itself when it stops working.
     'welcome_coupon' => (string) env('STORE_WELCOME_COUPON', 'WELCOME10'),
 
+    // People stay signed in this long.
+    'session_days' => (int) env('STORE_SESSION_DAYS', 30),
+
     // Filesystem disk for product images.
     'media_disk' => env('MEDIA_DISK', 'public'),
 

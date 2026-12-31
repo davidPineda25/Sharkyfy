@@ -1,30 +1,29 @@
 import axios, { isAxiosError } from 'axios'
 
-const TOKEN_KEY = 'sharkyfy.token'
+/** The session itself is an encrypted cookie that scripts cannot read. This only remembers that there is one. */
+const SIGNED_IN_KEY = 'sharkyfy.signed-in'
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api/v1',
   headers: { Accept: 'application/json' },
+  withCredentials: true,
 })
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY)
+// Earlier versions kept the token where any script could read it.
+localStorage.removeItem('sharkyfy.token')
 
-export function setToken(token: string | null) {
-  if (token) localStorage.setItem(TOKEN_KEY, token)
-  else localStorage.removeItem(TOKEN_KEY)
+export const isSignedIn = () => localStorage.getItem(SIGNED_IN_KEY) !== null
+
+export function setSignedIn(value: boolean) {
+  if (value) localStorage.setItem(SIGNED_IN_KEY, '1')
+  else localStorage.removeItem(SIGNED_IN_KEY)
 }
 
 let onExpired = () => {}
 export const whenSessionExpires = (handler: () => void) => (onExpired = handler)
 
-api.interceptors.request.use((config) => {
-  const token = getToken()
-  if (token) config.headers.Authorization = `Bearer ${token}`
-  return config
-})
-
 api.interceptors.response.use(undefined, (error) => {
-  if (isAxiosError(error) && error.response?.status === 401 && getToken()) onExpired()
+  if (isAxiosError(error) && error.response?.status === 401 && isSignedIn()) onExpired()
   return Promise.reject(error)
 })
 
